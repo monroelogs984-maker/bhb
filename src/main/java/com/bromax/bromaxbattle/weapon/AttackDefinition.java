@@ -9,6 +9,9 @@ public class AttackDefinition {
     public final float damageMultiplier;
     public final int   hitDelay;
 
+    /** Point in the swing where the weapon strikes, as a share of one cooldown; 0 = use hitDelay. */
+    public float impact;
+
     public AttackDefinition(ResourceLocation animation,
                              int weight, float speedMultiplier, float damageMultiplier,
                              int hitDelay) {

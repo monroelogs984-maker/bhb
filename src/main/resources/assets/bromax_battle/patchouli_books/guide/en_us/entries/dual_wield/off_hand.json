@@ -1,0 +1,16 @@
+{
+  "name": "Off-hand Attacks",
+  "icon": "minecraft:golden_sword",
+  "category": "bromax_battle:dual_wield",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold any BHB weapon in your off hand and $(k:use) to attack with it. The damage lands when the blade does. The off hand has its own cooldown, set by that weapon's speed and the swing rolled, so you can alternate hands for a quicker rhythm. It shows as a second bar below the crosshair."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Any pairing works: two of a kind, two different weapons, even a two-handed weapon with something in the other hand. A two-handed weapon gives up its empty-off-hand damage bonus while you do. Shields stay shields.$(br2)A Glare Strike can be thrown with whichever hand is ready."
+    }
+  ]
+}

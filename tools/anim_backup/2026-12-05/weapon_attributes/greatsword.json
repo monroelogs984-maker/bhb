@@ -1,0 +1,27 @@
+{
+  "category": "greatsword",
+  "idle": "bromax_battle:greatsword_idle",
+  "attacks": [
+    {
+      "animation": "bromax_battle:greatsword_default", "impact": 0.3333,
+      "weight": 70,
+      "speed_multiplier": 1.0,
+      "damage_multiplier": 1.0,
+      "hit_delay": 8
+    },
+    {
+      "animation": "bromax_battle:greatsword_heavy", "impact": 0.6667,
+      "weight": 20,
+      "speed_multiplier": 0.8,
+      "damage_multiplier": 1.25,
+      "hit_delay": 20
+    },
+    {
+      "animation": "bromax_battle:greatsword_light", "impact": 0.2632,
+      "weight": 10,
+      "speed_multiplier": 1.25,
+      "damage_multiplier": 0.8,
+      "hit_delay": 4
+    }
+  ]
+}

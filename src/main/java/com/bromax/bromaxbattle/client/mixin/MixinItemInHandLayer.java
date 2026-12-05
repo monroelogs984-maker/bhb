@@ -28,11 +28,21 @@ import java.util.UUID;
  * fist while they turn. The caller pops its own push after renderItem, so the
  * PoseStack stays balanced.
  */
-@Mixin(ItemInHandLayer.class)
+// priority above playerAnimator's, so its item rotation is already on the pose when the weapon is aimed
+@Mixin(value = ItemInHandLayer.class, priority = 2000)
 public class MixinItemInHandLayer {
 
     // Item-frame offset from the render origin toward the grip end of the blade
     private static final float GRIP_PIVOT = 0.18f;
+
+    @org.spongepowered.asm.mixin.Unique
+    private final org.joml.Matrix4f bhb_modelPose = new org.joml.Matrix4f();
+
+    @Inject(method = "renderArmWithItem", at = @At("HEAD"))
+    private void bhb_rememberModelPose(LivingEntity entity, ItemStack stack, ItemDisplayContext context,
+            HumanoidArm arm, PoseStack poseStack, MultiBufferSource buffer, int light, CallbackInfo ci) {
+        bhb_modelPose.set(poseStack.last().pose());
+    }
 
     @Inject(method = "renderArmWithItem",
             at = @At(value = "INVOKE",
@@ -51,19 +61,37 @@ public class MixinItemInHandLayer {
         UUID id = player.getUUID();
         boolean mainhand = (arm == player.getMainArm());
 
-        org.joml.Quaternionf grip = AnimationController.INSTANCE.getGripRotation(id, mainhand);
-        float[] angles = AnimationController.INSTANCE.getWeaponAngles(
-                id, mainhand, AnimationController.INSTANCE.getPartialTick(id));
-        if (grip == null && angles == null) return;
+        boolean external = mainhand ? AnimationController.INSTANCE.isExternal(id)
+                : AnimationController.INSTANCE.isOffhandExternal(id);
+        boolean playing = mainhand ? com.bromax.bromaxbattle.client.PlayerAnim.isActive(player)
+                : com.bromax.bromaxbattle.client.PlayerAnim.isOffhandActive(player);
+        if (external && !playing) return;
 
-        // Pivot at the grip end of the blade so the weapon turns in the fist
-        poseStack.translate(-GRIP_PIVOT, -GRIP_PIVOT, 0f);
-        if (grip != null) poseStack.mulPose(grip);
-        if (angles != null) {
-            if (Math.abs(angles[0]) > 0.001f) poseStack.mulPose(Axis.XP.rotation(angles[0]));
-            if (Math.abs(angles[1]) > 0.001f) poseStack.mulPose(Axis.YP.rotation(angles[1]));
-            if (Math.abs(angles[2]) > 0.001f) poseStack.mulPose(Axis.ZP.rotation(angles[2]));
+        // BHB's grip, unless the playerAnimator file angles the weapon itself
+        var current = AnimationController.INSTANCE.currentAnimation(id, !mainhand);
+        boolean fileAnglesItem = playing && current != null
+                && com.bromax.bromaxbattle.client.PlayerAnim.posesItem(current);
+        if (!fileAnglesItem) {
+            org.joml.Quaternionf grip = AnimationController.INSTANCE.getGripRotation(id, mainhand);
+            float[] angles = AnimationController.INSTANCE.getWeaponAngles(
+                    id, mainhand, AnimationController.INSTANCE.getPartialTick(id));
+            if (grip != null || angles != null) {
+                // Pivot at the grip end of the blade so the weapon turns in the fist
+                poseStack.translate(-GRIP_PIVOT, -GRIP_PIVOT, 0f);
+                if (grip != null) poseStack.mulPose(grip);
+                if (angles != null) {
+                    if (Math.abs(angles[0]) > 0.001f) poseStack.mulPose(Axis.XP.rotation(angles[0]));
+                    if (Math.abs(angles[1]) > 0.001f) poseStack.mulPose(Axis.YP.rotation(angles[1]));
+                    if (Math.abs(angles[2]) > 0.001f) poseStack.mulPose(Axis.ZP.rotation(angles[2]));
+                }
+                poseStack.translate(GRIP_PIVOT, GRIP_PIVOT, 0f);
+            }
         }
-        poseStack.translate(GRIP_PIVOT, GRIP_PIVOT, 0f);
+
+        if (playing) {
+            org.joml.Quaternionf aim = com.bromax.bromaxbattle.client.WeaponAim.correction(
+                    id, !mainhand, bhb_modelPose, poseStack.last().pose());
+            if (aim != null) poseStack.mulPose(aim);
+        }
     }
 }

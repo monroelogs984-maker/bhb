@@ -2,24 +2,24 @@
   "category": "longsword",
   "attacks": [
     {
-      "animation": "bromax_battle:longsword_default",
+      "animation": "bromax_battle:longsword_default", "impact": 0.3810,
       "weight": 80,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 7
     },
     {
-      "animation": "bromax_battle:longsword_heavy",
+      "animation": "bromax_battle:longsword_heavy", "impact": 0.5385,
       "weight": 10,
-      "speed_multiplier": 0.9,
-      "damage_multiplier": 1.11,
+      "speed_multiplier": 0.819,
+      "damage_multiplier": 1.22,
       "hit_delay": 11
     },
     {
-      "animation": "bromax_battle:longsword_light",
+      "animation": "bromax_battle:longsword_light", "impact": 0.3333,
       "weight": 10,
-      "speed_multiplier": 1.11,
-      "damage_multiplier": 0.9,
+      "speed_multiplier": 1.22,
+      "damage_multiplier": 0.819,
       "hit_delay": 4
     }
   ]

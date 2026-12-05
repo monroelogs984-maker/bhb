@@ -1,0 +1,20 @@
+{
+  "name": "Reach and Sweeps",
+  "icon": "minecraft:iron_sword",
+  "category": "bromax_battle:battle",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every weapon type has one of three reach shapes:$(br2)$(li)$(bold)Standard$(): a medium arc. Shortswords, knives, most axes.$(li)$(bold)Wide$(): a short, enormous arc that reaches past your sides. Greatswords, greataxes, scythes.$(li)$(bold)Long$(): a narrow line twice as far, and your aimed hit reaches further too. Spears, rapiers, lances, and the pike furthest of all."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The enemy you aim at takes the full blow when the swing strikes, not on the click; slower swings land later. Most weapons also catch other enemies inside their sweep for part of the damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Hold$() $(k:attack) to keep swinging: the next attack starts as soon as the last one is over. Aiming at a block still mines it.$(br2)After you are hit by a living thing, healing is 20% weaker for 8 seconds."
+    }
+  ]
+}

@@ -2,24 +2,24 @@
   "category": "flamberge",
   "attacks": [
     {
-      "animation": "bromax_battle:flamberge_default",
+      "animation": "bromax_battle:flamberge_default", "impact": 0.3571,
       "weight": 80,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 9
     },
     {
-      "animation": "bromax_battle:flamberge_heavy",
+      "animation": "bromax_battle:flamberge_heavy", "impact": 0.4762,
       "weight": 15,
-      "speed_multiplier": 0.5,
-      "damage_multiplier": 2.0,
+      "speed_multiplier": 0.333,
+      "damage_multiplier": 3.0,
       "hit_delay": 36
     },
     {
-      "animation": "bromax_battle:flamberge_light",
+      "animation": "bromax_battle:flamberge_light", "impact": 0.4118,
       "weight": 5,
-      "speed_multiplier": 2.0,
-      "damage_multiplier": 0.5,
+      "speed_multiplier": 3.0,
+      "damage_multiplier": 0.333,
       "hit_delay": 2
     }
   ]

@@ -1,0 +1,20 @@
+{
+  "name": "Attack Variants",
+  "icon": "minecraft:clock",
+  "category": "bromax_battle:battle",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Each swing is one of three $(l)variants$(), rolled at random:$(br2)$(li)$(bold)Default$(): the weapon's usual swing.$(li)$(4)Heavy$(): rare, much slower, hits much harder.$(li)$(9)Light$(): rare, much quicker, hits much softer.$(br2)Each variant has its own motion and sound."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A swing's speed is also its cooldown: after a heavy you wait longer, after a light you can strike again sooner. How far the rare swings stray depends on the weapon. A dagger barely changes; an executioner's sword can hit four times as hard, at a quarter of the speed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The cooldown bar under the crosshair is tinted $(4)red$() after a heavy swing and $(9)blue$() after a light one.$(br2)Heavy swings build much more Overpower pressure; light swings build less."
+    }
+  ]
+}

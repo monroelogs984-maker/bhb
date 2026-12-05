@@ -1,0 +1,26 @@
+{
+  "category": "hammer",
+  "attacks": [
+    {
+      "animation": "bromax_battle:hammer_default", "impact": 0.3077,
+      "weight": 70,
+      "speed_multiplier": 1.0,
+      "damage_multiplier": 1.0,
+      "hit_delay": 7
+    },
+    {
+      "animation": "bromax_battle:hammer_heavy", "impact": 0.3529,
+      "weight": 18,
+      "speed_multiplier": 0.8,
+      "damage_multiplier": 1.2,
+      "hit_delay": 14
+    },
+    {
+      "animation": "bromax_battle:hammer_light", "impact": 0.2222,
+      "weight": 12,
+      "speed_multiplier": 1.2,
+      "damage_multiplier": 0.8,
+      "hit_delay": 2
+    }
+  ]
+}

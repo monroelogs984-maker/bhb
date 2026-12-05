@@ -5,6 +5,9 @@
   "refmap": "bromax_battle.refmap.json",
   "client": [
     "MixinPlayerModel",
+    "MixinMinecraft",
+    "MixinAttackTicker",
+    "MixinPlayerRendererFirstPerson",
     "MixinItemInHandLayer",
     "MixinItemInHandRenderer",
     "MixinLocalPlayer",

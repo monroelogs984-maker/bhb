@@ -6,7 +6,7 @@ license="Creative Commons 4.0"
     modId="bromax_battle"
     version="${file.jarVersion}"
     displayName="BROMAX's Haphazard Battle"
-    description="Weapon-aware melee combat overhaul: per-weapon attack animations, combos, AOE arcs, dual wielding, and lunges."
+    description="Weapon-aware melee combat overhaul: per-weapon attack animations, combos, AOE arcs, dual wielding and lunges, plus Overpower: wear down an enemy's guard, break it, and counter with a Glare Strike."
 
 [[dependencies.bromax_battle]]
     modId="forge"
@@ -21,3 +21,17 @@ license="Creative Commons 4.0"
     versionRange="[1.20.1,1.21)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.bromax_battle]]
+    modId="patchouli"
+    mandatory=false
+    versionRange="[1.20.1-80,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bromax_battle]]
+    modId="playeranimator"
+    mandatory=true
+    versionRange="[1.0,)"
+    ordering="NONE"
+    side="CLIENT"

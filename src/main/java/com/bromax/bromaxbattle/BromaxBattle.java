@@ -22,6 +22,7 @@ public class BromaxBattle {
     public BromaxBattle() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BromaxBattleConfig.register();
+        com.bromax.bromaxbattle.overpower.OverpowerSetup.init(modBus);
 
         modBus.addListener(this::commonSetup);
 

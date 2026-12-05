@@ -64,7 +64,7 @@ public final class DamageProbe {
     }
 
     private static int start(ServerPlayer p, int attacks, String itemId) {
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item));
         p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
         ServerLevel level = p.serverLevel();

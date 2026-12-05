@@ -1,0 +1,26 @@
+{
+  "category": "twinblades",
+  "attacks": [
+    {
+      "animation": "bromax_battle:twinblades_default", "impact": 0.3000,
+      "weight": 90,
+      "speed_multiplier": 1.0,
+      "damage_multiplier": 1.0,
+      "hit_delay": 5
+    },
+    {
+      "animation": "bromax_battle:twinblades_heavy", "impact": 0.5000,
+      "weight": 2,
+      "speed_multiplier": 0.3,
+      "damage_multiplier": 1.7,
+      "hit_delay": 16
+    },
+    {
+      "animation": "bromax_battle:twinblades_light", "impact": 0.2667,
+      "weight": 8,
+      "speed_multiplier": 1.7,
+      "damage_multiplier": 0.3,
+      "hit_delay": 3
+    }
+  ]
+}

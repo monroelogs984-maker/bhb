@@ -27,6 +27,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -52,8 +53,6 @@ public class CombatHandler {
     private static final float TWO_HANDED_FOCUS_MULT = 1.15f;
 
     // Blocking
-    private static final float BLOCK_DAMAGE_MULT    = 0.25f; // 75% reduction
-    private static final int   BLOCK_COOLDOWN_TICKS = 60;    // 3 seconds
 
     // Speed damage bonus — thresholds in blocks/tick, smoothed by SpeedTracker.
     // Vanilla reference: sprint = 0.281 b/t, sprint-jump ≈ 0.356 b/t.
@@ -70,10 +69,12 @@ public class CombatHandler {
         final WeaponCategory category;
         final long     fireAtTick;
         final boolean  wasCrit;
+        final AttackDefinition variant;
 
         PendingHit(Player attacker, Entity primaryTarget,
                    float combinedMult, float flatBonus, float aoeDamage,
-                   WeaponCategory category, long fireAtTick, boolean wasCrit) {
+                   WeaponCategory category, long fireAtTick, boolean wasCrit, AttackDefinition variant) {
+            this.variant        = variant;
             this.attacker       = attacker;
             this.primaryTarget  = primaryTarget;
             this.combinedMult   = combinedMult;
@@ -116,15 +117,20 @@ public class CombatHandler {
 
     // -------------------------------------------------------------------------
 
-    @SubscribeEvent
-    public void onAttackEntity(AttackEntityEvent event) {
-        Player player = event.getEntity();
-        if (!player.level().isClientSide) return;
-        UUID pid = player.getUUID();
-        if (isDualWielding(player)) {
-            clientOffhandTurn.put(pid, !clientOffhandTurn.getOrDefault(pid, false));
-        }
-        triggerAnimation(player, true);
+    // The client-side attack animation is triggered by MixinMultiPlayerGameMode -> clientAttack().
+    // A client AttackEntityEvent handler used to trigger it as well, so every attack flipped the
+    // dual-wield turn twice and the client never alternated hands.
+
+    /** Variant the client chose for its next attack (sent just before the attack packet). */
+    private final Map<UUID, Integer> chosenVariant = new ConcurrentHashMap<>();
+    private final java.util.Random clientRandom = new java.util.Random();
+
+    public void setChosenVariant(UUID playerId, int idx) {
+        chosenVariant.put(playerId, idx);
+    }
+
+    public void clearChosenVariant(UUID playerId) {
+        chosenVariant.remove(playerId);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -136,6 +142,15 @@ public class CombatHandler {
 
         UUID pid = player.getUUID();
         if (pendingHitRefiring.contains(pid)) return;
+        Integer chosen = chosenVariant.remove(pid);
+
+        // Anything BHB doesn't recognise attacks exactly as in vanilla: no lock, delay or pressure
+        if (WeaponRegistry.INSTANCE.getAttributes(player.getMainHandItem()) == null) {
+            PendingHit unfired = pendingHits.remove(pid);
+            if (unfired != null) firePendingHit(unfired);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) GuardHandler.lower(sp, 0);
+            return;
+        }
 
         long now    = player.level().getGameTime();
         Long readyAt = attackReadyAtTick.get(pid);
@@ -144,13 +159,10 @@ public class CombatHandler {
             return;
         }
 
-        // Attacking cancels any active block
-        if (player.isUsingItem()) player.stopUsingItem();
+        // Attacking lowers the guard
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) GuardHandler.lower(sp, 0);
 
         try {
-            long lockTicks = calcLockTicks(player);
-            attackReadyAtTick.put(pid, now + lockTicks);
-
             // A new attack must not silently overwrite an unfired pending hit —
             // long-delay heavies outlast the attack lock, and losing them drops
             // both their damage and their crits. Fire the stale hit now instead.
@@ -158,6 +170,8 @@ public class CombatHandler {
             if (stale != null) firePendingHit(stale);
             PendingOffhandHit staleOff = pendingOffhandHits.remove(pid);
             if (staleOff != null) fireOffhandHit(staleOff);
+
+            attackReadyAtTick.put(pid, now + calcLockTicks(player, 1f));
 
             if (isDualWielding(player)) {
                 boolean wasOffhand = serverOffhandTurn.getOrDefault(pid, false);
@@ -188,7 +202,7 @@ public class CombatHandler {
                                           + calcBaseWeaponDamage(offStack) * speedBonusPct(player);
                         float offAoe    = 0f;
                         if (offCat != null && AoeCalculator.hasAoe(offCat)) {
-                            offAoe = offBase * AoeCalculator.getDamageMult(offCat)
+                            offAoe = offBase * AoeCalculator.getDamageMult(player, offCat)
                                      * offVariantMult * DUAL_WIELD_DMG_MULT;
                         }
                         pendingOffhandHits.put(pid, new PendingOffhandHit(
@@ -206,12 +220,21 @@ public class CombatHandler {
             int   idx               = 0;
             float variantDamageMult = 1.0f;
             int   hitDelay          = 0;
+            AttackDefinition variant = null;
             if (attrs != null && !attrs.attacks.isEmpty()) {
-                idx = ComboTracker.INSTANCE.pickAttack(pid, attrs, player.tickCount);
-                AttackDefinition variant = attrs.attacks.get(idx);
+                idx = chosen != null && chosen >= 0 && chosen < attrs.attacks.size()
+                        ? chosen : ComboTracker.INSTANCE.pickAttack(pid, attrs, player.tickCount);
+                variant = attrs.attacks.get(idx);
                 variantDamageMult = variant.damageMultiplier;
-                hitDelay          = variant.hitDelay;
+                // The swing is stretched over one cooldown, so damage lands at the same share of it
+                hitDelay          = variant.impact > 0f
+                        ? Math.max(1, Math.round(variant.impact * player.getCurrentItemAttackStrengthDelay()
+                                / Math.max(0.1f, variant.speedMultiplier)))
+                        : variant.hitDelay;
             }
+
+            // The swing's own speed sets the wait: a heavy locks you longer, a light frees you sooner
+            attackReadyAtTick.put(pid, now + calcLockTicks(player, variant == null ? 1f : variant.speedMultiplier));
 
             float situationMult        = isDualWielding(player) ? DUAL_WIELD_DMG_MULT
                                        : isFocused(player)      ? TWO_HANDED_FOCUS_MULT
@@ -235,7 +258,7 @@ public class CombatHandler {
                     if (dmgAttr != null) {
                         // AOE targets don't receive the crit multiplier
                         aoeDamage = (float) dmgAttr.getValue()
-                                * AoeCalculator.getDamageMult(attrs.category)
+                                * AoeCalculator.getDamageMult(player, attrs.category)
                                 * variantSituationMult;
                     }
                 }
@@ -243,15 +266,17 @@ public class CombatHandler {
                         player, event.getTarget(),
                         combinedMult, speedBonus, aoeDamage,
                         attrs != null ? attrs.category : null,
-                        now + hitDelay, wasCrit));
+                        now + hitDelay, wasCrit, variant));
             } else {
+                MinecraftForge.EVENT_BUS.post(new com.bromax.bromaxbattle.api.BhbHitEvent(
+                        player, event.getTarget(), variant, attrs != null ? attrs.category : null, wasCrit));
                 if (combinedMult != 1.0f) pendingDamageMult.put(pid, combinedMult);
                 if (speedBonus > 0f)      pendingFlatBonus.put(pid, speedBonus);
                 if (attrs != null && AoeCalculator.hasAoe(attrs.category)) {
                     AttributeInstance dmgAttr = player.getAttribute(Attributes.ATTACK_DAMAGE);
                     if (dmgAttr != null) {
                         float aoeDamage = (float) dmgAttr.getValue()
-                                * AoeCalculator.getDamageMult(attrs.category)
+                                * AoeCalculator.getDamageMult(player, attrs.category)
                                 * variantSituationMult;
                         if (aoeDamage > 0) {
                             List<LivingEntity> aoeTargets = AoeCalculator.getTargets(
@@ -270,7 +295,9 @@ public class CombatHandler {
 
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return; // NeoForge fires .Post only
+        if (event.phase != TickEvent.Phase.END) return;
+        com.bromax.bromaxbattle.overpower.dualwield.DualWield.tick(event.getServer());
+
         if (com.bromax.bromaxbattle.config.BromaxBattleConfig.enableSpeedDamageBonus()) {
             for (Player p : event.getServer().getPlayerList().getPlayers()) {
                 SpeedTracker.tick(p);
@@ -310,10 +337,11 @@ public class CombatHandler {
         float enchantBonus = getEnchantBonus(hit.attacker, held, hit.primaryTarget, baseDmg);
         float totalDmg     = (baseDmg + enchantBonus) * hit.combinedMult + hit.flatBonus;
 
-        // Knockback — base attribute + sprint bonus (mirrors vanilla)
+        // Knockback — attribute + Knockback-type enchantments + sprint bonus (mirrors vanilla)
         if (hit.primaryTarget instanceof LivingEntity le) {
-            double kb = hit.attacker.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
-            if (hit.attacker.isSprinting()) kb += 1.0;
+            float kb = (float) hit.attacker.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
+            kb += EnchantmentHelper.getKnockbackBonus(hit.attacker);
+            if (hit.attacker.isSprinting()) kb += 1.0f;
             if (kb > 0) {
                 float yaw = hit.attacker.getYRot() * (float)(Math.PI / 180.0);
                 le.knockback(kb * 0.5, Math.sin(yaw), -Math.cos(yaw));
@@ -321,26 +349,46 @@ public class CombatHandler {
         }
 
         clearOwnInvulnerability(hit.primaryTarget, hit.attacker);
+        boolean landed = false;
+        com.bromax.bromaxbattle.api.BhbApi.beginHit(new com.bromax.bromaxbattle.api.BhbHitContext(
+                hit.attacker, held, hit.variant, hit.category, false));
         try {
-            hit.primaryTarget.hurt(dmgSrc, totalDmg);
+            landed = hit.primaryTarget.hurt(dmgSrc, totalDmg);
         } catch (Exception e) {
             BromaxBattle.LOGGER.warn("[BHB] Pending hit failed: {}", e.getMessage());
+        } finally {
+            com.bromax.bromaxbattle.api.BhbApi.endHit();
+        }
+        if (landed) {
+            MinecraftForge.EVENT_BUS.post(new com.bromax.bromaxbattle.api.BhbHitEvent(
+                    hit.attacker, hit.primaryTarget, hit.variant, hit.category, hit.wasCrit));
+            // cancelling the vanilla attack also drops its sounds, so give the landing one back
+            CombatSounds.playImpact(hit.primaryTarget, hit.category, hit.variant);
         }
 
+        // Item on-hit behaviour + durability, as vanilla's Player.attack does it: hurtEnemy runs
+        // the weapon's own effects (Fiery Sword fire, etc.), postHurtEnemy costs the durability.
         ItemStack weapon = hit.attacker.getMainHandItem();
-        if (!weapon.isEmpty()) weapon.hurtAndBreak(1, hit.attacker, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        if (landed && !weapon.isEmpty() && hit.primaryTarget instanceof LivingEntity victim) {
+            try {
+                weapon.hurtEnemy(victim, hit.attacker);   // 1.20.1: runs on-hit effects and costs durability
+            } catch (Exception e) {
+                BromaxBattle.LOGGER.warn("[BHB] Weapon on-hit failed: {}", e.getMessage());
+            }
+        }
 
         // Reset cooldown bar so the indicator refill plays for the next attack
         hit.attacker.resetAttackStrengthTicker();
 
-        // Post-attack enchantment effects (fire aspect, etc.)
-        try {
-            // 1.20.1 equivalent of Player.attack's enchantment follow-ups
-            int fireAspect = EnchantmentHelper.getFireAspect(hit.attacker);
-            if (fireAspect > 0) hit.primaryTarget.setSecondsOnFire(fireAspect * 4);
-            if (hit.primaryTarget instanceof LivingEntity le) EnchantmentHelper.doPostHurtEffects(le, hit.attacker);
-            EnchantmentHelper.doPostDamageEffects(hit.attacker, hit.primaryTarget);
-        } catch (Exception ignored) {
+        // Post-attack enchantment effects (fire aspect, etc.), only for hits that landed
+        if (landed) {
+            try {
+                int fireAspect = EnchantmentHelper.getFireAspect(hit.attacker);
+                if (fireAspect > 0) hit.primaryTarget.setSecondsOnFire(fireAspect * 4);
+                if (hit.primaryTarget instanceof LivingEntity le) EnchantmentHelper.doPostHurtEffects(le, hit.attacker);
+                EnchantmentHelper.doPostDamageEffects(hit.attacker, hit.primaryTarget);
+            } catch (Exception ignored) {
+            }
         }
 
         // Crit particles + sound — wasCrit is already baked into totalDmg
@@ -421,17 +469,6 @@ public class CombatHandler {
         if (event.getSource() == null) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity)) return;
         lastCombatHitTick.put(player.getUUID(), player.level().getGameTime());
-
-        // BHB blocking: player holds RMB on a BHB weapon
-        if (player.isBlocking()) {
-            ItemStack held = player.getMainHandItem();
-            if (WeaponRegistry.INSTANCE.getAttributes(held) != null) {
-                event.setAmount(event.getAmount() * BLOCK_DAMAGE_MULT);
-                // Item cooldown (synced to client, prevents immediate re-block)
-                player.getCooldowns().addCooldown(held.getItem(), BLOCK_COOLDOWN_TICKS);
-                player.stopUsingItem();
-            }
-        }
     }
 
     @SubscribeEvent
@@ -457,14 +494,19 @@ public class CombatHandler {
         pendingOffhandHits.remove(id);
         clientOffhandTurn.remove(id);
         serverOffhandTurn.remove(id);
-        // Release any active block so the item use state doesn't linger
-        if (player.isUsingItem()) player.stopUsingItem();
+        chosenVariant.remove(id);
     }
 
     @SubscribeEvent
     public void onSwingEmpty(PlayerInteractEvent.LeftClickEmpty event) {
         Player player = event.getEntity();
         if (!player.level().isClientSide) return;
+        // A swing at empty air sends no attack packet, so the server would keep the guard up
+        // while the swing replaces its pose
+        if (com.bromax.bromaxbattle.client.GuardClient.isGuarding(player)) {
+            com.bromax.bromaxbattle.overpower.network.OpNetwork.sendToServer(
+                    new com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardToggle());
+        }
         triggerAnimation(player, false);
     }
 
@@ -475,20 +517,24 @@ public class CombatHandler {
         if (isDualWielding(player)) {
             clientOffhandTurn.put(pid, !clientOffhandTurn.getOrDefault(pid, false));
         }
-        triggerAnimation(player, true);
+        int idx = triggerAnimation(player, true);
+        // The server applies this variant's damage, so the hit always matches the swing shown
+        if (idx >= 0) com.bromax.bromaxbattle.overpower.network.OpNetwork.sendToServer(
+                new com.bromax.bromaxbattle.overpower.network.OpNetwork.AttackVariant(idx));
     }
 
-    private void triggerAnimation(Player player, boolean dualWieldTurn) {
+    /** Picks this swing's variant and plays it; returns the variant index, or -1 for no BHB weapon. */
+    private int triggerAnimation(Player player, boolean dualWieldTurn) {
+        int idx = -1;
         try {
             UUID pid = player.getUUID();
             ItemStack held = player.getMainHandItem();
             WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(held);
-            if (attrs == null || attrs.attacks.isEmpty()) return;
+            if (attrs == null || attrs.attacks.isEmpty()) return -1;
 
-            int idx = ComboTracker.INSTANCE.pickAttack(pid, attrs, player.tickCount);
-            if (idx < 0 || idx >= attrs.attacks.size()) return;
+            idx = ComboTracker.INSTANCE.pickAttackRandom(attrs, clientRandom);
             AttackDefinition attack = attrs.attacks.get(idx);
-            if (attack == null || attack.animation == null) return;
+            if (attack == null || attack.animation == null) return idx;
 
             // Tell the cooldown-bar indicator what variant just fired
             com.bromax.bromaxbattle.client.VariantIndicator.update(attack);
@@ -496,10 +542,21 @@ public class CombatHandler {
             AnimationDefinition anim = AnimationRegistry.INSTANCE.get(attack.animation);
             if (anim == null) {
                 BromaxBattle.LOGGER.warn("[BHB] Animation not found: {}", attack.animation);
-                return;
+                return idx;
             }
 
+            com.bromax.bromaxbattle.client.SwingSounds.schedule(player, attrs.category, attack);
+            if (player instanceof net.minecraft.client.player.LocalPlayer local)
+                com.bromax.bromaxbattle.client.HoldAttack.onSwing(local, attack);
+
             float speed = liveSpeedMultiplier(player) * attack.speedMultiplier;
+
+            // keep BHB's own clock (grip, lunge, movement slow) in step with playerAnimator
+            boolean offhandSwing = dualWieldTurn && isDualWielding(player) && clientOffhandTurn.getOrDefault(pid, false);
+            if (!offhandSwing && player instanceof net.minecraft.client.player.AbstractClientPlayer p) {
+                float fitted = com.bromax.bromaxbattle.client.PlayerAnim.fittedSpeed(p, attack.animation, attack.speedMultiplier);
+                if (fitted > 0f) speed = fitted;
+            }
 
             if (dualWieldTurn && isDualWielding(player)) {
                 if (clientOffhandTurn.getOrDefault(pid, false)) {
@@ -510,14 +567,20 @@ public class CombatHandler {
             } else {
                 AnimationController.INSTANCE.play(pid, anim, speed);
             }
+            if (!offhandSwing
+                    && player instanceof net.minecraft.client.player.AbstractClientPlayer client) {
+                com.bromax.bromaxbattle.client.PlayerAnim.tryPlay(client, attack.animation, attack.speedMultiplier);
+            }
         } catch (Exception e) {
             BromaxBattle.LOGGER.warn("[BHB] triggerAnimation failed: {}", e.getMessage());
         }
+        return idx;
     }
 
     // -------------------------------------------------------------------------
 
     private static boolean isDualWielding(Player player) {
+        if (com.bromax.bromaxbattle.api.BhbApi.isDualWieldHandledExternally()) return false;
         WeaponAttributes mainAttrs = WeaponRegistry.INSTANCE.getAttributes(player.getMainHandItem());
         if (mainAttrs != null && mainAttrs.category.isTwoHanded()) return false;
         ItemStack offhand = player.getItemBySlot(EquipmentSlot.OFFHAND);
@@ -535,6 +598,9 @@ public class CombatHandler {
     private static boolean isFocused(Player player) {
         WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(player.getMainHandItem());
         if (attrs == null || !attrs.category.isTwoHanded()) return false;
+        // BMM weapons get their bonus from their own Two-Handed trait; adding ours would double it
+        if ("bromax_melees".equals(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .getKey(player.getMainHandItem().getItem()).getNamespace())) return false;
         return player.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty();
     }
 
@@ -563,7 +629,7 @@ public class CombatHandler {
         }
     }
 
-    private static long calcLockTicks(Player player) {
+    private static long calcLockTicks(Player player, float variantSpeed) {
         try {
             AttributeInstance attr = player.getAttribute(Attributes.ATTACK_SPEED);
             if (attr == null) return 12L;
@@ -575,8 +641,8 @@ public class CombatHandler {
             // and refusing clicks made on a full cooldown bar.
             // (epsilon: attribute sums like 4.0 - 2.4 land a hair under 1.6, which
             // would otherwise push 12.0 up to 13)
-            long ticks = (long) Math.ceil(20.0 / speed - 0.5 - 1e-6);
-            return Math.max(4L, Math.min(50L, ticks));
+            long ticks = (long) Math.ceil(20.0 / speed / Math.max(0.1f, variantSpeed) - 0.5 - 1e-6);
+            return Math.max(4L, Math.min(300L, ticks));
         } catch (Exception e) {
             return 12L;
         }

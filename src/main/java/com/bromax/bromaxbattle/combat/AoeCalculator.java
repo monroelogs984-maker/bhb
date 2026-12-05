@@ -25,57 +25,89 @@ public class AoeCalculator {
 
     static final int MAX_TARGETS = 8;
 
-    // Three AOE archetypes:
-    //   BALANCED  — medium radius, medium arc (~55°)  e.g. shortswords, axes, blunt
-    //   WIDE      — wider arc (~80–85°), similar radius  e.g. greatswords, scythes
-    //   FORWARD   — long radius, narrow arc (~12–22°)  e.g. spears, rapiers, lance
+    /** The three reach shapes: sweep length, sweep half-angle, and extra reach on the aimed target. */
+    public enum Shape {
+        STANDARD(2.5f, 55f, 0f),
+        LONG    (5.0f, 27.5f, 1.5f),
+        WIDE    (2.0f, 100f, 0f);
+
+        final float radius, halfArc;
+        public final float extraReach;
+
+        Shape(float radius, float halfArc, float extraReach) {
+            this.radius = radius;
+            this.halfArc = halfArc;
+            this.extraReach = extraReach;
+        }
+    }
+
     private static final EnumMap<WeaponCategory, Profile> PROFILES = new EnumMap<>(WeaponCategory.class);
+    private static final EnumMap<WeaponCategory, Shape> SHAPES = new EnumMap<>(WeaponCategory.class);
+
+    private static void put(Shape shape, WeaponCategory cat, float damageMult) {
+        SHAPES.put(cat, shape);
+        PROFILES.put(cat, new Profile(shape.radius, shape.halfArc, damageMult));
+    }
+
+    /** This weapon type's reach shape, or null for types that have none (ranged). */
+    public static Shape shape(WeaponCategory cat) {
+        return SHAPES.get(cat);
+    }
+
+    /** How much further than normal this weapon can hit the enemy being aimed at. */
+    public static float extraReach(WeaponCategory cat) {
+        if (cat == WeaponCategory.PIKE) return 2.0f;   // the longest polearm of all
+        Shape shape = SHAPES.get(cat);
+        return shape == null ? 0f : shape.extraReach;
+    }
+
     static {
-        // ── BALANCED ──────────────────────────────────────────────────────────
-        PROFILES.put(WeaponCategory.SHORTSWORD,        new Profile(2.2f, 55f, 0.55f));
-        PROFILES.put(WeaponCategory.LONGSWORD,         new Profile(2.6f, 55f, 0.60f));
-        PROFILES.put(WeaponCategory.SABRE,             new Profile(2.5f, 55f, 0.58f));
-        PROFILES.put(WeaponCategory.FALCHION,          new Profile(2.4f, 55f, 0.58f));
-        PROFILES.put(WeaponCategory.KATANA,            new Profile(2.5f, 55f, 0.58f));
-        PROFILES.put(WeaponCategory.TWINBLADES,        new Profile(2.0f, 60f, 0.50f));
-        PROFILES.put(WeaponCategory.EXECUTIONER_SWORD, new Profile(2.6f, 50f, 0.72f));
-        PROFILES.put(WeaponCategory.DAGGER,            new Profile(1.5f, 55f, 0.45f));
-        PROFILES.put(WeaponCategory.HUNTERS_KNIFE,     new Profile(1.8f, 55f, 0.50f));
-        PROFILES.put(WeaponCategory.SAI,               new Profile(1.6f, 55f, 0.48f));
-        PROFILES.put(WeaponCategory.MACE,              new Profile(2.0f, 55f, 0.55f));
-        PROFILES.put(WeaponCategory.WARHAMMER,         new Profile(2.2f, 50f, 0.70f));
-        PROFILES.put(WeaponCategory.HAMMER,            new Profile(1.8f, 50f, 0.55f));
-        PROFILES.put(WeaponCategory.HANDAXE,           new Profile(2.0f, 55f, 0.55f));
-        PROFILES.put(WeaponCategory.BATTLEAXE,         new Profile(2.6f, 55f, 0.65f));
-        PROFILES.put(WeaponCategory.SICKLE,            new Profile(2.0f, 60f, 0.50f));
-        PROFILES.put(WeaponCategory.CLAW,              new Profile(1.6f, 60f, 0.48f));
-        PROFILES.put(WeaponCategory.NUNCHAKU,          new Profile(2.0f, 65f, 0.50f));
-        PROFILES.put(WeaponCategory.SWORD,             new Profile(2.5f, 55f, 0.60f));
-        PROFILES.put(WeaponCategory.AXE,               new Profile(2.0f, 55f, 0.55f));
-
-        // ── WIDE ──────────────────────────────────────────────────────────────
-        PROFILES.put(WeaponCategory.BROADSWORD,        new Profile(2.8f, 80f, 0.65f));
-        PROFILES.put(WeaponCategory.GREATSWORD,        new Profile(3.2f, 80f, 0.68f));
-        PROFILES.put(WeaponCategory.FLAMBERGE,         new Profile(3.2f, 80f, 0.65f));
-        PROFILES.put(WeaponCategory.ZWEIHANDER,        new Profile(3.5f, 85f, 0.68f));
-        PROFILES.put(WeaponCategory.GLAIVE,            new Profile(3.4f, 85f, 0.65f));
-        PROFILES.put(WeaponCategory.FLAIL,             new Profile(2.8f, 80f, 0.55f));
-        PROFILES.put(WeaponCategory.LUMBERAXE,         new Profile(2.8f, 80f, 0.65f));
-        PROFILES.put(WeaponCategory.SCYTHE,            new Profile(3.2f, 85f, 0.60f));
-        PROFILES.put(WeaponCategory.STAFF,             new Profile(2.2f, 75f, 0.50f));
-        PROFILES.put(WeaponCategory.QUARTERSTAFF,      new Profile(2.8f, 75f, 0.55f));
-
-        // ── LONG FORWARD ──────────────────────────────────────────────────────
-        PROFILES.put(WeaponCategory.RAPIER,            new Profile(2.8f, 18f, 0.45f));
-        PROFILES.put(WeaponCategory.SPEAR,             new Profile(3.5f, 18f, 0.55f));
-        PROFILES.put(WeaponCategory.TRIDENT,           new Profile(3.3f, 22f, 0.58f));
-        PROFILES.put(WeaponCategory.HALBERD,           new Profile(3.2f, 22f, 0.62f));
-        PROFILES.put(WeaponCategory.LANCE,             new Profile(4.0f, 12f, 0.60f));
-        PROFILES.put(WeaponCategory.GREATHAMMER,       new Profile(2.5f, 20f, 0.75f));
-        PROFILES.put(WeaponCategory.CLEAVER,           new Profile(2.2f, 20f, 0.65f));
-        PROFILES.put(WeaponCategory.GAUNTLETS,         new Profile(1.5f, 22f, 0.45f));
-        PROFILES.put(WeaponCategory.WHIP,              new Profile(5.0f, 10f, 0.45f));
-        PROFILES.put(WeaponCategory.POLEARM,           new Profile(3.0f, 22f, 0.60f));
+        put(Shape.STANDARD, WeaponCategory.SHORTSWORD, 0.55f);
+        put(Shape.STANDARD, WeaponCategory.LONGSWORD, 0.60f);
+        put(Shape.STANDARD, WeaponCategory.SABRE, 0.58f);
+        put(Shape.STANDARD, WeaponCategory.FALCHION, 0.58f);
+        put(Shape.STANDARD, WeaponCategory.KATANA, 0.58f);
+        put(Shape.STANDARD, WeaponCategory.TWINBLADES, 0.50f);
+        put(Shape.STANDARD, WeaponCategory.EXECUTIONER_SWORD, 0.72f);
+        put(Shape.STANDARD, WeaponCategory.DAGGER, 0.45f);
+        put(Shape.STANDARD, WeaponCategory.STILETTO, 0.45f);
+        put(Shape.STANDARD, WeaponCategory.HUNTERS_KNIFE, 0.50f);
+        put(Shape.STANDARD, WeaponCategory.SAI, 0.48f);
+        put(Shape.STANDARD, WeaponCategory.MACE, 0.55f);
+        put(Shape.STANDARD, WeaponCategory.WARHAMMER, 0.70f);
+        put(Shape.STANDARD, WeaponCategory.HAMMER, 0.55f);
+        put(Shape.STANDARD, WeaponCategory.HANDAXE, 0.55f);
+        put(Shape.STANDARD, WeaponCategory.BATTLEAXE, 0.65f);
+        put(Shape.STANDARD, WeaponCategory.SICKLE, 0.50f);
+        put(Shape.STANDARD, WeaponCategory.CLAW, 0.48f);
+        put(Shape.STANDARD, WeaponCategory.NUNCHAKU, 0.50f);
+        put(Shape.STANDARD, WeaponCategory.SWORD, 0.60f);
+        put(Shape.STANDARD, WeaponCategory.AXE, 0.55f);
+        put(Shape.STANDARD, WeaponCategory.GAUNTLETS, 0.45f);
+        put(Shape.STANDARD, WeaponCategory.CLEAVER, 0.65f);
+        put(Shape.WIDE, WeaponCategory.BROADSWORD, 0.65f);
+        put(Shape.WIDE, WeaponCategory.GREATSWORD, 0.68f);
+        put(Shape.WIDE, WeaponCategory.FLAMBERGE, 0.65f);
+        put(Shape.WIDE, WeaponCategory.ZWEIHANDER, 0.68f);
+        put(Shape.WIDE, WeaponCategory.GLAIVE, 0.65f);
+        put(Shape.WIDE, WeaponCategory.FLAIL, 0.55f);
+        put(Shape.WIDE, WeaponCategory.LUMBERAXE, 0.65f);
+        put(Shape.WIDE, WeaponCategory.SCYTHE, 0.60f);
+        put(Shape.WIDE, WeaponCategory.STAFF, 0.50f);
+        put(Shape.WIDE, WeaponCategory.QUARTERSTAFF, 0.55f);
+        put(Shape.WIDE, WeaponCategory.GREATHAMMER, 0.75f);
+        put(Shape.WIDE, WeaponCategory.GREATAXE, 0.68f);
+        put(Shape.LONG, WeaponCategory.RAPIER, 0.45f);
+        put(Shape.LONG, WeaponCategory.SPEAR, 0.55f);
+        put(Shape.LONG, WeaponCategory.TRIDENT, 0.58f);
+        put(Shape.LONG, WeaponCategory.HALBERD, 0.62f);
+        put(Shape.LONG, WeaponCategory.LANCE, 0.60f);
+        put(Shape.LONG, WeaponCategory.WHIP, 0.45f);
+        put(Shape.LONG, WeaponCategory.POLEARM, 0.60f);
+        put(Shape.LONG, WeaponCategory.PIKE, 0.55f);
+        // the two that stretch further than their shape
+        PROFILES.put(WeaponCategory.PIKE, new Profile(5.5f, 27.5f, 0.55f));
+        PROFILES.put(WeaponCategory.WHIP, new Profile(6.0f, 27.5f, 0.45f));
     }
 
     public static boolean hasAoe(WeaponCategory cat) {
@@ -85,6 +117,23 @@ public class AoeCalculator {
     public static float getDamageMult(WeaponCategory cat) {
         Profile p = PROFILES.get(cat);
         return p != null ? p.damageMult : 0f;
+    }
+
+    /**
+     * The category's AOE multiplier raised by Sweeping Edge (or any enchantment that adds
+     * sweeping damage ratio): the ratio closes that share of the gap to full damage, so
+     * Sweeping Edge III (0.75) takes a 0.60 longsword sweep to 0.90. Item base ratios
+     * (base_* modifiers some mods put on swords) don't count, so unenchanted balance is unchanged.
+     */
+    public static float getDamageMult(Player player, WeaponCategory cat) {
+        float base = getDamageMult(cat);
+        if (base <= 0f) return 0f;
+        float ratio = enchantSweepRatio(player);
+        return base + (1f - base) * Math.min(1f, ratio);
+    }
+
+    private static float enchantSweepRatio(Player player) {
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.getSweepingDamageRatio(player);
     }
 
     public static List<LivingEntity> getTargets(Player player, Entity primaryTarget, WeaponCategory cat) {

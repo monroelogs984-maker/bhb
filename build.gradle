@@ -3,7 +3,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = '1.4.0-1.20.1'
+version = '3.0.0-1.20.1'
 group = 'com.bromax.bromaxbattle'
 archivesBaseName = 'bromax_battle'
 
@@ -16,6 +16,7 @@ minecraft {
         client {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
+            if (project.hasProperty('opTest')) property 'bhb.optest', 'true'
             // Unattended animation preview: ./gradlew runClient -PbhbPreview=all (or a name filter); add -PbhbGrips for grip sheets
             if (project.hasProperty('bhbPreview')) property 'bhb.preview', project.property('bhbPreview')
             if (project.hasProperty('bhbGrips')) property 'bhb.preview.grips', 'true'
@@ -29,6 +30,8 @@ minecraft {
             }
         }
         server {
+            args '--nogui'
+            if (project.hasProperty('opTest')) property 'bhb.optest', 'true'
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
             mods {
@@ -38,7 +41,12 @@ minecraft {
     }
 }
 
+repositories {
+    maven { url = 'https://maven.kosmx.dev/' }
+}
+
 dependencies {
+    implementation fg.deobf("dev.kosmx.player-anim:player-animation-lib-forge:1.0.2-rc1+1.20")
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
@@ -64,13 +72,3 @@ jar {
 
 jar.finalizedBy('reobfJar')
 
-task deploy {
-    dependsOn build
-    doLast {
-        copy {
-            from "build/libs/${archivesBaseName}-${version}.jar"
-            into '/home/glenn/Documents/curseforge/minecraft/Instances/1.20.1 (1)/mods'
-        }
-        println "[DEPLOY] bromax_battle → 1.20.1 test instance"
-    }
-}

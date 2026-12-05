@@ -1,0 +1,20 @@
+{
+  "name": "Weapon Types",
+  "icon": "minecraft:iron_sword",
+  "category": "bromax_battle:battle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every melee weapon belongs to a $(l)weapon type$(): shortsword, greatsword, spear, warhammer, dagger and dozens more. Modded weapons are sorted into a type automatically.$(br2)The type decides how the weapon swings, how far it sweeps and how it fares in the $(l:bromax_battle:overpower/the_bar)Overpower$() system."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Some types are $(l)two-handed$(): greatswords, broadswords, battleaxes, greataxes, polearms, spears, pikes, tridents, twinblades, scythes and staves, among others. With an empty off hand they deal $(bold)15% more damage$(). BROMAX's Many Melees weapons use their own Two-Handed trait for this instead.$(br2)Hold $(bold)Shift$() over a weapon's tooltip, or set it on a $(l:bromax_battle:tools/bench)Weaponsmith's Bench$(), to see its type."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Anything BHB doesn't recognise as a weapon, including bare hands and most tools, attacks exactly as in vanilla, with no variants and no Overpower ratings."
+    }
+  ]
+}

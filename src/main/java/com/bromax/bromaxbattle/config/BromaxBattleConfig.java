@@ -13,6 +13,8 @@ public class BromaxBattleConfig {
     public static final ForgeConfigSpec.DoubleValue  COMBO_RESET_TICKS;
     public static final ForgeConfigSpec.DoubleValue  BASE_REACH;
     public static final ForgeConfigSpec.BooleanValue ENABLE_SPEED_DAMAGE_BONUS;
+    public static final ForgeConfigSpec.DoubleValue  COMBAT_SOUND_VOLUME;
+    public static final ForgeConfigSpec.BooleanValue HOLD_TO_ATTACK;
 
     static {
         BUILDER.push("classifier");
@@ -33,6 +35,12 @@ public class BromaxBattleConfig {
                    + "5% of base weapon damage at sprint speed, 10% at sprint-jump speed, "
                    + "15% beyond vanilla max (mounts, elytra, speed effects).")
             .define("enableSpeedDamageBonus", true);
+        HOLD_TO_ATTACK = BUILDER
+            .comment("Holding the attack button with a BHB melee weapon keeps swinging.")
+            .define("holdToAttack", true);
+        COMBAT_SOUND_VOLUME = BUILDER
+            .comment("Volume of BHB's swing and impact sounds. 0 turns them off.")
+            .defineInRange("combatSoundVolume", 1.0, 0.0, 2.0);
         BUILDER.pop();
 
         SPEC = BUILDER.build();
@@ -46,4 +54,6 @@ public class BromaxBattleConfig {
     public static float   comboResetTicks()          { return COMBO_RESET_TICKS.get().floatValue(); }
     public static float   baseReach()                { return BASE_REACH.get().floatValue(); }
     public static boolean enableSpeedDamageBonus()   { return ENABLE_SPEED_DAMAGE_BONUS.get(); }
+    public static boolean holdToAttack()             { return HOLD_TO_ATTACK.get(); }
+    public static float   combatSoundVolume()        { return COMBAT_SOUND_VOLUME.get().floatValue(); }
 }

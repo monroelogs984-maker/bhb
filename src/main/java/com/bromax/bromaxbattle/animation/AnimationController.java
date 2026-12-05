@@ -2,6 +2,7 @@ package com.bromax.bromaxbattle.animation;
 
 import com.bromax.bromaxbattle.BromaxBattle;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -56,6 +57,7 @@ public class AnimationController {
 
     public void play(UUID playerId, AnimationDefinition animation, float speedMultiplier) {
         if (playerId == null || animation == null) return;
+        com.bromax.bromaxbattle.client.PlayerAnim.stop(playerId);
         if (!Float.isFinite(speedMultiplier) || speedMultiplier < 0.1f) speedMultiplier = 0.1f;
         if (speedMultiplier > 5.0f) speedMultiplier = 5.0f;
 
@@ -97,6 +99,26 @@ public class AnimationController {
         lastInterpNanos.put(playerId, System.nanoTime());
     }
 
+    /** Plays {@code animation} and then holds its last frame until {@link #release} or another play. */
+    public void hold(UUID playerId, AnimationDefinition animation) {
+        play(playerId, animation, 1.0f);
+        AnimationState s = states.get(playerId);
+        if (s != null) s.holdAtEnd = true;
+    }
+
+    /** Ends a held pose started with {@link #hold}, blending back to neutral. */
+    public void release(UUID playerId, AnimationDefinition animation) {
+        AnimationState s = states.get(playerId);
+        if (s == null || !s.holdAtEnd || s.animation != animation) return;
+        s.holdAtEnd = false;
+        s.frozen = false;
+    }
+
+    public boolean isHolding(UUID playerId, AnimationDefinition animation) {
+        AnimationState s = states.get(playerId);
+        return s != null && s.holdAtEnd && s.animation == animation;
+    }
+
     public void playOffhand(UUID playerId, AnimationDefinition animation, float speedMultiplier) {
         if (playerId == null || animation == null) return;
         if (!Float.isFinite(speedMultiplier) || speedMultiplier < 0.1f) speedMultiplier = 0.1f;
@@ -117,6 +139,12 @@ public class AnimationController {
     public boolean isPlaying(UUID playerId) {
         AnimationState s = states.get(playerId);
         return s != null && !s.isMainBodyComplete();
+    }
+
+    /** Id of the animation currently playing in the main or off-hand slot (null if none). */
+    public ResourceLocation currentAnimation(UUID playerId, boolean offhand) {
+        AnimationState s = (offhand ? offhandStates : states).get(playerId);
+        return s == null ? null : s.animation.id;
     }
 
     public boolean isOffhandPlaying(UUID playerId) {
@@ -154,7 +182,7 @@ public class AnimationController {
      */
     public float[] getArmAngles(UUID playerId, boolean mainhand, float partialTick) {
         AnimationState state = mainhand ? states.get(playerId) : offhandStates.get(playerId);
-        if (state == null || state.cachedDeltas == null) return null;
+        if (state == null || state.external || state.cachedDeltas == null) return null;
 
         BoneTarget bone = mainhand ? BoneTarget.RIGHT_ARM : BoneTarget.LEFT_ARM;
         int ord = bone.ordinal();
@@ -221,6 +249,12 @@ public class AnimationController {
         float tickInterp = Math.max(0f, state.tickF - (1f - pt) * state.speedMultiplier);
 
         float blend = state.getBlendFactor(tickInterp);
+        if (state.external) {
+            // turn back together with playerAnimator's return to neutral
+            float back = Math.max(0f, Math.min(1f, (tickInterp - state.externalEnd)
+                    / Math.max(1f, state.externalStop - state.externalEnd)));
+            blend = 1f - back * back * (3f - 2f * back);
+        }
         float hitStart = Math.max(1f, state.animation.hitWindowStart);
         float ramp = Math.min(1f, tickInterp / hitStart);
         ramp = ramp * ramp * (3f - 2f * ramp); // smoothstep
@@ -228,6 +262,51 @@ public class AnimationController {
         if (factor <= 0.001f) return null;
 
         return new org.joml.Quaternionf().slerp(grip.rotation, factor);
+    }
+
+    /** Used while playerAnimator draws the body, so the grip still turns smoothly. */
+    public void setPartialTick(UUID playerId, float partialTick) {
+        cachedPartialTick.put(playerId, partialTick);
+    }
+
+    /** The main-hand animation's tick, interpolated the same way the grip is. */
+    public float interpolatedTick(UUID playerId) {
+        AnimationState s = states.get(playerId);
+        if (s == null) return 0f;
+        if (s.frozen) return s.tickF;
+        return Math.max(0f, s.tickF - (1f - cachedPartialTick.getOrDefault(playerId, 1.0f)) * s.speedMultiplier);
+    }
+
+    public void markOffhandExternal(UUID playerId, float endTick, float stopTick) {
+        AnimationState s = offhandStates.get(playerId);
+        if (s == null) return;
+        s.external = true;
+        s.externalEnd = endTick;
+        s.externalStop = stopTick;
+    }
+
+    public boolean isOffhandExternal(UUID playerId) {
+        AnimationState s = offhandStates.get(playerId);
+        return s != null && s.external;
+    }
+
+    public float interpolatedOffhandTick(UUID playerId) {
+        AnimationState s = offhandStates.get(playerId);
+        if (s == null) return 0f;
+        return Math.max(0f, s.tickF - (1f - cachedPartialTick.getOrDefault(playerId, 1.0f)) * s.speedMultiplier);
+    }
+
+    public void markExternal(UUID playerId, float endTick, float stopTick) {
+        AnimationState s = states.get(playerId);
+        if (s == null) return;
+        s.external = true;
+        s.externalEnd = endTick;
+        s.externalStop = stopTick;
+    }
+
+    public boolean isExternal(UUID playerId) {
+        AnimationState s = states.get(playerId);
+        return s != null && s.external;
     }
 
     /** Throttled interpolation partial tick for this player (same source the model uses). */
@@ -248,6 +327,13 @@ public class AnimationController {
             if (state.frozen) return false;
             try {
                 state.tickF += state.speedMultiplier;
+                if (state.holdAtEnd && state.tickF >= state.animation.duration) {
+                    state.tickF = state.animation.duration;
+                    state.refreshCache();
+                    state.refreshCache(); // prev == current: no interpolation while held
+                    state.frozen = true;
+                    return false;
+                }
                 if (state.isComplete()) return true;
                 if (state.tickF > state.animation.duration * 4f) return true;
                 state.refreshCache();
@@ -279,6 +365,9 @@ public class AnimationController {
 
         AnimationState mainhand = states.get(playerId);
         AnimationState offhand  = offhandStates.get(playerId);
+        // never redraw the old pose once playerAnimator has finished its swing
+        if (mainhand != null && mainhand.external) mainhand = null;
+        if (offhand != null && offhand.external) offhand = null;
 
         if (!Float.isFinite(partialTick)) partialTick = 1.0f;
         else partialTick = Math.max(0f, Math.min(1f, partialTick));
@@ -319,7 +408,9 @@ public class AnimationController {
             // A real off-hand attack animates the left arm itself
             AnimationState driver = mainhand != null ? mainhand : (offhand == null ? idle : null);
             if (driver != null && driver.cachedDeltas != null && driver.animation.blendMask.contains(BoneTarget.LEFT_ARM)) {
-                poseOffArm(model, driver.animation.category, driver.getBlendFactor(driver.tickF));
+                // A two-handed grip needs a free off hand; holding something there, swing it one-handed
+                boolean offHandFree = model.leftArmPose == HumanoidModel.ArmPose.EMPTY;
+                poseOffArm(model, driver.animation.category, offHandFree, driver.getBlendFactor(driver.tickF));
             }
         } catch (Exception e) {
             BromaxBattle.LOGGER.error("[BHB] Animation render error for {}, clearing: {}", playerId, e.getMessage());
@@ -520,7 +611,8 @@ public class AnimationController {
      * weapons (gauntlets, claws, sai, nunchaku) and bows keep their authored left arm.
      * {@code weight} fades the override in and out with the animation's own blend.
      */
-    private static void poseOffArm(HumanoidModel<?> model, com.bromax.bromaxbattle.weapon.WeaponCategory cat, float weight) {
+    private static void poseOffArm(HumanoidModel<?> model, com.bromax.bromaxbattle.weapon.WeaponCategory cat,
+                                   boolean offHandFree, float weight) {
         if (cat == null || cat.isRanged() || weight <= 0.001f) return;
         switch (cat) {
             case GAUNTLETS, CLAW, SAI, NUNCHAKU -> { return; }
@@ -528,7 +620,7 @@ public class AnimationController {
         }
         ModelPart right = model.rightArm, left = model.leftArm;
         float tx, ty, tz;
-        if (cat.isTwoHanded()) {
+        if (cat.isTwoHanded() && offHandFree) {
             org.joml.Vector3f hand = new org.joml.Quaternionf().rotationZYX(right.zRot, right.yRot, right.xRot)
                     .transform(new org.joml.Vector3f(-1f, HAND_REACH, 0f)).add(right.x, right.y, right.z);
             org.joml.Vector3f d = hand.sub(left.x, left.y, left.z);
