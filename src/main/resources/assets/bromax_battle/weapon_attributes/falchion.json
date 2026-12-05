@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:falchion_heavy", "impact": 0.4333,
       "weight": 20,
-      "speed_multiplier": 0.54,
+      "speed_multiplier": 0.543,
       "damage_multiplier": 1.84,
       "hit_delay": 17
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:falchion_light", "impact": 0.4000,
       "weight": 10,
       "speed_multiplier": 1.84,
-      "damage_multiplier": 0.54,
+      "damage_multiplier": 0.543,
       "hit_delay": 3
     }
   ]

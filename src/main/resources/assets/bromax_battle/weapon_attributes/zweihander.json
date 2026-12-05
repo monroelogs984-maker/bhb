@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:zweihander_heavy", "impact": 0.4318,
       "weight": 25,
-      "speed_multiplier": 0.429,
+      "speed_multiplier": 0.431,
       "damage_multiplier": 2.32,
       "hit_delay": 30
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:zweihander_light", "impact": 0.4211,
       "weight": 15,
       "speed_multiplier": 2.32,
-      "damage_multiplier": 0.429,
+      "damage_multiplier": 0.431,
       "hit_delay": 2
     }
   ]

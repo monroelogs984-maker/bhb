@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:cleaver_heavy", "impact": 0.4545,
       "weight": 20,
-      "speed_multiplier": 0.375,
+      "speed_multiplier": 0.5,
       "damage_multiplier": 2.0,
       "hit_delay": 28
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:cleaver_light", "impact": 0.2857,
       "weight": 30,
       "speed_multiplier": 2.0,
-      "damage_multiplier": 0.375,
+      "damage_multiplier": 0.5,
       "hit_delay": 2
     }
   ]

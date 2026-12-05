@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:gauntlets_heavy", "impact": 0.4138,
       "weight": 2,
-      "speed_multiplier": 0.375,
+      "speed_multiplier": 0.5,
       "damage_multiplier": 2.0,
       "hit_delay": 20
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:gauntlets_light", "impact": 0.3077,
       "weight": 8,
       "speed_multiplier": 2.0,
-      "damage_multiplier": 0.375,
+      "damage_multiplier": 0.5,
       "hit_delay": 1
     }
   ]

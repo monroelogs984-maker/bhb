@@ -14,6 +14,7 @@
 - Items BHB doesn't recognise as weapons now attack as in vanilla.
 
 ## Fixes
+- Many heavy and light swings did less damage per second than normal ones. All now match: a heavy is a bigger hit with a longer wait, a light a smaller hit with a shorter one.
 - Guard drops correctly on a missed swing.
 - Arms no longer show in first person during attacks.
 - No more log errors with GeckoLib installed.

@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:staff_heavy", "impact": 0.4048,
       "weight": 15,
-      "speed_multiplier": 0.291,
+      "speed_multiplier": 0.455,
       "damage_multiplier": 2.2,
       "hit_delay": 50
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:staff_light", "impact": 0.3750,
       "weight": 25,
       "speed_multiplier": 2.2,
-      "damage_multiplier": 0.291,
+      "damage_multiplier": 0.455,
       "hit_delay": 2
     }
   ]

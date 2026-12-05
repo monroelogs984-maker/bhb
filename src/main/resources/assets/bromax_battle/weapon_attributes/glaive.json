@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:glaive_heavy", "impact": 0.4390,
       "weight": 15,
-      "speed_multiplier": 0.375,
+      "speed_multiplier": 0.5,
       "damage_multiplier": 2.0,
       "hit_delay": 28
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:glaive_light", "impact": 0.4118,
       "weight": 15,
       "speed_multiplier": 2.0,
-      "damage_multiplier": 0.375,
+      "damage_multiplier": 0.5,
       "hit_delay": 3
     }
   ]

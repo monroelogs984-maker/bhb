@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:battleaxe_heavy", "impact": 0.4872,
       "weight": 15,
-      "speed_multiplier": 0.569,
+      "speed_multiplier": 0.625,
       "damage_multiplier": 1.6,
       "hit_delay": 17
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:battleaxe_light", "impact": 0.4000,
       "weight": 25,
       "speed_multiplier": 1.6,
-      "damage_multiplier": 0.569,
+      "damage_multiplier": 0.625,
       "hit_delay": 4
     }
   ]

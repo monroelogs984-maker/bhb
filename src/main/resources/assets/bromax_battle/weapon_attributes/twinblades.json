@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:twinblades_heavy", "impact": 0.4318,
       "weight": 2,
-      "speed_multiplier": 0.213,
+      "speed_multiplier": 0.417,
       "damage_multiplier": 2.4,
       "hit_delay": 16
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:twinblades_light", "impact": 0.2000,
       "weight": 8,
       "speed_multiplier": 2.4,
-      "damage_multiplier": 0.213,
+      "damage_multiplier": 0.417,
       "hit_delay": 3
     }
   ]

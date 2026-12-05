@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:hunters_knife_heavy", "impact": 0.4348,
       "weight": 25,
-      "speed_multiplier": 0.686,
+      "speed_multiplier": 0.714,
       "damage_multiplier": 1.4,
       "hit_delay": 10
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:hunters_knife_light", "impact": 0.3077,
       "weight": 35,
       "speed_multiplier": 1.4,
-      "damage_multiplier": 0.686,
+      "damage_multiplier": 0.714,
       "hit_delay": 2
     }
   ]

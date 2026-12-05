@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:halberd_heavy", "impact": 0.3947,
       "weight": 25,
-      "speed_multiplier": 0.686,
+      "speed_multiplier": 0.714,
       "damage_multiplier": 1.4,
       "hit_delay": 12
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:halberd_light", "impact": 0.4737,
       "weight": 15,
       "speed_multiplier": 1.4,
-      "damage_multiplier": 0.686,
+      "damage_multiplier": 0.714,
       "hit_delay": 2
     }
   ]

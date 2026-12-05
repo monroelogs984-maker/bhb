@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:flail_heavy", "impact": 0.4444,
       "weight": 30,
-      "speed_multiplier": 0.375,
+      "speed_multiplier": 0.5,
       "damage_multiplier": 2.0,
       "hit_delay": 30
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:flail_light", "impact": 0.3750,
       "weight": 30,
       "speed_multiplier": 2.0,
-      "damage_multiplier": 0.375,
+      "damage_multiplier": 0.5,
       "hit_delay": 3
     }
   ]

@@ -19,7 +19,7 @@
       "animation": "bromax_battle:executioner_sword_light", "impact": 0.3684,
       "weight": 5,
       "speed_multiplier": 2.2,
-      "damage_multiplier": 0.291,
+      "damage_multiplier": 0.455,
       "hit_delay": 3
     }
   ]

@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:lance_heavy", "impact": 0.3889,
       "weight": 6,
-      "speed_multiplier": 0.569,
+      "speed_multiplier": 0.625,
       "damage_multiplier": 1.6,
       "hit_delay": 14
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:lance_light", "impact": 0.4118,
       "weight": 4,
       "speed_multiplier": 1.6,
-      "damage_multiplier": 0.569,
+      "damage_multiplier": 0.625,
       "hit_delay": 3
     }
   ]

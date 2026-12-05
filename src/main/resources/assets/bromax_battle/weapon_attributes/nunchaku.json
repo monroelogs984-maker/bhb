@@ -11,7 +11,7 @@
     {
       "animation": "bromax_battle:nunchaku_heavy", "impact": 0.5000,
       "weight": 7,
-      "speed_multiplier": 0.569,
+      "speed_multiplier": 0.625,
       "damage_multiplier": 1.6,
       "hit_delay": 14
     },
@@ -19,7 +19,7 @@
       "animation": "bromax_battle:nunchaku_light", "impact": 0.2857,
       "weight": 13,
       "speed_multiplier": 1.6,
-      "damage_multiplier": 0.569,
+      "damage_multiplier": 0.625,
       "hit_delay": 2
     }
   ]
