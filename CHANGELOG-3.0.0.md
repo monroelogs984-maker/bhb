@@ -1,4 +1,4 @@
-# BHB 3.0.0 (1.21.1 NeoForge)
+# 3.0.0-Neoforge1.21.1
 
 **Requires playerAnimator.**
 
