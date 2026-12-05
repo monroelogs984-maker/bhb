@@ -2,7 +2,7 @@ plugins {
     id 'net.neoforged.gradle.userdev' version '7.1.38'
 }
 
-version = '1.5.0-Neoforge1.21.1'
+version = '3.0.0-Neoforge1.21.1'
 group = 'com.bromax.bromaxbattle'
 
 base {
@@ -24,6 +24,11 @@ runs {
         if (project.hasProperty('bhbPreview')) {
             systemProperty 'bhb.preview', project.property('bhbPreview')
         }
+        if (project.hasProperty('bhbFp')) {
+            systemProperty 'bhb.fp', project.property('bhbFp')
+            for (k in ['bhbFpForward', 'bhbFpDown']) if (project.hasProperty(k)) systemProperty(k == 'bhbFpForward' ? 'bhb.fp.forward' : 'bhb.fp.down', project.property(k))
+            if (project.hasProperty('bhbFpPitch')) systemProperty 'bhb.fp.pitch', project.property('bhbFpPitch')
+        }
         // Unattended Overpower test: -PopTest (flat survival world, runs /optest, quits)
         if (project.hasProperty('opTest')) {
             systemProperty 'bhb.optest', 'true'
@@ -38,6 +43,11 @@ runs {
             systemProperty 'bhb.debug', 'true'
             systemProperty 'bhb.dmgtest', project.property('bhbDmgTest')
         }
+        // CurseForge gallery capture: -PbhbShowcase (optionally -PbhbShowcaseOnly=<clip name part>)
+        if (project.hasProperty('bhbShowcase')) {
+            systemProperty 'bhb.showcase', 'true'
+            if (project.hasProperty('bhbShowcaseOnly')) systemProperty 'bhb.showcase.only', project.property('bhbShowcaseOnly')
+        }
         // Grip comparison sheets instead of timelines: add -PbhbGrips
         if (project.hasProperty('bhbGrips')) {
             systemProperty 'bhb.preview.grips', 'true'
@@ -46,8 +56,14 @@ runs {
     server {}
 }
 
+repositories {
+    maven { url = 'https://maven.kosmx.dev/' }
+}
+
 dependencies {
     implementation "net.neoforged:neoforge:21.1.233"
+    // published as "-forge" but it is the NeoForge build for 1.21.1
+    implementation "dev.kosmx.player-anim:player-animation-lib-forge:2.0.4+1.21.1"
 }
 
 jar {
@@ -63,24 +79,11 @@ jar {
     }
 }
 
+// rework builds go to the dedicated test instance only (not S202)
 tasks.register('deploy', Copy) {
     dependsOn build
     from(layout.buildDirectory.dir('libs')) {
-        include "bromax_battle-*.jar"
-        exclude "*-sources.jar"
+        include "bromax_battle-${version}.jar"
     }
-    into '/home/glenn/Documents/curseforge/minecraft/Instances/S202Neoforge/mods'
+    into '/home/glenn/Documents/curseforge/minecraft/Instances/bhbtesting1/mods'
 }
-
-tasks.register('deployTest', Copy) {
-    dependsOn build
-    from(layout.buildDirectory.dir('libs')) {
-        include "bromax_battle-*.jar"
-        exclude "*-sources.jar"
-    }
-    into '/home/glenn/Documents/curseforge/minecraft/Instances/1.21.1/mods'
-}
-
-// deploy pushes to both the S202 pack and the clean 1.21.1 test instance
-// so neither can end up with a stale jar
-deploy.finalizedBy deployTest

@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Hits from behind or the sides get through, and attacking with either hand lowers the guard.$(br2)A blocked blow still pushes your $(l:bromax_battle:overpower/the_bar)pressure bar$(), by half as much as a hit would. Guarding buys time; it doesn't win a fight on its own."
+      "text": "Hits from behind or the sides get through, and swinging with either hand lowers the guard, hit or miss.$(br2)A blocked blow still pushes your $(l:bromax_battle:overpower/the_bar)pressure bar$(), by half as much as a hit would. Guarding buys time; it doesn't win a fight on its own."
     }
   ]
 }

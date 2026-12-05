@@ -18,8 +18,9 @@ public class DamageTradeoff {
     public void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getDirectEntity() instanceof Player player)) return;
         if (player.level().isClientSide) return;
-        WeaponProfile profile = ProfileRegistry.of(com.bromax.bromaxbattle.overpower.dualwield.DualWield.OFFHAND_HIT.get()
-                ? player.getOffhandItem() : player.getMainHandItem());
+        // Off-hand hits run with the hands swapped, so the hit context names the real weapon
+        var hit = com.bromax.bromaxbattle.api.BhbApi.currentHit();
+        WeaponProfile profile = ProfileRegistry.of(hit != null ? hit.weapon() : player.getMainHandItem());
         if (profile == null) return;
         float mult = profile.damageMultiplier(ProfileRegistry.damagePerLevel());
         if (mult != 1f) event.setAmount(event.getAmount() * mult);

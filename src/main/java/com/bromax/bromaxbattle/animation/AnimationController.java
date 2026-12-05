@@ -57,6 +57,7 @@ public class AnimationController {
 
     public void play(UUID playerId, AnimationDefinition animation, float speedMultiplier) {
         if (playerId == null || animation == null) return;
+        com.bromax.bromaxbattle.client.PlayerAnim.stop(playerId);
         if (!Float.isFinite(speedMultiplier) || speedMultiplier < 0.1f) speedMultiplier = 0.1f;
         if (speedMultiplier > 5.0f) speedMultiplier = 5.0f;
 
@@ -181,7 +182,7 @@ public class AnimationController {
      */
     public float[] getArmAngles(UUID playerId, boolean mainhand, float partialTick) {
         AnimationState state = mainhand ? states.get(playerId) : offhandStates.get(playerId);
-        if (state == null || state.cachedDeltas == null) return null;
+        if (state == null || state.external || state.cachedDeltas == null) return null;
 
         BoneTarget bone = mainhand ? BoneTarget.RIGHT_ARM : BoneTarget.LEFT_ARM;
         int ord = bone.ordinal();
@@ -248,6 +249,12 @@ public class AnimationController {
         float tickInterp = Math.max(0f, state.tickF - (1f - pt) * state.speedMultiplier);
 
         float blend = state.getBlendFactor(tickInterp);
+        if (state.external) {
+            // turn back together with playerAnimator's return to neutral
+            float back = Math.max(0f, Math.min(1f, (tickInterp - state.externalEnd)
+                    / Math.max(1f, state.externalStop - state.externalEnd)));
+            blend = 1f - back * back * (3f - 2f * back);
+        }
         float hitStart = Math.max(1f, state.animation.hitWindowStart);
         float ramp = Math.min(1f, tickInterp / hitStart);
         ramp = ramp * ramp * (3f - 2f * ramp); // smoothstep
@@ -255,6 +262,51 @@ public class AnimationController {
         if (factor <= 0.001f) return null;
 
         return new org.joml.Quaternionf().slerp(grip.rotation, factor);
+    }
+
+    /** Used while playerAnimator draws the body, so the grip still turns smoothly. */
+    public void setPartialTick(UUID playerId, float partialTick) {
+        cachedPartialTick.put(playerId, partialTick);
+    }
+
+    /** The main-hand animation's tick, interpolated the same way the grip is. */
+    public float interpolatedTick(UUID playerId) {
+        AnimationState s = states.get(playerId);
+        if (s == null) return 0f;
+        if (s.frozen) return s.tickF;
+        return Math.max(0f, s.tickF - (1f - cachedPartialTick.getOrDefault(playerId, 1.0f)) * s.speedMultiplier);
+    }
+
+    public void markOffhandExternal(UUID playerId, float endTick, float stopTick) {
+        AnimationState s = offhandStates.get(playerId);
+        if (s == null) return;
+        s.external = true;
+        s.externalEnd = endTick;
+        s.externalStop = stopTick;
+    }
+
+    public boolean isOffhandExternal(UUID playerId) {
+        AnimationState s = offhandStates.get(playerId);
+        return s != null && s.external;
+    }
+
+    public float interpolatedOffhandTick(UUID playerId) {
+        AnimationState s = offhandStates.get(playerId);
+        if (s == null) return 0f;
+        return Math.max(0f, s.tickF - (1f - cachedPartialTick.getOrDefault(playerId, 1.0f)) * s.speedMultiplier);
+    }
+
+    public void markExternal(UUID playerId, float endTick, float stopTick) {
+        AnimationState s = states.get(playerId);
+        if (s == null) return;
+        s.external = true;
+        s.externalEnd = endTick;
+        s.externalStop = stopTick;
+    }
+
+    public boolean isExternal(UUID playerId) {
+        AnimationState s = states.get(playerId);
+        return s != null && s.external;
     }
 
     /** Throttled interpolation partial tick for this player (same source the model uses). */
@@ -313,6 +365,9 @@ public class AnimationController {
 
         AnimationState mainhand = states.get(playerId);
         AnimationState offhand  = offhandStates.get(playerId);
+        // never redraw the old pose once playerAnimator has finished its swing
+        if (mainhand != null && mainhand.external) mainhand = null;
+        if (offhand != null && offhand.external) offhand = null;
 
         if (!Float.isFinite(partialTick)) partialTick = 1.0f;
         else partialTick = Math.max(0f, Math.min(1f, partialTick));

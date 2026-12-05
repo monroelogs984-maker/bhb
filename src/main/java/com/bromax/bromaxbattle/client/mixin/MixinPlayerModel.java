@@ -38,6 +38,11 @@ public class MixinPlayerModel {
         if (!(entity instanceof AbstractClientPlayer player)) return;
         if (!AnimationController.INSTANCE.hasActiveState(player.getUUID())) return;
         float partialTick = ageInTicks % 1.0f;
+        if (com.bromax.bromaxbattle.client.PlayerAnim.isActive(player)
+                || com.bromax.bromaxbattle.client.PlayerAnim.isOffhandActive(player)) {
+            AnimationController.INSTANCE.setPartialTick(player.getUUID(), partialTick);
+            return;
+        }
         AnimationController.INSTANCE.applyToModel(player.getUUID(), (PlayerModel<?>) (Object) this, partialTick);
     }
 }

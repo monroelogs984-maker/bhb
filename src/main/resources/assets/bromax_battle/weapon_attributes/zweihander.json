@@ -2,24 +2,24 @@
   "category": "zweihander",
   "attacks": [
     {
-      "animation": "bromax_battle:zweihander_default",
+      "animation": "bromax_battle:zweihander_default", "impact": 0.4000,
       "weight": 60,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 9
     },
     {
-      "animation": "bromax_battle:zweihander_heavy",
+      "animation": "bromax_battle:zweihander_heavy", "impact": 0.4318,
       "weight": 25,
-      "speed_multiplier": 0.6,
-      "damage_multiplier": 1.66,
+      "speed_multiplier": 0.429,
+      "damage_multiplier": 2.32,
       "hit_delay": 30
     },
     {
-      "animation": "bromax_battle:zweihander_light",
+      "animation": "bromax_battle:zweihander_light", "impact": 0.4211,
       "weight": 15,
-      "speed_multiplier": 1.66,
-      "damage_multiplier": 0.6,
+      "speed_multiplier": 2.32,
+      "damage_multiplier": 0.429,
       "hit_delay": 2
     }
   ]

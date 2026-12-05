@@ -53,6 +53,12 @@ public final class DualWield {
         return WeaponRegistry.INSTANCE.getAttributes(off) != null;
     }
 
+    /** The off-hand wait for a particular swing: its speed stretches or shortens the weapon's own. */
+    public static int lockTicks(ItemStack off, AttackDefinition attack) {
+        float speed = attack == null ? 1f : Math.max(0.1f, attack.speedMultiplier);
+        return Math.max(4, Math.round(lockTicks(off) / speed));
+    }
+
     /** Ticks between off-hand attacks: the vanilla full-charge time for the off-hand weapon's speed. */
     public static int lockTicks(ItemStack off) {
         double speed = 4.0;
@@ -74,11 +80,12 @@ public final class DualWield {
         Long ready = READY_AT.get(player.getUUID());
         if (ready != null && now < ready) return;
         ItemStack off = player.getOffhandItem();
-        READY_AT.put(player.getUUID(), now + lockTicks(off));
         com.bromax.bromaxbattle.combat.GuardHandler.lower(player, 0);
         WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(off);
         // The client picked the variant and is already animating it; the hit matches it
         int idx = variant >= 0 && variant < attrs.attacks.size() ? variant : 0;
+        int swing = lockTicks(off, attrs.attacks.isEmpty() ? null : attrs.attacks.get(idx));
+        READY_AT.put(player.getUUID(), now + swing);
         OpNetwork.offhandSwing(player, idx);
         player.swing(net.minecraft.world.InteractionHand.OFF_HAND, false);
 
@@ -90,29 +97,82 @@ public final class DualWield {
         if (OverpowerManager.tryGlare(player, target, now)) return;
 
         AttackDefinition attack = attrs.attacks.isEmpty() ? null : attrs.attacks.get(idx);
+        // Damage lands when the mirrored swing, one off-hand cooldown long, reaches its strike
+        long delay = attack == null ? 0 : Math.round(attack.impact * swing);
+        PENDING.put(player.getUUID(), new Pending(targetId, idx, off.getItem(), now + delay));
+    }
+
+    private record Pending(int targetId, int variant, net.minecraft.world.item.Item weapon, long at) {}
+
+    private static final Map<UUID, Pending> PENDING = new ConcurrentHashMap<>();
+
+    /** Lands off-hand hits that have reached their strike. */
+    public static void tick(net.minecraft.server.MinecraftServer server) {
+        if (PENDING.isEmpty()) return;
+        for (var it = PENDING.entrySet().iterator(); it.hasNext();) {
+            var e = it.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
+            if (player == null) { it.remove(); continue; }
+            if (player.level().getGameTime() < e.getValue().at()) continue;
+            it.remove();
+            land(player, e.getValue());
+        }
+    }
+
+    private static void land(ServerPlayer player, Pending hit) {
+        ItemStack off = player.getOffhandItem();
+        if (!player.isAlive() || !off.is(hit.weapon()) || !canDualWield(player)) return;
+        if (!(player.level().getEntity(hit.targetId()) instanceof LivingEntity target) || !target.isAlive()) return;
+        // a little slack: the target may have stepped back during the swing
+        if (!player.canInteractWithEntity(target, 1.5)) return;
+        WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(off);
+        AttackDefinition attack = hit.variant() < attrs.attacks.size() ? attrs.attacks.get(hit.variant()) : null;
         DamageSource src = player.damageSources().playerAttack(player);
         float base = offhandBaseDamage(player, off);
-        float enchant = player.level() instanceof ServerLevel sl
-                ? EnchantmentHelper.modifyDamage(sl, off, target, src, base) - base : 0f;
         boolean crit = player.getRandom().nextFloat() < 0.15f;
-        float damage = (base + enchant) * (attack != null ? attack.damageMultiplier : 1f)
-                * (crit ? 1.5f : 1f) * OpConfig.f(OpConfig.OFFHAND_DAMAGE);
-
         if (target.getLastHurtByMob() == player) target.invulnerableTime = 0;
-        boolean landed;
+
+        // Swap the hands for the duration of the hit. Enchantment effects, weapon traits and
+        // other mods' damage listeners all read the MAIN hand, so without this an off-hand hit
+        // fired the main weapon's Fire Aspect, BMM traits, etc. Both slots are restored before
+        // the tick ends, so no equipment change is detected (no attribute churn, no sounds).
+        var inv = player.getInventory();
+        int sel = inv.selected;
+        ItemStack mainStack = inv.items.get(sel);
+        inv.items.set(sel, off);
+        inv.offhand.set(0, mainStack);
+        boolean landed = false;
         OFFHAND_HIT.set(true);
+        com.bromax.bromaxbattle.api.BhbApi.beginHit(new com.bromax.bromaxbattle.api.BhbHitContext(
+                player, off, attack, attrs.category, true));
         try {
+            ServerLevel sl = (ServerLevel) player.level();
+            float enchant = EnchantmentHelper.modifyDamage(sl, off, target, src, base) - base;
+            float damage = (base + enchant) * (attack != null ? attack.damageMultiplier : 1f)
+                    * (crit ? 1.5f : 1f) * OpConfig.f(OpConfig.OFFHAND_DAMAGE);
             landed = target.hurt(src, damage);
+            if (landed) {
+                double yaw = Math.toRadians(player.getYRot());
+                double kb = EnchantmentHelper.modifyKnockback(sl, off, target, src, 0.5f);
+                target.knockback(kb * 0.5, Math.sin(yaw), -Math.cos(yaw));
+                if (off.hurtEnemy(target, player)) off.postHurtEnemy(target, player);
+                EnchantmentHelper.doPostAttackEffects(sl, target, src);
+            }
+        } catch (Exception ex) {
+            com.bromax.bromaxbattle.BromaxBattle.LOGGER.warn("[BHB] Off-hand hit failed: {}", ex.getMessage());
         } finally {
+            com.bromax.bromaxbattle.api.BhbApi.endHit();
             OFFHAND_HIT.set(false);
+            // The off-hand weapon may have broken (postHurtEnemy empties the stack in place)
+            ItemStack offAfter = inv.items.get(sel);
+            inv.items.set(sel, mainStack);
+            inv.offhand.set(0, offAfter);
         }
         if (!landed) return;
-        double yaw = Math.toRadians(player.getYRot());
-        target.knockback(0.25, Math.sin(yaw), -Math.cos(yaw));
-        off.hurtAndBreak(1, player, EquipmentSlot.OFFHAND);
         if (crit) player.crit(target);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                crit ? SoundEvents.PLAYER_ATTACK_CRIT : SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1f, 1.1f);
+        com.bromax.bromaxbattle.combat.CombatSounds.playImpact(target, attrs.category, attack);
+        if (crit) player.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.1f);
         NeoForge.EVENT_BUS.post(new BhbHitEvent(player, target, attack, attrs.category, crit));
     }
 
@@ -131,5 +191,6 @@ public final class DualWield {
 
     public static void clear(UUID id) {
         READY_AT.remove(id);
+        PENDING.remove(id);
     }
 }

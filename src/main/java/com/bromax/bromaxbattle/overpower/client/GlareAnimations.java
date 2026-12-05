@@ -32,7 +32,7 @@ public class GlareAnimations {
     }
 
     private static AnimationDefinition read(String name) {
-        String path = "assets/" + BromaxBattle.MOD_ID + "/animations/" + name + ".json";
+        String path = "assets/" + BromaxBattle.MOD_ID + "/engine_animations/" + name + ".json";
         try (InputStream is = GlareAnimations.class.getClassLoader().getResourceAsStream(path)) {
             if (is == null) return null;
             JsonObject json = JsonParser.parseReader(new InputStreamReader(is)).getAsJsonObject();

@@ -31,7 +31,7 @@ public class AnimationRegistry {
         for (ResourceLocation id : ids) {
             // Strip namespace prefix from path component — IDs are stored as "bromax_battle:shortsword_default"
             // but the file lives at assets/bromax_battle/animations/shortsword_default.json
-            String path = "assets/" + id.getNamespace() + "/animations/" + id.getPath() + ".json";
+            String path = "assets/" + id.getNamespace() + "/engine_animations/" + id.getPath() + ".json";
             try (InputStream is = AnimationRegistry.class.getClassLoader().getResourceAsStream(path)) {
                 if (is == null) {
                     BromaxBattle.LOGGER.warn("[BHB] Animation file not found: {}", path);

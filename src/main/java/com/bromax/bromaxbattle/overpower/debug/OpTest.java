@@ -57,10 +57,15 @@ public final class OpTest {
 
     private static void start(ServerPlayer p) {
         player = p;
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL); // the last run leaves the saved player in creative
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
         p.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
         p.setHealth(p.getMaxHealth());
         ServerLevel level = p.serverLevel();
+        // dummies left in the saved world by earlier runs would take the client's clicks
+        java.util.List<Zombie> old = new java.util.ArrayList<>();
+        level.getEntities(EntityType.ZOMBIE, z -> true, old);
+        old.forEach(Zombie::discard);
         zombie = EntityType.ZOMBIE.create(level);
         zombie.setNoAi(true);
         zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);

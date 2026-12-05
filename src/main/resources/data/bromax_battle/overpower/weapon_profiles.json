@@ -165,6 +165,18 @@
     "axe": {
       "overpower": 0,
       "glare": 0
+    },
+    "pike": {
+      "overpower": 0,
+      "glare": 0
+    },
+    "stiletto": {
+      "overpower": -2,
+      "glare": 2
+    },
+    "greataxe": {
+      "overpower": 2,
+      "glare": -1
     }
   }
 }

@@ -121,5 +121,11 @@
   "book.bromax_battle.guide.landing": "A field guide to $(l)BROMAX's Haphazard Battle$(): how weapons swing, how to break an enemy's guard, and how to turn their pressure back on them.",
   "key.categories.bromax_battle": "BROMAX's Haphazard Battle",
   "key.bromax_battle.guard": "Raise / lower guard",
-  "itemGroup.bromax_battle": "BROMAX's Haphazard Battle"
+  "itemGroup.bromax_battle": "BROMAX's Haphazard Battle",
+  "category.bromax_battle.pike": "Pike",
+  "screen.bromax_battle.bench.category_desc.pike": "",
+  "category.bromax_battle.stiletto": "Stiletto",
+  "screen.bromax_battle.bench.category_desc.stiletto": "",
+  "category.bromax_battle.greataxe": "Greataxe",
+  "screen.bromax_battle.bench.category_desc.greataxe": ""
 }

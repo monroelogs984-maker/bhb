@@ -101,6 +101,12 @@ public class AnimationPreviewScreen extends Screen {
         if (anim == null) return;
 
         ItemStack stack = itemFor(id.getPath());
+        boolean pal = !gripMode && com.bromax.bromaxbattle.client.PlayerAnim.has(id);
+        if (pal) {
+            var real = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(
+                    "bromax_melees", id.getPath().substring(0, id.getPath().lastIndexOf('_'))));
+            if (real.isPresent()) stack = new ItemStack(real.get());
+        }
         dummy.setItemSlot(EquipmentSlot.MAINHAND, stack);
         float[] ticks;
         String[] labels;
@@ -123,6 +129,10 @@ public class AnimationPreviewScreen extends Screen {
                 ticks[i] = strike;
                 labels[i] = "grip " + grips[i].name().toLowerCase(Locale.ROOT) + (grips[i] == anim.grip ? " (current)" : "");
             }
+        } else if (pal && com.bromax.bromaxbattle.client.PlayerAnim.isHandAuthored(id)) {
+            ticks = com.bromax.bromaxbattle.client.PlayerAnim.keyTicks(id);
+            labels = new String[ticks.length];
+            java.util.Arrays.fill(labels, "key");
         } else {
             ticks = sampleTicks(anim);
             labels = labelTicks(anim, ticks);
@@ -157,7 +167,14 @@ public class AnimationPreviewScreen extends Screen {
             for (int c = 0; c < cols; c++) {
                 int cx = LABEL_W + c * cellW + cellW / 2;
                 int cy = y0 + cellH / 2 + (int) (cellH * (pitch > 45f ? -0.12f : 0.10f));
-                AnimationController.INSTANCE.pose(dummyId, anim, ticks[c], grips != null ? grips[c] : null);
+                if (pal) {
+                    AnimationController.INSTANCE.pose(dummyId, anim, ticks[c], null); // grip only
+                    com.bromax.bromaxbattle.client.PlayerAnim.pose(dummy, id, (int) ticks[c]);
+                } else {
+                    com.bromax.bromaxbattle.client.PlayerAnim.pose(dummy,
+                            ResourceLocation.fromNamespaceAndPath("bromax_battle", "none"), 0);
+                    AnimationController.INSTANCE.pose(dummyId, anim, ticks[c], grips != null ? grips[c] : null);
+                }
                 resetDummyRotation();
                 Quaternionf pose = new Quaternionf().rotateZ((float) Math.PI)
                         .rotateX((float) Math.toRadians(-pitch))

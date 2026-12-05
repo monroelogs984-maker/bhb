@@ -4,6 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "MixinPlayerModel",
+    "MixinMinecraft",
+    "MixinAttackTicker",
+    "MixinPlayerRendererFirstPerson",
     "MixinItemInHandLayer",
     "MixinItemInHandRenderer",
     "MixinLocalPlayer",

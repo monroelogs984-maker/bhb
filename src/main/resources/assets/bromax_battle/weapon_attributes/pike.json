@@ -1,0 +1,26 @@
+{
+  "category": "pike",
+  "attacks": [
+    {
+      "animation": "bromax_battle:pike_default", "impact": 0.4231,
+      "weight": 60,
+      "speed_multiplier": 1,
+      "damage_multiplier": 1,
+      "hit_delay": 6
+    },
+    {
+      "animation": "bromax_battle:pike_heavy", "impact": 0.4872,
+      "weight": 20,
+      "speed_multiplier": 0.667,
+      "damage_multiplier": 1.5,
+      "hit_delay": 6
+    },
+    {
+      "animation": "bromax_battle:pike_light", "impact": 0.4118,
+      "weight": 20,
+      "speed_multiplier": 1.5,
+      "damage_multiplier": 0.667,
+      "hit_delay": 6
+    }
+  ]
+}

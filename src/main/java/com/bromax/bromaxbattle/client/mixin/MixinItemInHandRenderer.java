@@ -44,6 +44,8 @@ public class MixinItemInHandRenderer {
 
         boolean mainhand = (hand == InteractionHand.MAIN_HAND);
         UUID id = player.getUUID();
+        if (com.bromax.bromaxbattle.client.PlayerAnim.isActive(player)
+                || com.bromax.bromaxbattle.client.PlayerAnim.isOffhandActive(player)) return;
         // The guard has its own first-person placement; its third-person arm angles would swing
         // the weapon out of view
         if (mainhand && com.bromax.bromaxbattle.client.GuardClient.isGuardAnimation(

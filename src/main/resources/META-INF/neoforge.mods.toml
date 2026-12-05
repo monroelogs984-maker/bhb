@@ -29,5 +29,12 @@ license="Creative Commons 4.0"
     ordering="NONE"
     side="BOTH"
 
+[[dependencies.bromax_battle]]
+    modId="playeranimator"
+    type="required"
+    versionRange="[2.0.4,)"
+    ordering="NONE"
+    side="CLIENT"
+
 [[mixins]]
 config="bromax_battle.mixins.json"

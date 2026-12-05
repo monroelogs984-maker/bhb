@@ -29,7 +29,9 @@ public class ClientSetup {
         modBus.addListener(ClientSetup::onClientSetup);
         NeoForge.EVENT_BUS.register(new ClientSetup());
         GuardClient.register(modBus);
+        PlayerAnim.register();
         com.bromax.bromaxbattle.client.preview.AnimationPreview.register();
+        com.bromax.bromaxbattle.client.preview.Showcase.register();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {

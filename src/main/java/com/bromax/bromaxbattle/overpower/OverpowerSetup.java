@@ -27,6 +27,7 @@ public final class OverpowerSetup {
         BhbApi.setDualWieldHandledExternally(true);
 
         NeoForge.EVENT_BUS.register(new DamageTradeoff());
+        NeoForge.EVENT_BUS.register(new com.bromax.bromaxbattle.combat.WeaponReach());
         NeoForge.EVENT_BUS.register(new OverpowerManager());
         NeoForge.EVENT_BUS.register(new com.bromax.bromaxbattle.combat.GuardHandler());
         com.bromax.bromaxbattle.overpower.debug.OpTest.register();

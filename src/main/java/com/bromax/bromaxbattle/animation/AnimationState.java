@@ -19,6 +19,10 @@ public class AnimationState {
     public boolean frozen            = false;
     /** Freeze on the last keyframe instead of finishing (held poses such as the guard). */
     public boolean holdAtEnd         = false;
+    /** playerAnimator draws this swing; the state only runs the grip, lunge and movement slow. */
+    public boolean external          = false;
+    /** For external swings: the tick the return to neutral starts, and the tick it ends. */
+    public float   externalEnd, externalStop;
     /** Preview-only: replaces the animation's grip when set. */
     public WeaponGrip gripOverride   = null;
 

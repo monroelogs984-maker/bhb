@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Hold any BHB weapon in your off hand and $(k:use) to attack with it. The off hand has its own cooldown, based on that weapon's speed, so you can alternate hands for a quicker rhythm. Its cooldown shows as a second bar under the main hand's, below the crosshair.$(br2)Off-hand hits deal 85% of the weapon's damage, roll heavy and light swings, can crit, and build pressure like any other hit."
+      "text": "Hold any BHB weapon in your off hand and $(k:use) to attack with it. The damage lands when the blade does. The off hand has its own cooldown, set by that weapon's speed and the swing rolled, so you can alternate hands for a quicker rhythm. It shows as a second bar below the crosshair."
     },
     {
       "type": "patchouli:text",

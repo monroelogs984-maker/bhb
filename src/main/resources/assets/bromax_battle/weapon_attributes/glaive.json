@@ -2,24 +2,24 @@
   "category": "glaive",
   "attacks": [
     {
-      "animation": "bromax_battle:glaive_default",
+      "animation": "bromax_battle:glaive_default", "impact": 0.4000,
       "weight": 70,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 8
     },
     {
-      "animation": "bromax_battle:glaive_heavy",
+      "animation": "bromax_battle:glaive_heavy", "impact": 0.4390,
       "weight": 15,
-      "speed_multiplier": 0.5,
-      "damage_multiplier": 1.5,
+      "speed_multiplier": 0.375,
+      "damage_multiplier": 2.0,
       "hit_delay": 28
     },
     {
-      "animation": "bromax_battle:glaive_light",
+      "animation": "bromax_battle:glaive_light", "impact": 0.4118,
       "weight": 15,
-      "speed_multiplier": 1.5,
-      "damage_multiplier": 0.5,
+      "speed_multiplier": 2.0,
+      "damage_multiplier": 0.375,
       "hit_delay": 3
     }
   ]

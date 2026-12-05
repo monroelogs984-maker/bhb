@@ -58,7 +58,7 @@ public final class AnimationPreview {
     }
 
     private static boolean autoMode() {
-        return !AUTO_FILTER.isEmpty() || !AUTO_DMGTEST.isEmpty();
+        return !AUTO_FILTER.isEmpty() || !AUTO_DMGTEST.isEmpty() || !FirstPersonCapture.SPEC.isEmpty();
     }
 
     public static List<ResourceLocation> select(String filter) {
@@ -135,6 +135,10 @@ public final class AnimationPreview {
     public void onClientTick(ClientTickEvent.Post event) {
         if (!autoMode()) return;
         Minecraft mc = Minecraft.getInstance();
+        if (!FirstPersonCapture.SPEC.isEmpty()) {
+            if (mc.player != null && mc.level != null && mc.screen == null) FirstPersonCapture.tick(mc);
+            return;
+        }
         if (quitAtTick >= 0 && ++ticksInWorld >= quitAtTick) { mc.stop(); return; }
         if (autoOpened) return;
         if (mc.player == null || mc.level == null || mc.screen != null) return;

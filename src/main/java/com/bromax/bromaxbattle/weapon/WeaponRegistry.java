@@ -72,9 +72,8 @@ public class WeaponRegistry {
     }
 
     public WeaponAttributes getAttributes(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return categoryDefaults.getOrDefault(WeaponCategory.GAUNTLETS, null);
-        }
+        // null means "not a BHB weapon": bare hands, blocks, tools and the like fight as in vanilla
+        if (stack.isEmpty()) return null;
 
         ResourceLocation regName = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String itemKey = regName != null ? regName.toString() : null;
@@ -98,10 +97,7 @@ public class WeaponRegistry {
 
         ClassificationResult result = WeaponClassifier.classify(stack);
         WeaponAttributes attrs = null;
-        if (result.confidence > 0 && result.category != WeaponCategory.GAUNTLETS) {
-            attrs = categoryDefaults.get(result.category);
-        }
-        if (attrs == null) attrs = categoryDefaults.get(WeaponCategory.GAUNTLETS);
+        if (result.confidence > 0) attrs = categoryDefaults.get(result.category);
 
         if (itemKey != null && attrs != null) classificationCache.put(itemKey, attrs);
         return attrs;
@@ -133,7 +129,9 @@ public class WeaponRegistry {
                 float speedMultiplier = a.has("speed_multiplier")  ? a.get("speed_multiplier").getAsFloat() : 1.0f;
                 float damageMultiplier= a.has("damage_multiplier") ? a.get("damage_multiplier").getAsFloat(): 1.0f;
                 int   hitDelay        = a.has("hit_delay")         ? Math.min(a.get("hit_delay").getAsInt(), 15) : 0;
-                attacks.add(new AttackDefinition(animation, weight, speedMultiplier, damageMultiplier, hitDelay));
+                AttackDefinition def = new AttackDefinition(animation, weight, speedMultiplier, damageMultiplier, hitDelay);
+                if (a.has("impact")) def.impact = Math.max(0f, Math.min(1f, a.get("impact").getAsFloat()));
+                attacks.add(def);
             } catch (Exception e) {
                 BromaxBattle.LOGGER.warn("Skipping malformed attack entry in {}: {}", cat, e.getMessage());
             }
