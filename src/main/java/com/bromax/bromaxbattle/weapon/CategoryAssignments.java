@@ -27,6 +27,17 @@ public class CategoryAssignments {
 
     private static final Map<String, WeaponCategory> itemAssignments    = new LinkedHashMap<>();
     private static final Map<String, WeaponCategory> keywordAssignments = new LinkedHashMap<>();
+    /** Set by other mods through {@link #register}; kept across config reloads. */
+    private static final Map<String, WeaponCategory> modAssignments     = new LinkedHashMap<>();
+
+    /**
+     * Public API for weapon mods (BROMAX's Many Melees uses it): assigns an item to a category.
+     * The user's category_assignments.json still wins over this.
+     */
+    public static void register(String registryId, WeaponCategory category) {
+        if (registryId == null || category == null) return;
+        modAssignments.put(registryId.toLowerCase(Locale.ROOT), category);
+    }
 
     public static void load() {
         itemAssignments.clear();
@@ -75,6 +86,8 @@ public class CategoryAssignments {
 
         WeaponCategory exact = itemAssignments.get(id);
         if (exact != null) return exact;
+        WeaponCategory fromMod = modAssignments.get(id);
+        if (fromMod != null) return fromMod;
 
         for (Map.Entry<String, WeaponCategory> entry : keywordAssignments.entrySet()) {
             if (id.contains(entry.getKey())) return entry.getValue();

@@ -541,6 +541,9 @@ public class CombatHandler {
     private static boolean isFocused(EntityPlayer player) {
         WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(player.getHeldItemMainhand());
         if (attrs == null || !attrs.category.isTwoHanded()) return false;
+        // BMM weapons get their bonus from their own Two-Handed trait; adding ours would double it
+        net.minecraft.util.ResourceLocation id = player.getHeldItemMainhand().getItem().getRegistryName();
+        if (id != null && "bromax_melees".equals(id.getResourceDomain())) return false;
         return player.getItemStackFromSlot(EntityEquipmentSlot.OFFHAND).isEmpty();
     }
 
