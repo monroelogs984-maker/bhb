@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:katana_heavy", "impact": 0.4138,
       "weight": 15,
-      "speed_multiplier": 0.7,
-      "damage_multiplier": 1.42,
+      "speed_multiplier": 0.543,
+      "damage_multiplier": 1.84,
       "hit_delay": 19
     },
     {
       "animation": "bromax_battle:katana_light", "impact": 0.4000,
       "weight": 15,
-      "speed_multiplier": 1.42,
-      "damage_multiplier": 0.7,
+      "speed_multiplier": 1.84,
+      "damage_multiplier": 0.543,
       "hit_delay": 2
     }
   ]

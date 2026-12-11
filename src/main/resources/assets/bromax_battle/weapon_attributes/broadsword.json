@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:broadsword_heavy", "impact": 0.4062,
       "weight": 8,
-      "speed_multiplier": 0.8,
-      "damage_multiplier": 1.25,
+      "speed_multiplier": 0.667,
+      "damage_multiplier": 1.5,
       "hit_delay": 16
     },
     {
       "animation": "bromax_battle:broadsword_light", "impact": 0.3750,
       "weight": 12,
-      "speed_multiplier": 1.25,
-      "damage_multiplier": 0.8,
+      "speed_multiplier": 1.5,
+      "damage_multiplier": 0.667,
       "hit_delay": 4
     }
   ]

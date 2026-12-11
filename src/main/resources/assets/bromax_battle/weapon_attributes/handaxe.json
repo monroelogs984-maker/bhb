@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:handaxe_heavy", "impact": 0.5000,
       "weight": 15,
-      "speed_multiplier": 0.8,
-      "damage_multiplier": 1.2,
+      "speed_multiplier": 0.714,
+      "damage_multiplier": 1.4,
       "hit_delay": 11
     },
     {
       "animation": "bromax_battle:handaxe_light", "impact": 0.4000,
       "weight": 15,
-      "speed_multiplier": 1.2,
-      "damage_multiplier": 0.8,
+      "speed_multiplier": 1.4,
+      "damage_multiplier": 0.714,
       "hit_delay": 2
     }
   ]

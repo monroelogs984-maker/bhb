@@ -30,16 +30,64 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        MinecraftForge.EVENT_BUS.register(this);   // model registration fires before init
         // before any client player exists, so every player gets the attack layers
         PlayerAnim.register();
         com.bromax.bromaxlib.playeranim.minecraftApi.HeldItemHooks.register(WeaponAim::apply);
+        // the swing starts (and the server learns its variant) before the attack packet goes out
+        com.bromax.bromaxlib.client.AttackHooks.BEFORE_ATTACK.add((player, target) -> {
+            if (com.bromax.bromaxbattle.combat.CombatHandler.INSTANCE != null)
+                com.bromax.bromaxbattle.combat.CombatHandler.INSTANCE.clientAttack(player);
+        });
+        HoldAttack.register();
+        WeaponReachClient.register();
+        GuardClient.registerKey();
+    }
+
+    @net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+    public void onModels(net.minecraftforge.client.event.ModelRegistryEvent event) {
+        net.minecraft.item.Item bench = com.bromax.bromaxbattle.overpower.registry.OpRegistries.BENCH_ITEM;
+        net.minecraftforge.client.model.ModelLoader.setCustomModelResourceLocation(bench, 0,
+                new net.minecraft.client.renderer.block.model.ModelResourceLocation(bench.getRegistryName(), "inventory"));
+    }
+
+    @Override
+    public boolean isGuarding(net.minecraft.entity.player.EntityPlayer player) {
+        return GuardClient.isGuarding(player);
+    }
+
+    @Override
+    public void openBench(ItemStack stack) {
+        com.bromax.bromaxbattle.overpower.client.BenchScreen.open(stack);
+    }
+
+    @Override
+    public void handleClientPacket(net.minecraftforge.fml.common.network.simpleimpl.IMessage msg) {
+        Minecraft.getMinecraft().addScheduledTask(() -> {
+            if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.Hud) {
+                com.bromax.bromaxbattle.overpower.client.OverpowerHud.receive((com.bromax.bromaxbattle.overpower.network.OpNetwork.Hud) msg);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.Glare) {
+                com.bromax.bromaxbattle.overpower.network.OpNetwork.Glare g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.Glare) msg;
+                com.bromax.bromaxbattle.overpower.client.GlareAnimations.play(g.entityId, g.poseTicks);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.OffhandSwing) {
+                com.bromax.bromaxbattle.overpower.network.OpNetwork.OffhandSwing g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.OffhandSwing) msg;
+                com.bromax.bromaxbattle.overpower.client.DualWieldClient.remoteSwing(g.entityId, g.variant);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState) {
+                com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState) msg;
+                GuardClient.receive(g.entityId, g.up, g.cooldownTicks);
+            }
+        });
     }
 
     /** Plays the attack through playerAnimator when it has a file; the old engine then only keeps lunge and movement. */
     @Override
-    public void playAttack(net.minecraft.entity.player.EntityPlayer player,
+    public void playAttack(net.minecraft.entity.player.EntityPlayer player, WeaponCategory category,
                            com.bromax.bromaxbattle.weapon.AttackDefinition attack, boolean offhand) {
         if (!(player instanceof net.minecraft.client.entity.AbstractClientPlayer)) return;
+        if (player == Minecraft.getMinecraft().player) {
+            SwingSounds.schedule(player, category, attack);
+            HoldAttack.onSwing((EntityPlayerSP) player, attack);
+        }
         net.minecraft.client.entity.AbstractClientPlayer p = (net.minecraft.client.entity.AbstractClientPlayer) player;
         float ticks = com.bromax.bromaxbattle.combat.CombatHandler.swingTicks(player, attack);
         if (offhand) {
@@ -53,6 +101,15 @@ public class ClientProxy extends CommonProxy {
     public void init(FMLInitializationEvent event) {
         super.init(event); // registers CombatHandler — must not be skipped
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new SwingSounds());
+        MinecraftForge.EVENT_BUS.register(new GuardClient());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.bromaxbattle.overpower.client.DualWieldClient());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.bromaxbattle.overpower.client.OverpowerHud());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.bromaxbattle.overpower.client.GlareAnimations());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.bromaxbattle.overpower.client.OverpowerTooltip());
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(
+                com.bromax.bromaxbattle.overpower.bench.BenchTile.class,
+                new com.bromax.bromaxbattle.overpower.client.BenchRenderer());
         AnimationController.offArmResolver = ClientProxy::offArmMode;
         com.bromax.bromaxbattle.client.preview.AnimationPreview.register();
     }
@@ -90,6 +147,12 @@ public class ClientProxy extends CommonProxy {
      * next attack's variant type:  red = heavy,  blue = light,  white = default.
      * Fills as the attack cooldown recovers; only while holding a BHB weapon.
      */
+    /**
+     * 16x2-pixel bars just below the crosshair for the next attack's variant type: red = heavy,
+     * blue = light, white = default. Each fills as its cooldown recovers and only shows while
+     * recovering. The main-hand bar sits 9px below the crosshair, the off-hand bar under it.
+     * Guard marks bracket the crosshair.
+     */
     @SubscribeEvent
     public void onRenderOverlayPost(RenderGameOverlayEvent.Post event) {
         if (event.getType() != RenderGameOverlayEvent.ElementType.CROSSHAIRS) return;
@@ -97,25 +160,27 @@ public class ClientProxy extends CommonProxy {
         EntityPlayerSP player = mc.player;
         if (player == null || mc.gameSettings.hideGUI) return;
 
-        WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(player.getHeldItemMainhand());
-        if (attrs == null) return;
-
-        float strength = player.getCooledAttackStrength(0.0f);
-        if (strength <= 0f || strength >= 1.0f) return;
-
         ScaledResolution res = event.getResolution();
         int cx = res.getScaledWidth() / 2;
         int cy = res.getScaledHeight() / 2;
-        int barY = cy + 9;
-        int barX = cx - 8;
-        int fill  = (int) (strength * 16f);
-        int color = VariantIndicator.getColor();
+        float partial = event.getPartialTicks();
 
+        if (WeaponRegistry.INSTANCE.getAttributes(player.getHeldItemMainhand()) != null) {
+            float strength = player.getCooledAttackStrength(0.0f);
+            if (strength > 0f && strength < 1.0f) drawBar(cx - 8, cy + 9, strength, VariantIndicator.getColor());
+        }
+        float off = com.bromax.bromaxbattle.overpower.client.DualWieldClient.cooldownProgress(partial);
+        if (off > 0f && off < 1.0f) drawBar(cx - 8, cy + 14, off, VariantIndicator.getOffhandColor());
+
+        GuardClient.renderMarks(cx, cy, partial);
+    }
+
+    private static void drawBar(int barX, int barY, float progress, int color) {
+        int fill = (int) (progress * 16f);
         Gui.drawRect(barX, barY, barX + 16, barY + 2, 0x88000000);
         Gui.drawRect(barX, barY, barX + fill, barY + 2, color);
-        if (fill > 0 && fill < 16) {
-            Gui.drawRect(barX + fill - 1, barY, barX + fill, barY + 2, 0xFFFFFFFF);
-        }
+        // Bright leading-edge pixel
+        if (fill > 0 && fill < 16) Gui.drawRect(barX + fill - 1, barY, barX + fill, barY + 2, 0xFFFFFFFF);
     }
 
     @SubscribeEvent

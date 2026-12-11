@@ -71,9 +71,8 @@ public class WeaponRegistry {
     }
 
     public WeaponAttributes getAttributes(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return categoryDefaults.getOrDefault(WeaponCategory.GAUNTLETS, null);
-        }
+        // null means "not a BHB weapon": bare hands, blocks, tools and the like fight as in vanilla
+        if (stack.isEmpty()) return null;
 
         ResourceLocation regName = stack.getItem().getRegistryName();
         String itemKey = regName != null ? regName.toString() : null;
@@ -97,10 +96,7 @@ public class WeaponRegistry {
 
         ClassificationResult result = WeaponClassifier.classify(stack);
         WeaponAttributes attrs = null;
-        if (result.confidence > 0 && result.category != WeaponCategory.GAUNTLETS) {
-            attrs = categoryDefaults.get(result.category);
-        }
-        if (attrs == null) attrs = categoryDefaults.get(WeaponCategory.GAUNTLETS);
+        if (result.confidence > 0) attrs = categoryDefaults.get(result.category);
 
         if (itemKey != null && attrs != null) classificationCache.put(itemKey, attrs);
         return attrs;

@@ -12,15 +12,15 @@
     {
       "animation": "bromax_battle:greatsword_heavy", "impact": 0.4390,
       "weight": 20,
-      "speed_multiplier": 0.8,
-      "damage_multiplier": 1.25,
+      "speed_multiplier": 0.667,
+      "damage_multiplier": 1.5,
       "hit_delay": 20
     },
     {
       "animation": "bromax_battle:greatsword_light", "impact": 0.4000,
       "weight": 10,
-      "speed_multiplier": 1.25,
-      "damage_multiplier": 0.8,
+      "speed_multiplier": 1.5,
+      "damage_multiplier": 0.667,
       "hit_delay": 4
     }
   ]

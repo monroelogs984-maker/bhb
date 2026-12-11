@@ -10,6 +10,8 @@ public class BromaxBattleConfig {
     private static float   comboResetTicks       = 40f;
     private static float   baseReach             = 3.5f;
     private static boolean enableSpeedDamageBonus = true;
+    private static boolean holdToAttack          = true;
+    private static float   combatSoundVolume     = 1.0f;
 
     public static void load(File configFile) {
         Configuration cfg = new Configuration(configFile);
@@ -26,6 +28,10 @@ public class BromaxBattleConfig {
             "Bonus damage based on movement speed at the moment of attack: "
             + "5% of base weapon damage at sprint speed, 10% at sprint-jump speed, "
             + "15% beyond vanilla max (mounts, elytra, speed effects).");
+        holdToAttack = cfg.getBoolean("holdToAttack", "combat", holdToAttack,
+            "Holding the attack button with a BHB melee weapon keeps swinging.");
+        combatSoundVolume = cfg.getFloat("combatSoundVolume", "combat", combatSoundVolume, 0f, 2f,
+            "Volume of BHB's swing and impact sounds. 0 turns them off.");
 
         if (cfg.hasChanged()) cfg.save();
     }
@@ -34,4 +40,6 @@ public class BromaxBattleConfig {
     public static float   comboResetTicks()       { return comboResetTicks; }
     public static float   baseReach()             { return baseReach; }
     public static boolean enableSpeedDamageBonus() { return enableSpeedDamageBonus; }
+    public static boolean holdToAttack()          { return holdToAttack; }
+    public static float   combatSoundVolume()     { return combatSoundVolume; }
 }

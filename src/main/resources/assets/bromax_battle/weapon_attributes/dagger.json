@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:dagger_heavy", "impact": 0.4091,
       "weight": 15,
-      "speed_multiplier": 0.9,
-      "damage_multiplier": 1.1,
+      "speed_multiplier": 0.833,
+      "damage_multiplier": 1.2,
       "hit_delay": 9
     },
     {
       "animation": "bromax_battle:dagger_light", "impact": 0.3333,
       "weight": 25,
-      "speed_multiplier": 1.1,
-      "damage_multiplier": 0.9,
+      "speed_multiplier": 1.2,
+      "damage_multiplier": 0.833,
       "hit_delay": 3
     }
   ]

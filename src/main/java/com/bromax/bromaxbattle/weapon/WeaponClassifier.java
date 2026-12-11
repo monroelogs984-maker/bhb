@@ -40,8 +40,18 @@ public class WeaponClassifier {
     // ── Tier 4: registry name / display name keyword tables ──────────────────
     private static final List<Map.Entry<Pattern, WeaponCategory>> NAME_PATTERNS = new ArrayList<>();
     static {
+        // names that would otherwise match nothing, or a shorter name below
+        add("twin_?blades?",                    WeaponCategory.TWINBLADES);
+        add("great_?hammer",                    WeaponCategory.GREATHAMMER);
+        add("(^|_)sai($|_)",                    WeaponCategory.SAI);
+        add("(^|_|\\b)pike($|_|\\b)",            WeaponCategory.PIKE);
+        add("stilett?o",                        WeaponCategory.STILETTO);
+        add("great_? ?axe",                      WeaponCategory.GREATAXE);
         // swords (ordered most-specific first)
         add("executioner",                      WeaponCategory.EXECUTIONER_SWORD);
+        add("claymore",                         WeaponCategory.GREATSWORD);
+        add("cutlass|scimitar",                 WeaponCategory.SABRE);
+        add("war_? ?glaive",                    WeaponCategory.FALCHION);
         add("zweihander|zweihänder|zweihand",   WeaponCategory.ZWEIHANDER);
         add("flamberge",                        WeaponCategory.FLAMBERGE);
         add("greatsword|great_sword",           WeaponCategory.GREATSWORD);
@@ -53,7 +63,7 @@ public class WeaponClassifier {
         add("sabre|saber",                      WeaponCategory.SABRE);
         add("rapier|estoc",                     WeaponCategory.RAPIER);
         // knives / daggers
-        add("dagger|dirk|stiletto",             WeaponCategory.DAGGER);
+        add("dagger|dirk",              WeaponCategory.DAGGER);
         add("hunter.*knife|hunting.*knife|knife.*hunter", WeaponCategory.HUNTERS_KNIFE);
         add("knife|kris|katar",                 WeaponCategory.DAGGER);
         // polearms
@@ -61,7 +71,7 @@ public class WeaponClassifier {
         add("glaive",                           WeaponCategory.GLAIVE);
         add("lance",                            WeaponCategory.LANCE);
         add("trident",                          WeaponCategory.TRIDENT);
-        add("spear|pike|javelin|ranseur",       WeaponCategory.SPEAR);
+        add("spear|javelin|ranseur",       WeaponCategory.SPEAR);
         add("polearm|pole_arm|naginata|voulge", WeaponCategory.POLEARM);
         // blunt
         add("warhammer|war_hammer|maul",        WeaponCategory.WARHAMMER);
@@ -69,7 +79,7 @@ public class WeaponClassifier {
         add("mace|morningstar|flange",          WeaponCategory.MACE);
         add("flail|morning_star",               WeaponCategory.FLAIL);
         // axes
-        add("battleaxe|battle_axe|greataxe|great_axe", WeaponCategory.BATTLEAXE);
+        add("battleaxe|battle_axe", WeaponCategory.BATTLEAXE);
         add("lumberaxe|lumber_axe|woodcutting",         WeaponCategory.LUMBERAXE);
         add("cleaver|butcher",                  WeaponCategory.CLEAVER);
         add("handaxe|hand_axe|hatchet",         WeaponCategory.HANDAXE);
@@ -93,8 +103,9 @@ public class WeaponClassifier {
             Pattern.compile(pattern, Pattern.CASE_INSENSITIVE), cat));
     }
 
-    public static ClassificationResult classify(ItemStack stack) {
-        if (stack.isEmpty()) return new ClassificationResult(WeaponCategory.GAUNTLETS, 1.0f);
+    // synchronized: the vote table is shared, and client and server threads both classify
+    public static synchronized ClassificationResult classify(ItemStack stack) {
+        if (stack.isEmpty()) return ClassificationResult.NONE;
         Item item = stack.getItem();
         votes.clear();
 
@@ -154,7 +165,23 @@ public class WeaponClassifier {
         // Tier 9: damage heuristic — last resort
         if (damage >= 5.0) vote(WeaponCategory.SHORTSWORD, 0.30f);
 
-        return pickWinner();
+        // Attack stats alone don't make a weapon (many tools and odd items have them)
+        return looksLikeWeapon(stack, vanillaCat != null) ? pickWinner() : ClassificationResult.NONE;
+    }
+
+    /** A vanilla weapon class, or a weapon's name on something that deals damage. */
+    private static boolean looksLikeWeapon(ItemStack stack, boolean vanillaClass) {
+        Item item = stack.getItem();
+        if (vanillaClass || item instanceof ItemSword || item instanceof ItemAxe || item instanceof ItemBow) return true;
+        if (item instanceof net.minecraft.item.ItemTool
+                || getAttributeValue(stack, SharedMonsterAttributes.ATTACK_DAMAGE) <= 0) return false;
+        net.minecraft.util.ResourceLocation id = item.getRegistryName();
+        if (id == null) return false;
+        String path = id.getResourcePath().toLowerCase(Locale.ROOT);
+        for (Map.Entry<Pattern, WeaponCategory> e : NAME_PATTERNS) {
+            if (e.getKey().matcher(path).find()) return true;
+        }
+        return false;
     }
 
     private static void vote(WeaponCategory cat, float weight) {

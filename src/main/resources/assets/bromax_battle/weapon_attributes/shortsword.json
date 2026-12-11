@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:shortsword_heavy", "impact": 0.3846,
       "weight": 5,
-      "speed_multiplier": 0.9,
-      "damage_multiplier": 1.11,
+      "speed_multiplier": 0.819,
+      "damage_multiplier": 1.22,
       "hit_delay": 8
     },
     {
       "animation": "bromax_battle:shortsword_light", "impact": 0.2857,
       "weight": 5,
-      "speed_multiplier": 1.11,
-      "damage_multiplier": 0.9,
+      "speed_multiplier": 1.22,
+      "damage_multiplier": 0.819,
       "hit_delay": 3
     }
   ]

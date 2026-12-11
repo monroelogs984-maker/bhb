@@ -11,15 +11,15 @@
     {
       "animation": "bromax_battle:mace_heavy", "impact": 0.3793,
       "weight": 40,
-      "speed_multiplier": 0.9,
-      "damage_multiplier": 1.1,
+      "speed_multiplier": 0.833,
+      "damage_multiplier": 1.2,
       "hit_delay": 13
     },
     {
       "animation": "bromax_battle:mace_light", "impact": 0.4000,
       "weight": 30,
-      "speed_multiplier": 1.1,
-      "damage_multiplier": 0.9,
+      "speed_multiplier": 1.2,
+      "damage_multiplier": 0.833,
       "hit_delay": 4
     }
   ]
