@@ -2,21 +2,21 @@
   "category": "katana",
   "attacks": [
     {
-      "animation": "bromax_battle:katana_default",
+      "animation": "bromax_battle:katana_default", "impact": 0.3684,
       "weight": 70,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:katana_heavy",
+      "animation": "bromax_battle:katana_heavy", "impact": 0.4138,
       "weight": 15,
       "speed_multiplier": 0.7,
       "damage_multiplier": 1.42,
       "hit_delay": 19
     },
     {
-      "animation": "bromax_battle:katana_light",
+      "animation": "bromax_battle:katana_light", "impact": 0.4000,
       "weight": 15,
       "speed_multiplier": 1.42,
       "damage_multiplier": 0.7,

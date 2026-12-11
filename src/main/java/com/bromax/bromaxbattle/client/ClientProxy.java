@@ -15,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -25,6 +26,28 @@ import java.util.UUID;
 
 @SideOnly(Side.CLIENT)
 public class ClientProxy extends CommonProxy {
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
+        // before any client player exists, so every player gets the attack layers
+        PlayerAnim.register();
+        com.bromax.bromaxlib.playeranim.minecraftApi.HeldItemHooks.register(WeaponAim::apply);
+    }
+
+    /** Plays the attack through playerAnimator when it has a file; the old engine then only keeps lunge and movement. */
+    @Override
+    public void playAttack(net.minecraft.entity.player.EntityPlayer player,
+                           com.bromax.bromaxbattle.weapon.AttackDefinition attack, boolean offhand) {
+        if (!(player instanceof net.minecraft.client.entity.AbstractClientPlayer)) return;
+        net.minecraft.client.entity.AbstractClientPlayer p = (net.minecraft.client.entity.AbstractClientPlayer) player;
+        float ticks = com.bromax.bromaxbattle.combat.CombatHandler.swingTicks(player, attack);
+        if (offhand) {
+            if (PlayerAnim.tryPlayOffhand(p, attack.animation, ticks)) AnimationController.INSTANCE.markOffhandExternal(p.getUniqueID());
+        } else if (PlayerAnim.tryPlay(p, attack.animation, ticks)) {
+            AnimationController.INSTANCE.markExternal(p.getUniqueID());
+        }
+    }
 
     @Override
     public void init(FMLInitializationEvent event) {

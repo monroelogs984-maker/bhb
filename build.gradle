@@ -10,7 +10,7 @@ buildscript {
 
 apply plugin: 'net.minecraftforge.gradle'
 
-version = '1.4.0-1.12.2'
+version = '1.5.0-1.12.2'
 group = 'com.bromax.bromaxbattle'
 archivesBaseName = 'bromax_battle'
 
@@ -31,7 +31,7 @@ dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
     // BROMAX's Lib carries the animation engine and mixins. Build it first:
     //   cd ../bromaxlib-repo && ./gradlew build
-    compile files('../bromaxlib-repo/build/libs/bromaxlib-2.0.0.jar')
+    compile files('../bromaxlib-repo/build/libs/bromaxlib-3.0.0.jar')
 }
 
 jar {

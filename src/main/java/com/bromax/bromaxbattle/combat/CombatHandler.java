@@ -177,7 +177,7 @@ public class CombatHandler {
                                     pid, offAttrs, player.ticksExisted + 1);
                             AttackDefinition offVariant = offAttrs.attacks.get(offIdx);
                             offVariantMult = offVariant.damageMultiplier;
-                            offHitDelay    = offVariant.hitDelay;
+                            offHitDelay    = hitDelayFor(player, offVariant);
                             offCat         = offAttrs.category;
                         }
                         // Offhand attacks roll the same 15% crit as main hand
@@ -211,7 +211,7 @@ public class CombatHandler {
                 idx = ComboTracker.INSTANCE.pickAttack(pid, attrs, player.ticksExisted);
                 AttackDefinition variant = attrs.attacks.get(idx);
                 variantDamageMult = variant.damageMultiplier;
-                hitDelay          = variant.hitDelay;
+                hitDelay          = hitDelayFor(player, variant);
             }
 
             float situationMult        = isDualWielding(player) ? DUAL_WIELD_DMG_MULT
@@ -510,11 +510,14 @@ public class CombatHandler {
             if (dualWieldTurn && isDualWielding(player)) {
                 if (clientOffhandTurn.getOrDefault(pid, false)) {
                     AnimationController.INSTANCE.playOffhand(pid, anim, speed);
+                    BromaxBattle.proxy.playAttack(player, attack, true);
                 } else {
                     AnimationController.INSTANCE.play(pid, anim, speed);
+                    BromaxBattle.proxy.playAttack(player, attack, false);
                 }
             } else {
                 AnimationController.INSTANCE.play(pid, anim, speed);
+                BromaxBattle.proxy.playAttack(player, attack, false);
             }
         } catch (Exception e) {
             BromaxBattle.LOGGER.warn("[BHB] triggerAnimation failed: {}", e.getMessage());
@@ -564,6 +567,20 @@ public class CombatHandler {
         if (target instanceof EntityLivingBase && ((EntityLivingBase) target).getRevengeTarget() == attacker) {
             target.hurtResistantTime = 0;
         }
+    }
+
+    /**
+     * Ticks one swing of {@code attack} lasts on screen: one attack lock, stretched or squeezed by the
+     * variant's speed. The client fits the playerAnimator swing to it; the server times damage by it.
+     */
+    public static float swingTicks(EntityPlayer player, AttackDefinition attack) {
+        return calcLockTicks(player) / Math.max(0.1f, attack.speedMultiplier);
+    }
+
+    /** Damage lands at the swing's strike pose, or after the old fixed hit_delay without one. */
+    static int hitDelayFor(EntityPlayer player, AttackDefinition attack) {
+        if (attack.impact > 0f) return Math.max(1, Math.round(attack.impact * swingTicks(player, attack)));
+        return attack.hitDelay;
     }
 
     private static long calcLockTicks(EntityPlayer player) {

@@ -13,11 +13,11 @@ import org.apache.logging.log4j.Logger;
 import java.io.File;
 
 @Mod(modid = BromaxBattle.MOD_ID, name = BromaxBattle.MOD_NAME, version = BromaxBattle.VERSION,
-        dependencies = "required-after:bromaxlib@[2.0.0,)")
+        dependencies = "required-after:bromaxlib@[3.0.0,)")
 public class BromaxBattle {
     public static final String MOD_ID = "bromax_battle";
     public static final String MOD_NAME = "BROMAX's Haphazard Battle";
-    public static final String VERSION = "1.4.0";
+    public static final String VERSION = "1.5.0";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     @SidedProxy(

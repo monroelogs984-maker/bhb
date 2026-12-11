@@ -132,7 +132,8 @@ public class WeaponRegistry {
                 float speedMultiplier = a.has("speed_multiplier")  ? a.get("speed_multiplier").getAsFloat() : 1.0f;
                 float damageMultiplier= a.has("damage_multiplier") ? a.get("damage_multiplier").getAsFloat(): 1.0f;
                 int   hitDelay        = a.has("hit_delay")         ? Math.min(a.get("hit_delay").getAsInt(), 15) : 0;
-                attacks.add(new AttackDefinition(animation, weight, speedMultiplier, damageMultiplier, hitDelay));
+                float impact          = a.has("impact")            ? a.get("impact").getAsFloat()           : 0f;
+                attacks.add(new AttackDefinition(animation, weight, speedMultiplier, damageMultiplier, hitDelay, impact));
             } catch (Exception e) {
                 BromaxBattle.LOGGER.warn("Skipping malformed attack entry in {}: {}", cat, e.getMessage());
             }

@@ -2,21 +2,21 @@
   "category": "sai",
   "attacks": [
     {
-      "animation": "bromax_battle:sai_default",
+      "animation": "bromax_battle:sai_default", "impact": 0.4000,
       "weight": 50,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 5
     },
     {
-      "animation": "bromax_battle:sai_heavy",
+      "animation": "bromax_battle:sai_heavy", "impact": 0.4348,
       "weight": 20,
       "speed_multiplier": 0.9,
       "damage_multiplier": 1.1,
       "hit_delay": 8
     },
     {
-      "animation": "bromax_battle:sai_light",
+      "animation": "bromax_battle:sai_light", "impact": 0.3333,
       "weight": 30,
       "speed_multiplier": 1.1,
       "damage_multiplier": 0.9,
