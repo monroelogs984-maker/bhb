@@ -46,6 +46,7 @@ public final class GuardHandler {
     }
 
     public static void toggle(ServerPlayer player) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.guard() && !isGuarding(player)) return;
         if (isGuarding(player)) {
             lower(player, 0);
             return;

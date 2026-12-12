@@ -53,6 +53,7 @@ public class OverpowerManager {
 
     @SubscribeEvent
     public void onBhbHit(BhbHitEvent event) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
         if (!(event.getTarget() instanceof LivingEntity target) || !target.isAlive()) return;
         Player attacker = event.getAttacker();
         WeaponProfile profile = ProfileRegistry.get(event.getCategory());
@@ -88,13 +89,14 @@ public class OverpowerManager {
             event.setAmount(event.getAmount() * OpConfig.f(OpConfig.GLARE_DAMAGE_TAKEN));
         }
         if (!(src instanceof Mob mob) || event.getSource().getDirectEntity() != mob) return;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
 
         OverpowerData d = data(player);
         // Glare window: needs pressure already on the player before this hit
         WeaponProfile profile = ProfileRegistry.of(player.getMainHandItem());
         int glare = profile != null ? profile.glare() : -2;
         float threshold = OpConfig.f(OpConfig.GLARE_THRESHOLD) - 10f * glare;
-        if (profile != null && d.pressure >= threshold && d.thrustTargetId < 0) {
+        if (com.bromax.bromaxbattle.config.BromaxBattleConfig.glareStrike() && profile != null && d.pressure >= threshold && d.thrustTargetId < 0) {
             float window = OpConfig.GLARE_WINDOW_TICKS.get() * windowMult(glare)
                     * (float) player.getAttributeValue(OpRegistries.GLARE_WINDOW);
             d.glareTargetId = mob.getId();
@@ -113,7 +115,7 @@ public class OverpowerManager {
 
     /** A guard stopped this hit: the blow still pushes the player's bar, by a fraction of a normal hit. */
     public static void onBlockedHit(ServerPlayer player, Entity attacker) {
-        if (!(attacker instanceof LivingEntity src)) return;
+        if (!(attacker instanceof LivingEntity src) || !com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
         float amount;
         float cap = Float.MAX_VALUE;
         if (src instanceof Player) {
@@ -149,7 +151,7 @@ public class OverpowerManager {
     /** Starts a Glare Strike if this player's window is open against this target. */
     public static boolean tryGlare(ServerPlayer player, LivingEntity target, long now) {
         OverpowerData d = data(player);
-        if (d.glareTargetId != target.getId() || now > d.glareUntilTick) return false;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.glareStrike() || d.glareTargetId != target.getId() || now > d.glareUntilTick) return false;
         d.glareTargetId = -1;
         startGlare(player, target, now);
         return true;

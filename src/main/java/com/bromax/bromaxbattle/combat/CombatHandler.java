@@ -579,6 +579,7 @@ public class CombatHandler {
 
     private static boolean isDualWielding(Player player) {
         if (com.bromax.bromaxbattle.api.BhbApi.isDualWieldHandledExternally()) return false;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.offhandAttacks()) return false;
         WeaponAttributes mainAttrs = WeaponRegistry.INSTANCE.getAttributes(player.getMainHandItem());
         if (mainAttrs != null && mainAttrs.category.isTwoHanded()) return false;
         ItemStack offhand = player.getItemBySlot(EquipmentSlot.OFFHAND);

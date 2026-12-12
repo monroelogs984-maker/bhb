@@ -15,6 +15,15 @@ public class BromaxBattleConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_SPEED_DAMAGE_BONUS;
     public static final ModConfigSpec.DoubleValue  COMBAT_SOUND_VOLUME;
     public static final ModConfigSpec.BooleanValue HOLD_TO_ATTACK;
+    // features: on/off switches, also set from the in-game BHB Settings screen
+    public static final ModConfigSpec.BooleanValue ATTACK_VARIANTS;
+    public static final ModConfigSpec.BooleanValue SWEEP_ATTACKS;
+    public static final ModConfigSpec.BooleanValue OFFHAND_ATTACKS;
+    public static final ModConfigSpec.BooleanValue GUARD;
+    public static final ModConfigSpec.BooleanValue OVERPOWER;
+    public static final ModConfigSpec.BooleanValue GLARE_STRIKE;
+    public static final ModConfigSpec.BooleanValue COMBAT_SOUNDS;
+    public static final ModConfigSpec.BooleanValue SHOW_MENU_BUTTON;
 
     static {
         BUILDER.push("classifier");
@@ -43,6 +52,35 @@ public class BromaxBattleConfig {
             .defineInRange("combatSoundVolume", 1.0, 0.0, 2.0);
         BUILDER.pop();
 
+        BUILDER.comment("Turn BHB's features on or off. The same switches are in the BHB Settings screen (pause menu).",
+                        "On a server, the server's file decides the combat rules; sounds, hold-to-attack and the button are per player.")
+               .push("features");
+        ATTACK_VARIANTS = BUILDER
+            .comment("Rare heavy and light swings. Off: every swing is the weapon's standard attack.")
+            .define("attackVariants", true);
+        SWEEP_ATTACKS = BUILDER
+            .comment("Wide and long weapons also hit enemies around the target.")
+            .define("sweepAttacks", true);
+        OFFHAND_ATTACKS = BUILDER
+            .comment("Attack with an off-hand weapon using the use button.")
+            .define("offhandAttacks", true);
+        GUARD = BUILDER
+            .comment("Raise your weapon to block with the guard key.")
+            .define("guard", true);
+        OVERPOWER = BUILDER
+            .comment("Overpower bars: hits build pressure, and a full bar overpowers the target. Off also turns off Glare Strike.")
+            .define("overpower", true);
+        GLARE_STRIKE = BUILDER
+            .comment("Counter-attack window after taking a hit under pressure.")
+            .define("glareStrike", true);
+        COMBAT_SOUNDS = BUILDER
+            .comment("BHB's swing and impact sounds (volume: combat.combatSoundVolume).")
+            .define("combatSounds", true);
+        SHOW_MENU_BUTTON = BUILDER
+            .comment("Show the BHB Settings button on the pause menu. The screen is still reachable from the Mods list.")
+            .define("showMenuButton", true);
+        BUILDER.pop();
+
         SPEC = BUILDER.build();
     }
 
@@ -55,5 +93,13 @@ public class BromaxBattleConfig {
     public static float   baseReach()                { return BASE_REACH.get().floatValue(); }
     public static boolean enableSpeedDamageBonus()   { return ENABLE_SPEED_DAMAGE_BONUS.get(); }
     public static boolean holdToAttack()             { return HOLD_TO_ATTACK.get(); }
-    public static float   combatSoundVolume()        { return COMBAT_SOUND_VOLUME.get().floatValue(); }
+    public static float   combatSoundVolume()        { return combatSounds() ? COMBAT_SOUND_VOLUME.get().floatValue() : 0f; }
+    public static boolean attackVariants()           { return ATTACK_VARIANTS.get(); }
+    public static boolean sweepAttacks()             { return SWEEP_ATTACKS.get(); }
+    public static boolean offhandAttacks()           { return OFFHAND_ATTACKS.get(); }
+    public static boolean guard()                    { return GUARD.get(); }
+    public static boolean overpower()                { return OVERPOWER.get(); }
+    public static boolean glareStrike()              { return OVERPOWER.get() && GLARE_STRIKE.get(); }
+    public static boolean combatSounds()             { return COMBAT_SOUNDS.get(); }
+    public static boolean showMenuButton()           { return SHOW_MENU_BUTTON.get(); }
 }

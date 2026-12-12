@@ -27,11 +27,13 @@ public class BromaxBattle {
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientSetup.register(modBus);
+            ClientSetup.registerConfigScreen(container);
         }
 
         CombatHandler handler = new CombatHandler();
         CombatHandler.INSTANCE = handler;
         NeoForge.EVENT_BUS.register(handler);
+        com.bromax.bromaxbattle.dev.CategoryDump.registerIfRequested();
         com.bromax.bromaxbattle.combat.DamageProbe.register();
     }
 

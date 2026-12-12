@@ -25,13 +25,21 @@ import java.util.UUID;
 @OnlyIn(Dist.CLIENT)
 public class ClientSetup {
 
+    /** The Mods list's Config button opens BHB Settings. */
+    public static void registerConfigScreen(net.neoforged.fml.ModContainer container) {
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                (c, parent) -> new BhbSettingsScreen(parent));
+    }
+
     public static void register(IEventBus modBus) {
         modBus.addListener(ClientSetup::onClientSetup);
         NeoForge.EVENT_BUS.register(new ClientSetup());
+        NeoForge.EVENT_BUS.register(new PauseMenuButton());
         GuardClient.register(modBus);
         PlayerAnim.register();
         com.bromax.bromaxbattle.client.preview.AnimationPreview.register();
         com.bromax.bromaxbattle.client.preview.Showcase.register();
+        com.bromax.bromaxbattle.client.preview.SettingsShot.register();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
