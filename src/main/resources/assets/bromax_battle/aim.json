@@ -637,6 +637,17 @@
 ],
 "thrust": false
 },
+"bromax_battle:longsword_charge": {
+"end": 24,
+"hit": 13,
+"stop": 30,
+"swing": [
+-0.6859,
+-0.3745,
+-0.6239
+],
+"thrust": false
+},
 "bromax_battle:longsword_default": {
 "end": 14,
 "hit": 8,

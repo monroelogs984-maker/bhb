@@ -63,10 +63,12 @@ public class WeaponRegistry {
         for (WeaponAttributes attrs : categoryDefaults.values()) {
             for (AttackDefinition a : attrs.attacks) { if (a.animation != null) ids.add(a.animation); }
             if (attrs.idleAnimation != null) ids.add(attrs.idleAnimation);
+            if (attrs.charge != null && attrs.charge.animation != null) ids.add(attrs.charge.animation);
         }
         for (WeaponAttributes attrs : itemOverrides.values()) {
             for (AttackDefinition a : attrs.attacks) { if (a.animation != null) ids.add(a.animation); }
             if (attrs.idleAnimation != null) ids.add(attrs.idleAnimation);
+            if (attrs.charge != null && attrs.charge.animation != null) ids.add(attrs.charge.animation);
         }
         return Collections.unmodifiableSet(ids);
     }
@@ -137,6 +139,19 @@ public class WeaponRegistry {
             }
         }
 
-        return new WeaponAttributes(cat, attacks, idleAnimation);
+        WeaponAttributes attrs = new WeaponAttributes(cat, attacks, idleAnimation);
+        if (json.has("charge")) {
+            try {
+                JsonObject c = json.getAsJsonObject("charge");
+                AttackDefinition def = new AttackDefinition(ResourceLocation.parse(c.get("animation").getAsString()), 1,
+                        c.has("speed_multiplier") ? c.get("speed_multiplier").getAsFloat() : 0.7f, 1.0f,
+                        c.has("hit_delay") ? Math.min(c.get("hit_delay").getAsInt(), 15) : 0);
+                if (c.has("impact")) def.impact = Math.max(0f, Math.min(1f, c.get("impact").getAsFloat()));
+                attrs.charge = def;
+            } catch (Exception e) {
+                BromaxBattle.LOGGER.warn("Skipping malformed charge entry in {}: {}", cat, e.getMessage());
+            }
+        }
+        return attrs;
     }
 }

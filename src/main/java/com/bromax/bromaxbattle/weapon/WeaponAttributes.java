@@ -10,6 +10,8 @@ public class WeaponAttributes {
     public final List<AttackDefinition> attacks;
     public final ResourceLocation       idleAnimation;
     public final int                    totalWeight;
+    /** The charge attack's swing, or null to use the heavy swing's animation. */
+    public AttackDefinition             charge;
 
     public WeaponAttributes(WeaponCategory category, List<AttackDefinition> attacks,
                             ResourceLocation idleAnimation) {

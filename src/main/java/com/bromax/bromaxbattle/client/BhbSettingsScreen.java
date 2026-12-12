@@ -40,9 +40,9 @@ public class BhbSettingsScreen extends Screen {
             BromaxBattleConfig.ATTACK_VARIANTS, BromaxBattleConfig.SWEEP_ATTACKS,
             BromaxBattleConfig.OFFHAND_ATTACKS, BromaxBattleConfig.GUARD,
             BromaxBattleConfig.OVERPOWER, BromaxBattleConfig.GLARE_STRIKE,
-            BromaxBattleConfig.ENABLE_SPEED_DAMAGE_BONUS,
+            BromaxBattleConfig.CHARGE_ATTACKS, BromaxBattleConfig.ENABLE_SPEED_DAMAGE_BONUS,
         };
-        String[] ruleKeys = {"attack_variants", "sweep_attacks", "offhand_attacks", "guard", "overpower", "glare_strike", "speed_bonus"};
+        String[] ruleKeys = {"attack_variants", "sweep_attacks", "offhand_attacks", "guard", "overpower", "glare_strike", "charge_attacks", "speed_bonus"};
         for (int i = 0; i < rules.length; i++) {
             CycleButton<Boolean> b = toggle(rules[i], ruleKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * (H + GAP));
             if (locked) {

@@ -52,6 +52,10 @@ runs {
         if (project.hasProperty('bhbSettingsShot')) {
             systemProperty 'bhb.settingsshot', 'true'
         }
+        // Charge attack test: -PbhbChargeTest (logs CHARGETEST results, then quits)
+        if (project.hasProperty('bhbChargeTest')) {
+            systemProperty 'bhb.chargetest', 'true'
+        }
         // Grip comparison sheets instead of timelines: add -PbhbGrips
         if (project.hasProperty('bhbGrips')) {
             systemProperty 'bhb.preview.grips', 'true'

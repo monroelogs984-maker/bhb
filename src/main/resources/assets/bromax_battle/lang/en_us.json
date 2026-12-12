@@ -153,5 +153,8 @@
   "screen.bromax_battle.settings.combat_sounds": "Combat Sounds",
   "screen.bromax_battle.settings.combat_sounds.desc": "BHB's swing and impact sounds.",
   "screen.bromax_battle.settings.menu_button": "Pause Menu Button",
-  "screen.bromax_battle.settings.menu_button.desc": "Show the BHB Settings button on the pause menu. Off: open these settings from the Mods list."
+  "screen.bromax_battle.settings.menu_button.desc": "Show the BHB Settings button on the pause menu. Off: open these settings from the Mods list.",
+  "key.bromax_battle.charge": "Charge Attack (hold, then attack)",
+  "screen.bromax_battle.settings.charge_attacks": "Charge Attacks",
+  "screen.bromax_battle.settings.charge_attacks.desc": "Hold the Charge Attack key (Left Alt) and attack for a big swing with a weapon-type effect. It recharges over a few seconds."
 }

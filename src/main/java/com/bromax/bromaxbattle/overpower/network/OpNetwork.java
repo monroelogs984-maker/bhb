@@ -91,6 +91,21 @@ public final class OpNetwork {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Client -> server: the next main-hand attack is a charge attack. Sent just before the attack. */
+    public record ChargeIntent() implements CustomPacketPayload {
+        public static final Type<ChargeIntent> TYPE = new Type<>(id("charge_intent"));
+        public static final StreamCodec<ByteBuf, ChargeIntent> CODEC = StreamCodec.unit(new ChargeIntent());
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> client: ticks until the next charge attack, out of how many. */
+    public record ChargeState(int ticksLeft, int total) implements CustomPacketPayload {
+        public static final Type<ChargeState> TYPE = new Type<>(id("charge_state"));
+        public static final StreamCodec<ByteBuf, ChargeState> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, ChargeState::ticksLeft, ByteBufCodecs.VAR_INT, ChargeState::total, ChargeState::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(BromaxBattle.MOD_ID, path);
     }
@@ -100,7 +115,7 @@ public final class OpNetwork {
     }
 
     private static void onRegister(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("2");
+        PayloadRegistrar r = event.registrar("3");
         r.playToClient(Hud.TYPE, Hud.CODEC, (p, ctx) -> ClientHooks.hud(p));
         r.playToClient(Glare.TYPE, Glare.CODEC, (p, ctx) -> ClientHooks.glare(p));
         r.playToClient(OffhandSwing.TYPE, OffhandSwing.CODEC, (p, ctx) -> ClientHooks.offhandSwing(p));
@@ -111,6 +126,9 @@ public final class OpNetwork {
         r.playToServer(GuardToggle.TYPE, GuardToggle.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
                 com.bromax.bromaxbattle.combat.GuardHandler.toggle((ServerPlayer) ctx.player())));
         r.playToClient(GuardState.TYPE, GuardState.CODEC, (p, ctx) -> ClientHooks.guard(p));
+        r.playToServer(ChargeIntent.TYPE, ChargeIntent.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
+                com.bromax.bromaxbattle.combat.ChargeAttacks.onIntent((ServerPlayer) ctx.player())));
+        r.playToClient(ChargeState.TYPE, ChargeState.CODEC, (p, ctx) -> ClientHooks.charge(p));
     }
 
     /** A bar actually changed: sync and bring the HUD up. */
@@ -154,6 +172,7 @@ public final class OpNetwork {
         static void hud(Hud p) { com.bromax.bromaxbattle.overpower.client.OverpowerHud.receive(p); }
         static void glare(Glare p) { com.bromax.bromaxbattle.overpower.client.GlareAnimations.play(p.entityId(), p.poseTicks()); }
         static void offhandSwing(OffhandSwing p) { com.bromax.bromaxbattle.overpower.client.DualWieldClient.remoteSwing(p.entityId(), p.variant()); }
+        static void charge(ChargeState p) { com.bromax.bromaxbattle.client.ChargeClient.receive(p.ticksLeft(), p.total()); }
         static void guard(GuardState p) { com.bromax.bromaxbattle.client.GuardClient.receive(p.entityId(), p.up(), p.cooldownTicks()); }
     }
 }

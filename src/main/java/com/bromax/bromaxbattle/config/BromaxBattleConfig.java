@@ -24,6 +24,9 @@ public class BromaxBattleConfig {
     public static final ModConfigSpec.BooleanValue GLARE_STRIKE;
     public static final ModConfigSpec.BooleanValue COMBAT_SOUNDS;
     public static final ModConfigSpec.BooleanValue SHOW_MENU_BUTTON;
+    public static final ModConfigSpec.BooleanValue CHARGE_ATTACKS;
+    public static final ModConfigSpec.DoubleValue  CHARGE_DAMAGE;
+    public static final ModConfigSpec.IntValue     CHARGE_COOLDOWN_TICKS;
 
     static {
         BUILDER.push("classifier");
@@ -73,12 +76,24 @@ public class BromaxBattleConfig {
         GLARE_STRIKE = BUILDER
             .comment("Counter-attack window after taking a hit under pressure.")
             .define("glareStrike", true);
+        CHARGE_ATTACKS = BUILDER
+            .comment("Charge attacks: hold the Charge Attack key (Left Alt) and attack for a big swing with a cooldown.")
+            .define("chargeAttacks", true);
         COMBAT_SOUNDS = BUILDER
             .comment("BHB's swing and impact sounds (volume: combat.combatSoundVolume).")
             .define("combatSounds", true);
         SHOW_MENU_BUTTON = BUILDER
             .comment("Show the BHB Settings button on the pause menu. The screen is still reachable from the Mods list.")
             .define("showMenuButton", true);
+        BUILDER.pop();
+
+        BUILDER.push("charge");
+        CHARGE_DAMAGE = BUILDER
+            .comment("Damage multiplier of a charge attack's main hit. Its sweep or pierce hits deal 70% of that.")
+            .defineInRange("damageMultiplier", 2.0, 1.0, 10.0);
+        CHARGE_COOLDOWN_TICKS = BUILDER
+            .comment("Ticks before another charge attack (20 = 1 second). Quick weapons (daggers, katanas...) recharge in 60% of this.")
+            .defineInRange("cooldownTicks", 100, 0, 1200);
         BUILDER.pop();
 
         SPEC = BUILDER.build();
@@ -102,4 +117,7 @@ public class BromaxBattleConfig {
     public static boolean glareStrike()              { return OVERPOWER.get() && GLARE_STRIKE.get(); }
     public static boolean combatSounds()             { return COMBAT_SOUNDS.get(); }
     public static boolean showMenuButton()           { return SHOW_MENU_BUTTON.get(); }
+    public static boolean chargeAttacks()            { return CHARGE_ATTACKS.get(); }
+    public static float   chargeDamage()             { return CHARGE_DAMAGE.get().floatValue(); }
+    public static int     chargeCooldownTicks()      { return CHARGE_COOLDOWN_TICKS.get(); }
 }
