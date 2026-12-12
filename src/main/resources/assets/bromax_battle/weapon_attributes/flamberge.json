@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:inferno_upheaval", "bromax_battle:serpent_wave"],
   "category": "flamberge",
   "attacks": [
     {

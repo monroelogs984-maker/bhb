@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:shadow_dance", "bromax_battle:fan_of_knives"],
   "category": "dagger",
   "attacks": [
     {

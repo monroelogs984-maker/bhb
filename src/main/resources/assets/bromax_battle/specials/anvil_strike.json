@@ -1,0 +1,164 @@
+{
+ "animation": "bromax_battle:special_anvil_strike",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 8,
+   "share": 0.2,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 14,
+   "share": 0.2,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 20,
+   "share": 0.6,
+   "shape": "target",
+   "range": 3.5,
+   "knockback": 0.3,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 40,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.use",
+   "volume": 0.6,
+   "pitch": 1.2
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.land",
+   "volume": 0.3,
+   "pitch": 1.6
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 16,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "lava",
+   "count": 2,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0
+  },
+  {
+   "tick": 8,
+   "do": "shake",
+   "strength": 0.25,
+   "ticks": 3
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.use",
+   "volume": 0.6,
+   "pitch": 1.3499999999999999
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.land",
+   "volume": 0.3,
+   "pitch": 1.6
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 16,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "lava",
+   "count": 2,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0
+  },
+  {
+   "tick": 14,
+   "do": "shake",
+   "strength": 0.5,
+   "ticks": 5
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.use",
+   "volume": 0.6,
+   "pitch": 1.5
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.land",
+   "volume": 0.3,
+   "pitch": 1.6
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 16,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "lava",
+   "count": 2,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.75,
+   "ticks": 7
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 21,
+   "do": "particles",
+   "particle": "crit",
+   "count": 15,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  }
+ ]
+}

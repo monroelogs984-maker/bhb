@@ -1,0 +1,76 @@
+{
+ "animation": "bromax_battle:special_fleche",
+ "duration": 24,
+ "hits": [
+  {
+   "tick": 9,
+   "share": 1.0,
+   "shape": "line",
+   "range": 5.0,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 2,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_leather",
+   "volume": 1.0,
+   "pitch": 1.2
+  },
+  {
+   "tick": 6,
+   "do": "move",
+   "forward": 1.6,
+   "up": 0.1
+  },
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "bromax_battle:combat.swing.light",
+   "volume": 0.6,
+   "pitch": 1.4
+  },
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.6,
+   "pitch": 2.0
+  },
+  {
+   "tick": 6,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 6,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.2
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "crit",
+   "count": 20,
+   "at": "front",
+   "spread": 1.0,
+   "speed": 0.3,
+   "forward": 2.5,
+   "height": 1.4
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "bromax_battle:combat.hit.sharp",
+   "volume": 1.0,
+   "pitch": 1.5
+  },
+  {
+   "tick": 9,
+   "do": "shake",
+   "strength": 0.35,
+   "ticks": 4
+  }
+ ]
+}

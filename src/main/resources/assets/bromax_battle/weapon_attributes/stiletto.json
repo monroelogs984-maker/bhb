@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:gap_finder", "bromax_battle:needle_storm"],
   "category": "stiletto",
   "attacks": [
     {

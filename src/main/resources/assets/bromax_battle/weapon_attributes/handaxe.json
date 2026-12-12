@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:boomerang_hatchet", "bromax_battle:chop_chop"],
   "category": "handaxe",
   "attacks": [
     {

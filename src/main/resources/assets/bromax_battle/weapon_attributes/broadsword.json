@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:shield_breaker", "bromax_battle:pommel_and_cut"],
   "category": "broadsword",
   "attacks": [
     {

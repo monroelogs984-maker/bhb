@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:bell_ringer", "bromax_battle:spiked_spin"],
   "category": "mace",
   "attacks": [
     {

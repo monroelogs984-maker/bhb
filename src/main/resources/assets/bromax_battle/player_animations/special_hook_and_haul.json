@@ -1,0 +1,401 @@
+{
+ "name": "special_hook_and_haul",
+ "author": "BROMAX",
+ "description": "Halberd: Hook and Haul",
+ "emote": {
+  "isLoop": false,
+  "beginTick": 0,
+  "endTick": 28,
+  "stopTick": 30,
+  "degrees": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -35,
+     "yaw": 0,
+     "roll": 0,
+     "z": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "leftArm": {
+     "pitch": -40,
+     "yaw": 30,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "body": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightLeg": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "leftLeg": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightItem": {
+     "pitch": -90,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "rightArm": {
+     "pitch": -95,
+     "yaw": -10,
+     "roll": 0,
+     "z": -4
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "leftArm": {
+     "pitch": -90,
+     "yaw": 20,
+     "roll": 0,
+     "z": -3
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "body": {
+     "pitch": -24,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "rightLeg": {
+     "pitch": 44,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "leftLeg": {
+     "pitch": -50,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINCUBIC",
+    "rightItem": {
+     "pitch": -90,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "rightArm": {
+     "pitch": -60,
+     "yaw": 20,
+     "roll": 10,
+     "z": 1
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "leftArm": {
+     "pitch": -55,
+     "yaw": 40,
+     "roll": 10,
+     "z": 1
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "body": {
+     "pitch": 10,
+     "yaw": -25,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "rightLeg": {
+     "pitch": 14,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "leftLeg": {
+     "pitch": -10,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEOUTSINE",
+    "rightItem": {
+     "pitch": -70,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "rightArm": {
+     "pitch": -175,
+     "yaw": 0,
+     "roll": 0,
+     "z": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "leftArm": {
+     "pitch": -170,
+     "yaw": 25,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "body": {
+     "pitch": 10,
+     "yaw": -5,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "rightLeg": {
+     "pitch": 14,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "leftLeg": {
+     "pitch": -10,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTSINE",
+    "rightItem": {
+     "pitch": -40,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "rightArm": {
+     "pitch": -55,
+     "yaw": -5,
+     "roll": 0,
+     "z": -1
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "leftArm": {
+     "pitch": -55,
+     "yaw": 25,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "body": {
+     "pitch": -28,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "rightLeg": {
+     "pitch": 24,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "leftLeg": {
+     "pitch": -20,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 18,
+    "easing": "EASEINQUART",
+    "rightItem": {
+     "pitch": -150,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "rightArm": {
+     "pitch": -52,
+     "yaw": -5,
+     "roll": 0,
+     "z": -1
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "leftArm": {
+     "pitch": -52,
+     "yaw": 25,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "body": {
+     "pitch": -28,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "rightLeg": {
+     "pitch": 24,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "leftLeg": {
+     "pitch": -20,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEOUTSINE",
+    "rightItem": {
+     "pitch": -150,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -35,
+     "yaw": 0,
+     "roll": 0,
+     "z": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "leftArm": {
+     "pitch": -40,
+     "yaw": 30,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "body": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "rightLeg": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "leftLeg": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "rightItem": {
+     "pitch": -90,
+     "yaw": 0,
+     "roll": 0
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "animation": "bromax_battle:special_vaulting_strike",
+ "duration": 34,
+ "hits": [
+  {
+   "tick": 20,
+   "share": 1.0,
+   "shape": "around",
+   "range": 3.8,
+   "launch": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 5,
+   "do": "move",
+   "forward": 0.6,
+   "up": 0.85
+  },
+  {
+   "tick": 5,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.6,
+   "pitch": 0.6
+  },
+  {
+   "tick": 5,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.4,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.arrow.hit",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.irongolem.attack",
+   "volume": 1.0,
+   "pitch": 0.9
+  },
+  {
+   "tick": 20,
+   "do": "ring",
+   "particle": "cloud",
+   "radius": 2.5,
+   "count": 24,
+   "speed": 0.1,
+   "height": 0.2
+  },
+  {
+   "tick": 20,
+   "do": "upheaval",
+   "forward": 0.0,
+   "radius": 3.0,
+   "arc": 360,
+   "ticks": 30,
+   "height": 0.6
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

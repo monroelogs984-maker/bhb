@@ -13,7 +13,8 @@ import org.apache.logging.log4j.Logger;
 import java.io.File;
 
 @Mod(modid = BromaxBattle.MOD_ID, name = BromaxBattle.MOD_NAME, version = BromaxBattle.VERSION,
-        dependencies = "required-after:bromaxlib@[3.0.0,)")
+        dependencies = "required-after:bromaxlib@[3.0.0,)",
+        guiFactory = "com.bromax.bromaxbattle.client.BhbGuiFactory")
 public class BromaxBattle {
     public static final String MOD_ID = "bromax_battle";
     public static final String MOD_NAME = "BROMAX's Haphazard Battle";
@@ -30,6 +31,16 @@ public class BromaxBattle {
     public void preInit(FMLPreInitializationEvent event) {
         BromaxBattleConfig.load(new File(event.getModConfigurationDirectory(), "bromax_battle.cfg"));
         proxy.preInit(event);
+    }
+
+    /** Dev: -Dbhb.dumpCategories=true logs the category BHB resolves for every item (after all mods registered). */
+    @Mod.EventHandler
+    public void dumpCategories(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent event) {
+        if (!Boolean.getBoolean("bhb.dumpCategories")) return;
+        for (net.minecraft.item.Item item : net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS) {
+            com.bromax.bromaxbattle.weapon.WeaponAttributes a = com.bromax.bromaxbattle.weapon.WeaponRegistry.INSTANCE.getAttributes(new net.minecraft.item.ItemStack(item));
+            if (a != null) LOGGER.info("BHBCAT {} -> {}", item.getRegistryName(), a.category);
+        }
     }
 
     @Mod.EventHandler

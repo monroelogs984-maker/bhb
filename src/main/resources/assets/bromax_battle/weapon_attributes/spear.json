@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:skewer_charge", "bromax_battle:vaulting_strike"],
   "category": "spear",
   "attacks": [
     {

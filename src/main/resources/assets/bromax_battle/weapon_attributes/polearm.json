@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:reaping_wheel", "bromax_battle:sweep_the_leg"],
   "category": "polearm",
   "range_bonus": 1.25,
   "attacks": [

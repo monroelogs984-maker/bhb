@@ -1,0 +1,71 @@
+{
+ "animation": "bromax_battle:special_hunters_mark",
+ "duration": 20,
+ "hits": [
+  {
+   "tick": 9,
+   "share": 1.0,
+   "shape": "target",
+   "range": 4.0,
+   "effects": [
+    {
+     "id": "bromax_battle:marked",
+     "ticks": 100,
+     "amp": 0
+    },
+    {
+     "id": "minecraft:glowing",
+     "ticks": 100,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:block.tripwire.attach",
+   "volume": 0.6,
+   "pitch": 1.4
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.8,
+   "pitch": 1.5
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "damageIndicator",
+   "count": 6,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.1
+  },
+  {
+   "tick": 9,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:entity.experience_orb.pickup",
+   "volume": 0.6,
+   "pitch": 0.5
+  },
+  {
+   "tick": 10,
+   "do": "particles",
+   "particle": "magicCrit",
+   "count": 15,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.2
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "animation": "bromax_battle:special_feint_and_flurry",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 13,
+   "share": 0.3,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 18,
+   "share": 0.3,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 22,
+   "share": 0.4,
+   "shape": "target",
+   "range": 3.5,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 5,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_chain",
+   "volume": 0.6,
+   "pitch": 1.4
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.nodamage",
+   "volume": 0.8,
+   "pitch": 1.3
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "explode",
+   "count": 4,
+   "at": "front",
+   "spread": 0.3,
+   "speed": 0.02,
+   "forward": 1.4,
+   "height": 1.4
+  },
+  {
+   "tick": 13,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 1.4
+  },
+  {
+   "tick": 13,
+   "do": "particles",
+   "particle": "crit",
+   "count": 10,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 13,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 2
+  },
+  {
+   "tick": 18,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 1.44
+  },
+  {
+   "tick": 18,
+   "do": "particles",
+   "particle": "crit",
+   "count": 10,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 18,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 2
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 1.48
+  },
+  {
+   "tick": 22,
+   "do": "particles",
+   "particle": "crit",
+   "count": 10,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 22,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 2
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.crit",
+   "volume": 1.0,
+   "pitch": 1.1
+  }
+ ]
+}

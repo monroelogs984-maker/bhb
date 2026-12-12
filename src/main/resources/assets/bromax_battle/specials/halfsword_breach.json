@@ -1,0 +1,75 @@
+{
+ "animation": "bromax_battle:special_halfsword_breach",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 14,
+   "share": 1.0,
+   "shape": "target",
+   "range": 4.2,
+   "knockback": 0.6,
+   "pierce": true
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.use",
+   "volume": 0.4,
+   "pitch": 1.6
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "bromax_battle:combat.hit.sharp",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:block.metal.break",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.25,
+   "speed": 0.35
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 15,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 14,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 5
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

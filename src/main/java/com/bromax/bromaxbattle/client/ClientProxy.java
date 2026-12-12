@@ -42,6 +42,12 @@ public class ClientProxy extends CommonProxy {
         HoldAttack.register();
         WeaponReachClient.register();
         GuardClient.registerKey();
+        com.bromax.bromaxbattle.client.special.SpecialClient.register();
+        MobAnim.register();
+        MinecraftForge.EVENT_BUS.register(new MobAnim());
+        MinecraftForge.EVENT_BUS.register(new PauseMenuButton());
+        com.bromax.bromaxbattle.dev.DevWorld.registerClient();
+        com.bromax.bromaxbattle.client.preview.MobAnimShot.register();
     }
 
     @net.minecraftforge.fml.common.eventhandler.SubscribeEvent
@@ -75,6 +81,14 @@ public class ClientProxy extends CommonProxy {
             } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState) {
                 com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardState) msg;
                 GuardClient.receive(g.entityId, g.up, g.cooldownTicks);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialStart) {
+                com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialStart g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialStart) msg;
+                com.bromax.bromaxbattle.client.special.SpecialClient.start(g.entityId, g.special);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialState) {
+                com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialState g = (com.bromax.bromaxbattle.overpower.network.OpNetwork.SpecialState) msg;
+                com.bromax.bromaxbattle.client.special.SpecialClient.state(g.charging, g.cooldownLeft, g.cooldownTotal);
+            } else if (msg instanceof com.bromax.bromaxbattle.overpower.network.OpNetwork.MobSwing) {
+                MobAnim.receive((com.bromax.bromaxbattle.overpower.network.OpNetwork.MobSwing) msg);
             }
         });
     }

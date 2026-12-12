@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:grim_harvest", "bromax_battle:echo_arc"],
   "category": "scythe",
   "attacks": [
     {

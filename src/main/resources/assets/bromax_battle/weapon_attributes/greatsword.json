@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:earthsplitter", "bromax_battle:cyclone"],
   "category": "greatsword",
   "idle": "bromax_battle:greatsword_idle",
   "attacks": [

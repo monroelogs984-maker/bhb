@@ -42,7 +42,7 @@ public class OverpowerHud {
 
     /** Up when a bar changes, then back to the XP bar after lingerTicks without another change. */
     private static boolean visible(Minecraft mc) {
-        if (mc.world == null || mc.player == null) return false;
+        if (mc.world == null || mc.player == null || !com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return false;
         long now = mc.world.getTotalWorldTime();
         if (glaring || glareLeft - (now - receivedAtTick) > 0) return true;
         return now - lastActiveTick <= OpConfig.HUD_LINGER_TICKS;

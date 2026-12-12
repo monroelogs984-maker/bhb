@@ -1,0 +1,144 @@
+{
+ "animation": "bromax_battle:special_joust",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 8,
+   "share": 0.25,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 0.4
+  },
+  {
+   "tick": 12,
+   "share": 0.25,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 0.4
+  },
+  {
+   "tick": 17,
+   "share": 0.5,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 1.2,
+   "launch": 0.25
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.angry",
+   "volume": 0.6,
+   "pitch": 1.0
+  },
+  {
+   "tick": 4,
+   "do": "move",
+   "forward": 1.1,
+   "up": 0.05
+  },
+  {
+   "tick": 4,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.gallop",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 4,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.4,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 8,
+   "do": "move",
+   "forward": 1.1,
+   "up": 0.05
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.gallop",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.4,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 12,
+   "do": "move",
+   "forward": 1.0,
+   "up": 0.05
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.gallop",
+   "volume": 1.0,
+   "pitch": 1.2
+  },
+  {
+   "tick": 12,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.4,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "bromax_battle:combat.hit.sharp",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 17,
+   "do": "particles",
+   "particle": "crit",
+   "count": 20,
+   "at": "front",
+   "spread": 0.6,
+   "speed": 0.3,
+   "forward": 2.5,
+   "height": 1.2
+  },
+  {
+   "tick": 17,
+   "do": "shake",
+   "strength": 0.7,
+   "ticks": 7
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

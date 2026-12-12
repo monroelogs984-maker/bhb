@@ -70,6 +70,10 @@ public class WeaponRegistry {
         return Collections.unmodifiableSet(ids);
     }
 
+    public WeaponAttributes getCategoryDefaults(WeaponCategory cat) {
+        return categoryDefaults.get(cat);
+    }
+
     public WeaponAttributes getAttributes(ItemStack stack) {
         // null means "not a BHB weapon": bare hands, blocks, tools and the like fight as in vanilla
         if (stack.isEmpty()) return null;
@@ -135,6 +139,13 @@ public class WeaponRegistry {
             }
         }
 
-        return new WeaponAttributes(cat, attacks, idleAnimation);
+        WeaponAttributes attrs = new WeaponAttributes(cat, attacks, idleAnimation);
+        if (json.has("specials")) {
+            com.google.gson.JsonArray arr = json.getAsJsonArray("specials");
+            for (int i = 0; i < Math.min(2, arr.size()); i++) {
+                if (!arr.get(i).isJsonNull()) attrs.specials[i] = new ResourceLocation(arr.get(i).getAsString());
+            }
+        }
+        return attrs;
     }
 }

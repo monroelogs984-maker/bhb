@@ -22,6 +22,7 @@ public class ComboTracker {
      */
     public int pickAttackRandom(WeaponAttributes attrs, java.util.Random random) {
         List<AttackDefinition> attacks = attrs.attacks;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.attackVariants()) return standard(attacks);
         if (attacks.size() <= 1 || attrs.totalWeight <= 0) return 0;
         int roll = random.nextInt(attrs.totalWeight);
         int cumulative = 0;
@@ -35,6 +36,7 @@ public class ComboTracker {
     public int pickAttack(UUID playerId, WeaponAttributes attrs, int currentTick) {
         List<AttackDefinition> attacks = attrs.attacks;
         if (attacks.isEmpty()) return 0;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.attackVariants()) return standard(attacks);
         if (attacks.size() == 1) return 0;
 
         long seed = (long) currentTick * 0x9e3779b97f4a7c15L ^ playerId.getMostSignificantBits();
@@ -48,4 +50,10 @@ public class ComboTracker {
         return attacks.size() - 1;
     }
 
+    /** The weapon's standard swing: its most common attack. */
+    public static int standard(List<AttackDefinition> attacks) {
+        int best = 0;
+        for (int i = 1; i < attacks.size(); i++) if (attacks.get(i).weight > attacks.get(best).weight) best = i;
+        return best;
+    }
 }

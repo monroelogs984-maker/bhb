@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:hedge_of_points", "bromax_battle:long_reach"],
   "category": "pike",
   "attacks": [
     {

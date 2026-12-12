@@ -63,7 +63,7 @@ public final class GuardClient {
             return;
         }
         while (KEY.isPressed()) {
-            if (mc.currentScreen == null) OpNetwork.sendToServer(new OpNetwork.GuardToggle());
+            if (mc.currentScreen == null && com.bromax.bromaxbattle.config.BromaxBattleConfig.guard()) OpNetwork.sendToServer(new OpNetwork.GuardToggle());
         }
     }
 

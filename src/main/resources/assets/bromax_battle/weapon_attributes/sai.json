@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:trap_and_strike", "bromax_battle:twin_prongs"],
   "category": "sai",
   "attacks": [
     {

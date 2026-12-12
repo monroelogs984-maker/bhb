@@ -1,0 +1,86 @@
+{
+ "animation": "bromax_battle:special_shockwave",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 12,
+   "share": 1.0,
+   "shape": "around",
+   "range": 4.5,
+   "knockback": 1.0,
+   "launch": 0.2
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 0.9
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.player.big_fall",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.generic.explode",
+   "volume": 0.4,
+   "pitch": 1.2
+  },
+  {
+   "tick": 12,
+   "do": "ring",
+   "particle": "cloud",
+   "radius": 1.5,
+   "count": 24,
+   "speed": 0.25,
+   "height": 0.2
+  },
+  {
+   "tick": 12,
+   "do": "upheaval",
+   "forward": 0.0,
+   "radius": 3.0,
+   "arc": 360,
+   "ticks": 25,
+   "height": 0.5
+  },
+  {
+   "tick": 12,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 13,
+   "do": "ring",
+   "particle": "explode",
+   "radius": 3.0,
+   "count": 30,
+   "speed": 0.1,
+   "height": 0.2
+  },
+  {
+   "tick": 14,
+   "do": "ring",
+   "particle": "cloud",
+   "radius": 4.2,
+   "count": 36,
+   "speed": 0.05,
+   "height": 0.2
+  }
+ ]
+}

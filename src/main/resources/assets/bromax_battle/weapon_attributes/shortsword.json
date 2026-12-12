@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:riposte_rush", "bromax_battle:spinning_edge"],
   "category": "shortsword",
   "attacks": [
     {

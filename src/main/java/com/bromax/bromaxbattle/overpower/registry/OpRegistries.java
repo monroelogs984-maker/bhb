@@ -46,7 +46,7 @@ public final class OpRegistries {
     public static final IAttribute GLARE_DAMAGE = attribute("glare_damage", 1.0, 0.0, 10.0);
     private static final IAttribute[] ALL = {OVERPOWER_POWER, OVERPOWER_RESISTANCE, GLARE_WINDOW, GLARE_DAMAGE};
 
-    public static Potion OVERPOWERED, EXPOSED, STAGGERED, GLARING;
+    public static Potion OVERPOWERED, EXPOSED, STAGGERED, GLARING, MARKED, CRACKED;
     public static BenchBlock BENCH;
     public static Item BENCH_ITEM;
 
@@ -113,7 +113,12 @@ public final class OpRegistries {
                 .registerPotionAttributeModifier(SharedMonsterAttributes.MOVEMENT_SPEED, uuid("staggered_slow"), -0.95, 2);
         // The Glare Strike pose: takes reduced damage
         GLARING = new OpEffect("glaring", false, 0xFFC040);
-        event.getRegistry().registerAll(OVERPOWERED, EXPOSED, STAGGERED, GLARING);
+        // Hunter's Mark and similar specials: takes extra damage (see Specials)
+        MARKED = new OpEffect("marked", true, 0xC8402A);
+        // Armour Crack and similar specials: less armour
+        CRACKED = new OpEffect("cracked", true, 0x8A8A8A)
+                .registerPotionAttributeModifier(SharedMonsterAttributes.ARMOR, uuid("cracked_armor"), -0.3, 2);
+        event.getRegistry().registerAll(OVERPOWERED, EXPOSED, STAGGERED, GLARING, MARKED, CRACKED);
     }
 
     @SubscribeEvent

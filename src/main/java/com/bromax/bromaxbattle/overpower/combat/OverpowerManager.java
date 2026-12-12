@@ -52,6 +52,7 @@ public class OverpowerManager {
 
     @SubscribeEvent
     public void onBhbHit(BhbHitEvent event) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
         if (!(event.getTarget() instanceof EntityLivingBase) || !event.getTarget().isEntityAlive()) return;
         EntityLivingBase target = (EntityLivingBase) event.getTarget();
         EntityPlayer attacker = event.getAttacker();
@@ -86,7 +87,7 @@ public class OverpowerManager {
             event.setCanceled(true);
             return;
         }
-        if (!(victim instanceof EntityPlayerMP)) return;
+        if (!(victim instanceof EntityPlayerMP) || !com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
         EntityPlayerMP player = (EntityPlayerMP) victim;
 
         // Forge fires this before vanilla's own immunity checks
@@ -99,7 +100,7 @@ public class OverpowerManager {
         WeaponProfile profile = ProfileRegistry.of(player.getHeldItemMainhand());
         int glare = profile != null ? profile.glare() : -2;
         float threshold = OpConfig.GLARE_THRESHOLD - 10f * glare;
-        if (profile != null && d.pressure >= threshold && d.thrustTargetId < 0) {
+        if (com.bromax.bromaxbattle.config.BromaxBattleConfig.glareStrike() && profile != null && d.pressure >= threshold && d.thrustTargetId < 0) {
             float window = OpConfig.GLARE_WINDOW_TICKS * windowMult(glare)
                     * (float) OpRegistries.value(player, OpRegistries.GLARE_WINDOW);
             d.glareTargetId = mob.getEntityId();
@@ -126,7 +127,7 @@ public class OverpowerManager {
 
     /** A guard stopped this hit: the blow still pushes the player's bar, by a fraction of a normal hit. */
     public static void onBlockedHit(EntityPlayerMP player, Entity attacker) {
-        if (!(attacker instanceof EntityLivingBase)) return;
+        if (!(attacker instanceof EntityLivingBase) || !com.bromax.bromaxbattle.config.BromaxBattleConfig.overpower()) return;
         EntityLivingBase src = (EntityLivingBase) attacker;
         float amount;
         float cap = Float.MAX_VALUE;
@@ -161,7 +162,7 @@ public class OverpowerManager {
     /** Starts a Glare Strike if this player's window is open against this target. */
     public static boolean tryGlare(EntityPlayerMP player, EntityLivingBase target, long now) {
         OverpowerData d = data(player);
-        if (d.glareTargetId != target.getEntityId() || now > d.glareUntilTick) return false;
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.glareStrike() || d.glareTargetId != target.getEntityId() || now > d.glareUntilTick) return false;
         d.glareTargetId = -1;
         startGlare(player, target, now);
         return true;

@@ -112,6 +112,18 @@ public final class PlayerAnim {
         return true;
     }
 
+    /** Plays {@code id} stretched to exactly {@code ticks} game ticks (special attacks: same length for every weapon). */
+    public static boolean playFixed(AbstractClientPlayer player, ResourceLocation id, int ticks) {
+        KeyframeAnimation data = data(id);
+        ModifierLayer<IAnimation> layer = layer(player, LAYER);
+        if (data == null || layer == null) return false;
+        float speed = data.stopTick / (float) Math.max(1, ticks);
+        layer.setAnimation(timed(player(data), speed));
+        MAIN.put(player.getUniqueID(), new Swing(id, now(), speed));
+        com.bromax.bromaxlib.animation.AnimationController.INSTANCE.markExternal(player.getUniqueID());
+        return true;
+    }
+
     /**
      * Plays a weapon's swing on the off hand: the same file mirrored, keeping only the swinging arm and
      * its weapon on one layer and the torso and legs on a lower one, so a main-hand swing keeps its own.

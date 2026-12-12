@@ -1,0 +1,16 @@
+{
+  "name": "Mob Weapon Moves",
+  "icon": "minecraft:skull:2",
+  "category": "bromax_battle:battle",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "text",
+      "text": "With $(l)Mob Weapon Moves$() on in $(l)BHB Settings$(), zombies, skeletons, zombie pigmen and illagers fight with the same moves you do: a longsword-wielding zombie swings like a longsword, and one with empty hands throws punches.$(br2)Their hit lands at the strike of the swing, not the moment they touch you. Step out of reach or raise your guard during the wind-up and it misses."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Any Humanoid Mob$() extends this to every person-sized mob, modded ones included.$(br2)Pack makers: $(l)mobs.weaponMoves$() in bromax_battle.cfg lists the mobs that always take part, and $(l)mobs.noWeaponMoves$() the ones that never do."
+    }
+  ]
+}

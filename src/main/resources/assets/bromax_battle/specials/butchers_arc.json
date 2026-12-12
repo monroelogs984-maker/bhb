@@ -1,0 +1,79 @@
+{
+ "animation": "bromax_battle:special_butchers_arc",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 10,
+   "share": 0.4,
+   "shape": "front",
+   "range": 3.5
+  },
+  {
+   "tick": 19,
+   "share": 0.6,
+   "shape": "front",
+   "range": 3.5,
+   "knockback": 0.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 10,
+   "do": "particles",
+   "particle": "crit",
+   "count": 12,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 10,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 19,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 19,
+   "do": "sound",
+   "sound": "minecraft:entity.zombie.attack_door_wood",
+   "volume": 0.5,
+   "pitch": 1.2
+  },
+  {
+   "tick": 19,
+   "do": "particles",
+   "particle": "crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 19,
+   "do": "shake",
+   "strength": 0.7,
+   "ticks": 6
+  }
+ ]
+}

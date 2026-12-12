@@ -1,0 +1,87 @@
+{
+ "animation": "bromax_battle:special_cavalry_cut",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 7,
+   "share": 1.0,
+   "shape": "line",
+   "range": 6.0,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.breathe",
+   "volume": 0.6,
+   "pitch": 1.2
+  },
+  {
+   "tick": 3,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_chain",
+   "volume": 0.8,
+   "pitch": 1.1
+  },
+  {
+   "tick": 6,
+   "do": "move",
+   "forward": 1.9,
+   "up": 0.05
+  },
+  {
+   "tick": 6,
+   "do": "particles",
+   "particle": "cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.4,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 7,
+   "do": "line",
+   "particle": "sweepAttack",
+   "from": 1.5,
+   "to": 5.5,
+   "count": 1,
+   "spread": 0.1,
+   "speed": 0,
+   "height": 1.2
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "crit",
+   "count": 15,
+   "at": "front",
+   "spread": 1.0,
+   "speed": 0.3,
+   "forward": 3,
+   "height": 1.2
+  },
+  {
+   "tick": 8,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 1.2
+  }
+ ]
+}

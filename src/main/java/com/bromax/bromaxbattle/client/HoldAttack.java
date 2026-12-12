@@ -52,6 +52,7 @@ public final class HoldAttack {
     static boolean shouldSwing(Minecraft mc) {
         EntityPlayerSP player = mc.player;
         if (!BromaxBattleConfig.holdToAttack() || player == null || mc.currentScreen != null) return false;
+        if (com.bromax.bromaxbattle.client.special.SpecialClient.blocksAttacks()) return false;
         if (!mc.gameSettings.keyBindAttack.isKeyDown() || player.isHandActive() || player.isSpectator()) return false;
         // blocks keep vanilla's hold-to-mine
         if (mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit == RayTraceResult.Type.BLOCK) return false;

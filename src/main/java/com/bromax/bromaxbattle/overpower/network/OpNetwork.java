@@ -99,6 +99,51 @@ public final class OpNetwork {
         @Override public void fromBytes(ByteBuf b) {}
     }
 
+    /** Client -> server: the Special Attack key went down (true) or was let go before the special was used (false). */
+    public static final class SpecialCharge implements IMessage {
+        public boolean start;
+        public SpecialCharge() {}
+        public SpecialCharge(boolean start) { this.start = start; }
+        @Override public void toBytes(ByteBuf b) { b.writeBoolean(start); }
+        @Override public void fromBytes(ByteBuf b) { start = b.readBoolean(); }
+    }
+
+    /** Client -> server: unleash the charged special (slot 0 = A, 1 = B) at the entity under the crosshair (-1: none). */
+    public static final class SpecialUnleash implements IMessage {
+        public int slot, targetId;
+        public SpecialUnleash() {}
+        public SpecialUnleash(int slot, int targetId) { this.slot = slot; this.targetId = targetId; }
+        @Override public void toBytes(ByteBuf b) { b.writeInt(slot); b.writeInt(targetId); }
+        @Override public void fromBytes(ByteBuf b) { slot = b.readInt(); targetId = b.readInt(); }
+    }
+
+    /** Server -> the user and everyone tracking them: a special starts. */
+    public static final class SpecialStart implements IMessage {
+        public int entityId; public String special;
+        public SpecialStart() {}
+        public SpecialStart(int entityId, String special) { this.entityId = entityId; this.special = special; }
+        @Override public void toBytes(ByteBuf b) { b.writeInt(entityId); net.minecraftforge.fml.common.network.ByteBufUtils.writeUTF8String(b, special); }
+        @Override public void fromBytes(ByteBuf b) { entityId = b.readInt(); special = net.minecraftforge.fml.common.network.ByteBufUtils.readUTF8String(b); }
+    }
+
+    /** Server -> the user: charge refused or broken (charging false) and ticks of cooldown left out of total. */
+    public static final class SpecialState implements IMessage {
+        public boolean charging; public int cooldownLeft, cooldownTotal;
+        public SpecialState() {}
+        public SpecialState(boolean charging, int cooldownLeft, int cooldownTotal) { this.charging = charging; this.cooldownLeft = cooldownLeft; this.cooldownTotal = cooldownTotal; }
+        @Override public void toBytes(ByteBuf b) { b.writeBoolean(charging); b.writeInt(cooldownLeft); b.writeInt(cooldownTotal); }
+        @Override public void fromBytes(ByteBuf b) { charging = b.readBoolean(); cooldownLeft = b.readInt(); cooldownTotal = b.readInt(); }
+    }
+
+    /** Server -> everyone tracking a mob: it starts a BHB swing (variant index, length, strike tick). */
+    public static final class MobSwing implements IMessage {
+        public int entityId, variant, ticks, hit;
+        public MobSwing() {}
+        public MobSwing(int entityId, int variant, int ticks, int hit) { this.entityId = entityId; this.variant = variant; this.ticks = ticks; this.hit = hit; }
+        @Override public void toBytes(ByteBuf b) { b.writeInt(entityId); b.writeInt(variant); b.writeInt(ticks); b.writeInt(hit); }
+        @Override public void fromBytes(ByteBuf b) { entityId = b.readInt(); variant = b.readInt(); ticks = b.readInt(); hit = b.readInt(); }
+    }
+
     // ---- handlers: client-bound ones go through the proxy, so a server never loads client classes
 
     public static final class ToClient implements IMessageHandler<IMessage, IMessage> {
@@ -129,6 +174,13 @@ public final class OpNetwork {
                 AttackVariant.class, 5, Side.SERVER);
         CHANNEL.registerMessage(OpNetwork.<GuardToggle>server((p, sp) -> GuardHandler.toggle(sp)),
                 GuardToggle.class, 6, Side.SERVER);
+        CHANNEL.registerMessage(OpNetwork.<SpecialCharge>server((p, sp) -> com.bromax.bromaxbattle.special.Specials.onCharge(sp, p.start)),
+                SpecialCharge.class, 7, Side.SERVER);
+        CHANNEL.registerMessage(OpNetwork.<SpecialUnleash>server((p, sp) -> com.bromax.bromaxbattle.special.Specials.onUnleash(sp, p.slot, p.targetId)),
+                SpecialUnleash.class, 8, Side.SERVER);
+        CHANNEL.registerMessage(toClient, SpecialStart.class, 9, Side.CLIENT);
+        CHANNEL.registerMessage(toClient, SpecialState.class, 10, Side.CLIENT);
+        CHANNEL.registerMessage(toClient, MobSwing.class, 11, Side.CLIENT);
     }
 
     public static void sendToServer(IMessage message) {
@@ -136,12 +188,18 @@ public final class OpNetwork {
     }
 
     public static void sendToPlayer(EntityPlayerMP player, IMessage message) {
+        if (player.connection == null) return; // fake players
         CHANNEL.sendTo(message, player);
     }
 
-    private static void sendToTrackingAndSelf(EntityPlayerMP player, IMessage message) {
+    /** To everyone tracking the entity (not the entity itself). */
+    public static void sendToTracking(net.minecraft.entity.Entity entity, IMessage message) {
+        CHANNEL.sendToAllTracking(message, entity);
+    }
+
+    public static void sendToTrackingAndSelf(EntityPlayerMP player, IMessage message) {
         CHANNEL.sendToAllTracking(message, player);
-        CHANNEL.sendTo(message, player);
+        if (player.connection != null) CHANNEL.sendTo(message, player);
     }
 
     /** A bar actually changed: sync and bring the HUD up. */
@@ -155,6 +213,7 @@ public final class OpNetwork {
     }
 
     private static void syncHud(EntityPlayerMP player, boolean changed) {
+        if (player.connection == null) return; // fake players
         OverpowerData d = OverpowerManager.data(player);
         long now = player.world.getTotalWorldTime();
         d.lastSyncTick = now;

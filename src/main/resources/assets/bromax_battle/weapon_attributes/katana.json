@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:falling_petals", "bromax_battle:iaido_dash"],
   "category": "katana",
   "attacks": [
     {

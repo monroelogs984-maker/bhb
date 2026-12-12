@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:arcane_slam", "bromax_battle:warding_spin"],
   "category": "staff",
   "attacks": [
     {

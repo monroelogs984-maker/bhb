@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:hook_and_haul", "bromax_battle:axe_head_sweep"],
   "category": "halberd",
   "attacks": [
     {

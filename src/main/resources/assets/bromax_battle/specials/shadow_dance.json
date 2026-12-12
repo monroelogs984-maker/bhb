@@ -1,0 +1,149 @@
+{
+ "animation": "bromax_battle:special_shadow_dance",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 8,
+   "share": 0.2,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 11,
+   "share": 0.2,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 14,
+   "share": 0.2,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 17,
+   "share": 0.4,
+   "shape": "target",
+   "range": 3.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 1,
+   "do": "sound",
+   "sound": "minecraft:entity.endermen.teleport",
+   "volume": 0.6,
+   "pitch": 1.4
+  },
+  {
+   "tick": 4,
+   "do": "behind",
+   "range": 6.0,
+   "distance": 1.0
+  },
+  {
+   "tick": 5,
+   "do": "particles",
+   "particle": "largesmoke",
+   "count": 10,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 2.0
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "crit",
+   "count": 6,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 8,
+   "do": "shake",
+   "strength": 0.2,
+   "ticks": 2
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 2.0
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "crit",
+   "count": 6,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.2,
+   "ticks": 2
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 2.0
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "crit",
+   "count": 6,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 14,
+   "do": "shake",
+   "strength": 0.2,
+   "ticks": 2
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 2.0
+  },
+  {
+   "tick": 17,
+   "do": "particles",
+   "particle": "crit",
+   "count": 6,
+   "at": "target",
+   "spread": 0.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 17,
+   "do": "shake",
+   "strength": 0.2,
+   "ticks": 2
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.crit",
+   "volume": 1.0,
+   "pitch": 1.1
+  }
+ ]
+}

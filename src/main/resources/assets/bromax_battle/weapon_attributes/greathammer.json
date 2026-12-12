@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:tectonic_slam", "bromax_battle:giants_swing"],
   "category": "greathammer",
   "attacks": [
     {

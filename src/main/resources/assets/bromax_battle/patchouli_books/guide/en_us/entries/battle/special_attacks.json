@@ -1,0 +1,20 @@
+{
+  "name": "Special Attacks",
+  "icon": "minecraft:nether_star",
+  "category": "bromax_battle:battle",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Every melee weapon type has a $(l)special attack$(). They are off until you turn on $(l)Special Attacks$() in $(l)BHB Settings$() (pause menu).$(br2)With a full attack bar, hold $(k:key.bromax_battle.special) to charge it: a ring fills under the crosshair over 3 seconds and you move slower. Let go early and nothing is spent. When the ring is full you hear a chime. Attack, and the special plays out with its name on screen."
+    },
+    {
+      "type": "text",
+      "text": "A special deals about what you would have dealt swinging through the charge and the special, plus half again, spread over its hits. Enemies beside your target take less. Some specials also move you, throw enemies up, pull them in, stagger them or ignore armour.$(br2)Being $(l:bromax_battle:overpower/the_bar)Overpowered$() breaks a charge, and after a special there is a long cooldown."
+    },
+    {
+      "type": "text",
+      "text": "Each weapon type has two specials. The first is used unless you pick the other in $(l)BHB Settings$() (pause menu) under $(l)Choose Special Attacks$(). Screen shake has its own setting there.$(br2)Bows and crossbows have no specials."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "animation": "bromax_battle:special_sweep_the_leg",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 1.0,
+   "shape": "front",
+   "range": 4.5,
+   "launch": 0.2,
+   "effects": [
+    {
+     "id": "minecraft:slowness",
+     "ticks": 80,
+     "amp": 2
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 11,
+   "do": "line",
+   "particle": "cloud",
+   "from": 1.0,
+   "to": 4.0,
+   "count": 4,
+   "spread": 0.6,
+   "speed": 0.03,
+   "height": 0.1
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "sweepAttack",
+   "count": 2,
+   "at": "front",
+   "spread": 0.6,
+   "speed": 0,
+   "forward": 1.8,
+   "height": 0.3
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.5,
+   "ticks": 5
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.9
+  }
+ ]
+}

@@ -29,6 +29,7 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         OpConfig.load(new File(event.getModConfigurationDirectory(), "bromax_battle-overpower.cfg"));
         MinecraftForge.EVENT_BUS.register(new OpRegistries());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.bromaxbattle.combat.BhbSounds());
         OpNetwork.register();
         // Off-hand attacks are on right-click; CombatHandler's old left-click alternation stays off
         BhbApi.setDualWieldHandledExternally(true);
@@ -55,6 +56,10 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(new DamageTradeoff());
         MinecraftForge.EVENT_BUS.register(new OverpowerManager());
         MinecraftForge.EVENT_BUS.register(new GuardHandler());
+        com.bromax.bromaxbattle.special.Specials.register();
+        com.bromax.bromaxbattle.mobs.MobAttacks.register();
+        com.bromax.bromaxbattle.dev.SpecialServerTest.register();
+        com.bromax.bromaxbattle.dev.MobAttackServerTest.register();
         MinecraftForge.EVENT_BUS.register(this);
     }
 

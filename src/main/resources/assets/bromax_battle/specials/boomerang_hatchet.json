@@ -1,0 +1,88 @@
+{
+ "animation": "bromax_battle:special_boomerang_hatchet",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 0.5,
+   "shape": "target",
+   "range": 7.0
+  },
+  {
+   "tick": 19,
+   "share": 0.5,
+   "shape": "line",
+   "range": 7.0,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_leather",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "bromax_battle:combat.swing.light",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 7,
+   "do": "ghost",
+   "mode": "boomerang",
+   "ticks": 16,
+   "distance": 6.0,
+   "height": 1.4
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "crit",
+   "count": 12,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 15,
+   "do": "sound",
+   "sound": "minecraft:entity.enderdragon.flap",
+   "volume": 0.8,
+   "pitch": 1.6
+  },
+  {
+   "tick": 19,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 1.2
+  },
+  {
+   "tick": 19,
+   "do": "particles",
+   "particle": "crit",
+   "count": 12,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  }
+ ]
+}

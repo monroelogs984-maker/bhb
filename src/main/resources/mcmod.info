@@ -6,7 +6,7 @@
     "mcversion": "${mcversion}",
     "url": "",
     "authorList": ["BROMAX"],
-    "credits": "",
+    "credits": "Swing and hit sounds: CC0 recordings from Freesound by Nomagician, Nightflame, BenParamoreAudio, qubodup, mrickey13, Jofae, Sadiquecat, SypherZent, khenshom, insanity54, jawbutch and a since-deleted user. Full list: credits.txt in assets/bromax_battle/sounds. Animation engine: playerAnimator (MIT, KosmX) via BROMAX's Lib.",
     "logoFile": "",
     "screenshots": [],
     "dependencies": ["bromaxlib"]

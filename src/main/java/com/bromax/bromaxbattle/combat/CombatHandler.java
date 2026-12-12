@@ -123,6 +123,17 @@ public class CombatHandler {
     private final Map<UUID, Integer> chosenVariant = new ConcurrentHashMap<>();
     private final Random clientRandom = new Random();
 
+    /** Game tick at which this player may attack again (0 if unlocked). */
+    public long attackReadyAt(UUID playerId) {
+        Long t = attackReadyAtTick.get(playerId);
+        return t == null ? 0L : t;
+    }
+
+    /** Blocks normal attacks until {@code tick} (a special attack is running). */
+    public void lockAttacksUntil(UUID playerId, long tick) {
+        attackReadyAtTick.merge(playerId, tick, Math::max);
+    }
+
     public void setChosenVariant(UUID playerId, int idx) {
         chosenVariant.put(playerId, idx);
     }
@@ -222,7 +233,7 @@ public class CombatHandler {
             int   hitDelay          = 0;
             AttackDefinition variant = null;
             if (attrs != null && !attrs.attacks.isEmpty()) {
-                idx = chosen != null && chosen >= 0 && chosen < attrs.attacks.size()
+                idx = chosen != null && chosen >= 0 && chosen < attrs.attacks.size() && com.bromax.bromaxbattle.config.BromaxBattleConfig.attackVariants()
                         ? chosen : ComboTracker.INSTANCE.pickAttack(pid, attrs, player.ticksExisted);
                 variant = attrs.attacks.get(idx);
                 variantDamageMult = variant.damageMultiplier;
@@ -488,6 +499,7 @@ public class CombatHandler {
         EntityPlayer player = event.player;
         UUID id = player.getUniqueID();
         attackReadyAtTick.remove(id);
+        com.bromax.bromaxbattle.special.Specials.forget(id);
         pendingDamageMult.remove(id);
         pendingFlatBonus.remove(id);
         lastCombatHitTick.remove(id);
@@ -563,6 +575,7 @@ public class CombatHandler {
     // -------------------------------------------------------------------------
 
     private static boolean isDualWielding(EntityPlayer player) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.offhandAttacks()) return false;
         if (com.bromax.bromaxbattle.api.BhbApi.isDualWieldHandledExternally()) return false;
         WeaponAttributes mainAttrs = WeaponRegistry.INSTANCE.getAttributes(player.getHeldItemMainhand());
         if (mainAttrs != null && mainAttrs.category.isTwoHanded()) return false;

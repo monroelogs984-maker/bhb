@@ -1,0 +1,79 @@
+{
+ "animation": "bromax_battle:special_storm_call",
+ "duration": 32,
+ "hits": [
+  {
+   "tick": 20,
+   "share": 1.0,
+   "shape": "target",
+   "range": 7.0,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 20,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "bromax_battle:combat.swing.light",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.lightning.thunder",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 8,
+   "do": "flames",
+   "particle": "fireworksSpark",
+   "ticks": 12,
+   "height": 3.2,
+   "forward": 0.3,
+   "side": 0.3,
+   "count": 3
+  },
+  {
+   "tick": 20,
+   "do": "lightning",
+   "at": "target"
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 30,
+   "at": "target",
+   "spread": 0.6,
+   "speed": 0.3
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 21,
+   "do": "sound",
+   "sound": "minecraft:entity.lightning.impact",
+   "volume": 1.0,
+   "pitch": 1.0
+  }
+ ]
+}

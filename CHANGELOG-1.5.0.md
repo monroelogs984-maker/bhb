@@ -24,3 +24,18 @@ Requires BROMAX's Lib 3.0.0.
 - DPS-neutral variant tables; only items that look like weapons are classified; non-BHB items attack as vanilla.
 - `BhbApi` / `BhbHitEvent` / `BhbHitContext` for addons.
 - Needs BROMAX's Lib 3.0.0 with the attack hooks (`AttackHooks`).
+
+## Also in 1.5.0: the BHB 3.1.0 features (ported 2026-12-12)
+
+- **Special attacks (off by default).** Turn them on in BHB Settings or the config (`features.specialAttacks`).
+  Every melee weapon type has two, 82 in all. With a full attack bar, hold Special Attack (Left Alt) for 3 seconds,
+  then attack. Long cooldown. Pick each type's second special under Choose Special Attacks.
+- **Mob weapon moves (off by default).** Zombies, skeletons, zombie pigmen and illagers swing their weapon with
+  BHB's moves (or punch, empty-handed); the hit lands at the strike, so you can step back or guard.
+  Any Humanoid Mob extends it to every person-sized mob. Config lists `mobs.weaponMoves` / `mobs.noWeaponMoves`.
+- **New combat sounds:** CC0 recordings from Freesound (credits in CREDITS.md). Vanilla Combat Sounds brings back the old ones.
+- **BHB Settings screen** from the pause menu or the Mods list: every feature on or off. On a server, its rules apply.
+- Weapons from other mods are matched to a weapon type more reliably (the name decides the family first).
+- Differences from 1.21.1: about 40 special sounds and some particles that 1.12.2 lacks use the closest 1.12.2 ones;
+  an unblockable (but not armour-piercing) special hit has armour taken off up front, since 1.12.2 can't skip shields alone.
+- Needs BROMAX's Lib 3.0.0 with its mob animation hooks (EntityAnimationHooks).

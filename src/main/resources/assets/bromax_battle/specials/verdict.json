@@ -1,0 +1,82 @@
+{
+ "animation": "bromax_battle:special_verdict",
+ "duration": 38,
+ "hits": [
+  {
+   "tick": 27,
+   "share": 1.0,
+   "shape": "target",
+   "range": 3.8,
+   "wounded": 1.5,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_diamond",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:block.note.bell",
+   "volume": 0.5,
+   "pitch": 0.6
+  },
+  {
+   "tick": 24,
+   "do": "sound",
+   "sound": "minecraft:block.note.basedrum",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.5
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:entity.irongolem.attack",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 27,
+   "do": "particles",
+   "particle": "crit",
+   "count": 30,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 27,
+   "do": "particles",
+   "particle": "largesmoke",
+   "count": 8,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.02
+  },
+  {
+   "tick": 27,
+   "do": "shake",
+   "strength": 1.0,
+   "ticks": 9
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

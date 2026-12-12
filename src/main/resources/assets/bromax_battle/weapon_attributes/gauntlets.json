@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:hundred_fists", "bromax_battle:ground_pound"],
   "category": "gauntlets",
   "attacks": [
     {

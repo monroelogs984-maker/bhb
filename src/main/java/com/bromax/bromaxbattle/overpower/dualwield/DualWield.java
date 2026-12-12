@@ -62,6 +62,7 @@ public final class DualWield {
      * in the off hand, alongside anything in the main hand.
      */
     public static boolean canDualWield(EntityPlayer player) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.offhandAttacks()) return false;
         ItemStack off = player.getHeldItemOffhand();
         if (off.isEmpty() || off.getItem() instanceof ItemShield) return false;
         return WeaponRegistry.INSTANCE.getAttributes(off) != null;

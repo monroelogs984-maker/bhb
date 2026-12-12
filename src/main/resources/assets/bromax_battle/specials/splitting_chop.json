@@ -1,0 +1,76 @@
+{
+ "animation": "bromax_battle:special_splitting_chop",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 17,
+   "share": 1.0,
+   "shape": "target",
+   "range": 3.8,
+   "shieldbreak": true,
+   "unblockable": true,
+   "knockback": 0.4,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 15,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:item.shield.break",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:block.wood.hit",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 17,
+   "do": "particles",
+   "particle": "crit",
+   "count": 25,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 17,
+   "do": "particles",
+   "particle": "explode",
+   "count": 8,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.05
+  },
+  {
+   "tick": 17,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 17,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.7
+  }
+ ]
+}

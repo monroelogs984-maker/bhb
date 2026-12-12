@@ -1,0 +1,135 @@
+{
+ "animation": "bromax_battle:special_trap_and_strike",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 6,
+   "share": 0.1,
+   "shape": "target",
+   "range": 3.5,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 30,
+     "amp": 0
+    }
+   ]
+  },
+  {
+   "tick": 12,
+   "share": 0.25,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 16,
+   "share": 0.25,
+   "shape": "target",
+   "range": 3.5
+  },
+  {
+   "tick": 20,
+   "share": 0.4,
+   "shape": "target",
+   "range": 3.5,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:block.metal.hit",
+   "volume": 1.0,
+   "pitch": 1.3
+  },
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:item.shield.block",
+   "volume": 0.8,
+   "pitch": 1.4
+  },
+  {
+   "tick": 6,
+   "do": "particles",
+   "particle": "fireworksSpark",
+   "count": 12,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 6,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 1.8
+  },
+  {
+   "tick": 12,
+   "do": "particles",
+   "particle": "crit",
+   "count": 8,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 12,
+   "do": "shake",
+   "strength": 0.25,
+   "ticks": 2
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.5,
+   "pitch": 1.8
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "crit",
+   "count": 8,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.25,
+   "ticks": 2
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.crit",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "crit",
+   "count": 16,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.3
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.45,
+   "ticks": 4
+  }
+ ]
+}

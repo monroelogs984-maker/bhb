@@ -1,0 +1,111 @@
+{
+ "animation": "bromax_battle:special_echo_arc",
+ "duration": 36,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 0.5,
+   "shape": "front",
+   "range": 4.5
+  },
+  {
+   "tick": 31,
+   "share": 0.5,
+   "shape": "front",
+   "range": 4.5,
+   "knockback": 0.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.vex.ambient",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "sweepAttack",
+   "count": 3,
+   "at": "front",
+   "spread": 0.8,
+   "speed": 0,
+   "forward": 1.8,
+   "height": 1.0
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 12,
+   "do": "flames",
+   "particle": "smoke",
+   "ticks": 18,
+   "height": 1.2,
+   "forward": 1.8,
+   "side": 0.0,
+   "count": 1
+  },
+  {
+   "tick": 28,
+   "do": "sound",
+   "sound": "minecraft:entity.vex.charge",
+   "volume": 0.8,
+   "pitch": 0.6
+  },
+  {
+   "tick": 31,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.45
+  },
+  {
+   "tick": 31,
+   "do": "particles",
+   "particle": "sweepAttack",
+   "count": 3,
+   "at": "front",
+   "spread": 0.8,
+   "speed": 0,
+   "forward": 1.8,
+   "height": 1.0
+  },
+  {
+   "tick": 31,
+   "do": "particles",
+   "particle": "smoke",
+   "count": 20,
+   "at": "front",
+   "spread": 1.2,
+   "speed": 0.05,
+   "forward": 2.0,
+   "height": 1.0
+  },
+  {
+   "tick": 31,
+   "do": "shake",
+   "strength": 0.5,
+   "ticks": 5
+  },
+  {
+   "tick": 31,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

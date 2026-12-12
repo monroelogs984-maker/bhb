@@ -1,0 +1,98 @@
+{
+ "animation": "bromax_battle:special_rising_dragon",
+ "duration": 32,
+ "hits": [
+  {
+   "tick": 9,
+   "share": 0.4,
+   "shape": "target",
+   "range": 3.5,
+   "launch": 0.8
+  },
+  {
+   "tick": 18,
+   "share": 0.6,
+   "shape": "front",
+   "range": 3.8,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 9,
+   "do": "move",
+   "forward": 0.2,
+   "up": 0.55
+  },
+  {
+   "tick": 9,
+   "do": "flames",
+   "particle": "endRod",
+   "ticks": 6,
+   "height": 2.6,
+   "forward": 0.5,
+   "side": 0.3,
+   "count": 2
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "crit",
+   "count": 15,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 9,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 18,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 18,
+   "do": "particles",
+   "particle": "sweepAttack",
+   "count": 2,
+   "at": "front",
+   "spread": 0.4,
+   "speed": 0,
+   "forward": 1.6,
+   "height": 0.8
+  },
+  {
+   "tick": 18,
+   "do": "shake",
+   "strength": 0.7,
+   "ticks": 7
+  },
+  {
+   "tick": 18,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

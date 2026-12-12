@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:chain_storm", "bromax_battle:over_the_shield"],
   "category": "flail",
   "attacks": [
     {

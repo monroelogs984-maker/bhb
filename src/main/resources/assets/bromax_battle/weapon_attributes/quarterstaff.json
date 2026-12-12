@@ -1,4 +1,5 @@
 {
+  "specials": ["bromax_battle:spinning_wall", "bromax_battle:vault_kick"],
   "category": "quarterstaff",
   "attacks": [
     {

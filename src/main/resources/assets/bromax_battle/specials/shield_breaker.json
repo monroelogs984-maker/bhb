@@ -1,0 +1,81 @@
+{
+ "animation": "bromax_battle:special_shield_breaker",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 16,
+   "share": 1.0,
+   "shape": "front",
+   "range": 3.5,
+   "knockback": 0.5,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 20,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 1.0,
+   "pitch": 0.9
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.6,
+   "pitch": 0.6
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:item.shield.break",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.land",
+   "volume": 0.5,
+   "pitch": 0.8
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "crit",
+   "count": 25,
+   "at": "target",
+   "spread": 0.5,
+   "speed": 0.3
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "explode",
+   "count": 8,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.05
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.7,
+   "ticks": 7
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

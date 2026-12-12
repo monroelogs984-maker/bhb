@@ -1,0 +1,264 @@
+{
+ "animation": "bromax_battle:special_dragon_spin",
+ "duration": 32,
+ "hits": [
+  {
+   "tick": 6,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 8,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 10,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 12,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 14,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 16,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 18,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 20,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 22,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  },
+  {
+   "tick": 24,
+   "share": 0.1,
+   "shape": "around",
+   "range": 3.0
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:block.metal.place",
+   "volume": 0.8,
+   "pitch": 1.4
+  },
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.5
+  },
+  {
+   "tick": 6,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:entity.enderdragon.flap",
+   "volume": 0.4,
+   "pitch": 1.8
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.54
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.58
+  },
+  {
+   "tick": 10,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.62
+  },
+  {
+   "tick": 12,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.66
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.7
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.enderdragon.flap",
+   "volume": 0.4,
+   "pitch": 2.0
+  },
+  {
+   "tick": 18,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.74
+  },
+  {
+   "tick": 18,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.78
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.82
+  },
+  {
+   "tick": 22,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 24,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.weak",
+   "volume": 0.5,
+   "pitch": 1.8599999999999999
+  },
+  {
+   "tick": 24,
+   "do": "particles",
+   "particle": "crit",
+   "count": 5,
+   "at": "player",
+   "spread": 1.0,
+   "speed": 0.2
+  },
+  {
+   "tick": 24,
+   "do": "ring",
+   "particle": "sweepAttack",
+   "radius": 2.0,
+   "count": 6,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 24,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  }
+ ]
+}

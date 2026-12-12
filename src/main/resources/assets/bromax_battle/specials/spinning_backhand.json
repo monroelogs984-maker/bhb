@@ -1,0 +1,62 @@
+{
+ "animation": "bromax_battle:special_spinning_backhand",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 13,
+   "share": 1.0,
+   "shape": "front",
+   "range": 3.8,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 13,
+   "do": "particles",
+   "particle": "sweepAttack",
+   "count": 3,
+   "at": "front",
+   "spread": 0.8,
+   "speed": 0,
+   "forward": 1.8,
+   "height": 1.0
+  },
+  {
+   "tick": 13,
+   "do": "particles",
+   "particle": "crit",
+   "count": 15,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 13,
+   "do": "shake",
+   "strength": 0.5,
+   "ticks": 5
+  },
+  {
+   "tick": 13,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.9
+  }
+ ]
+}

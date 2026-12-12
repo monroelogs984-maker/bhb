@@ -27,20 +27,18 @@ import java.util.regex.Pattern;
  */
 public class WeaponClassifier {
 
-    private static final Map<WeaponCategory, Float> votes = new EnumMap<>(WeaponCategory.class);
-
-    // ── Tier 2: vanilla explicit map ─────────────────────────────────────────
-    private static final Map<Class<? extends Item>, WeaponCategory> VANILLA_MAP = new IdentityHashMap<>();
-    static {
-        VANILLA_MAP.put(ItemSword.class,     WeaponCategory.SHORTSWORD);
-        VANILLA_MAP.put(ItemAxe.class,       WeaponCategory.HANDAXE);
-        VANILLA_MAP.put(ItemBow.class,       WeaponCategory.BOW); // no tridents or crossbows in 1.12.2
-    }
-
-    // ── Tier 4: registry name / display name keyword tables ──────────────────
+    // ── Name keyword table (first match wins) ──────────────────────────────────
     private static final List<Map.Entry<Pattern, WeaponCategory>> NAME_PATTERNS = new ArrayList<>();
     static {
         // names that would otherwise match nothing, or a shorter name below
+        add("khopesh",                          WeaponCategory.FALCHION);
+        add("sledge_?hammer|sledge hammer",     WeaponCategory.GREATHAMMER);
+        add("morning_? ?star",                  WeaponCategory.MACE);
+        add("baton|cudgel|(^|_| )club($|_| )",  WeaponCategory.MACE);
+        add("(^|_| )fists?($|_| )",             WeaponCategory.GAUNTLETS);
+        add("boline",                           WeaponCategory.SICKLE);
+        add("(^|_| )bill(hook)?($|_| )",        WeaponCategory.POLEARM);
+        add("reaper",                           WeaponCategory.SCYTHE);
         add("twin_?blades?",                    WeaponCategory.TWINBLADES);
         add("great_?hammer",                    WeaponCategory.GREATHAMMER);
         add("(^|_)sai($|_)",                    WeaponCategory.SAI);
@@ -48,10 +46,10 @@ public class WeaponClassifier {
         add("stilett?o",                        WeaponCategory.STILETTO);
         add("great_? ?axe",                      WeaponCategory.GREATAXE);
         // swords (ordered most-specific first)
-        add("executioner",                      WeaponCategory.EXECUTIONER_SWORD);
         add("claymore",                         WeaponCategory.GREATSWORD);
         add("cutlass|scimitar",                 WeaponCategory.SABRE);
         add("war_? ?glaive",                    WeaponCategory.FALCHION);
+        add("executioner",                      WeaponCategory.EXECUTIONER_SWORD);
         add("zweihander|zweihänder|zweihand",   WeaponCategory.ZWEIHANDER);
         add("flamberge",                        WeaponCategory.FLAMBERGE);
         add("greatsword|great_sword",           WeaponCategory.GREATSWORD);
@@ -63,7 +61,7 @@ public class WeaponClassifier {
         add("sabre|saber",                      WeaponCategory.SABRE);
         add("rapier|estoc",                     WeaponCategory.RAPIER);
         // knives / daggers
-        add("dagger|dirk",              WeaponCategory.DAGGER);
+        add("dagger|dirk",             WeaponCategory.DAGGER);
         add("hunter.*knife|hunting.*knife|knife.*hunter", WeaponCategory.HUNTERS_KNIFE);
         add("knife|kris|katar",                 WeaponCategory.DAGGER);
         // polearms
@@ -77,7 +75,7 @@ public class WeaponClassifier {
         add("warhammer|war_hammer|maul",        WeaponCategory.WARHAMMER);
         add("hammer",                           WeaponCategory.HAMMER);
         add("mace|morningstar|flange",          WeaponCategory.MACE);
-        add("flail|morning_star",               WeaponCategory.FLAIL);
+        add("flail",                            WeaponCategory.FLAIL);
         // axes
         add("battleaxe|battle_axe", WeaponCategory.BATTLEAXE);
         add("lumberaxe|lumber_axe|woodcutting",         WeaponCategory.LUMBERAXE);
@@ -96,6 +94,8 @@ public class WeaponClassifier {
         add("longbow|long_bow",                 WeaponCategory.LONGBOW);
         add("shortbow|short_bow",               WeaponCategory.SHORTBOW);
         add("crossbow|arbalest",                WeaponCategory.CROSSBOW);
+        // any other axe (after battleaxe, greataxe, lumberaxe...; pickaxes are filtered out before this)
+        add("(^|_| )axe($|_| )",                WeaponCategory.HANDAXE);
     }
 
     private static void add(String pattern, WeaponCategory cat) {
@@ -103,108 +103,79 @@ public class WeaponClassifier {
             Pattern.compile(pattern, Pattern.CASE_INSENSITIVE), cat));
     }
 
-    // synchronized: the vote table is shared, and client and server threads both classify
+    private enum Family { SWORD, AXE, BOW, OTHER }
+
+    /**
+     * Family first (class: sword, axe, bow), then the item's name picks the exact weapon, and only
+     * without a name match do stats choose within the family. Names used to lose to the generic
+     * sword/axe classes (a "rapier" swung like a shortsword), and the old axe speed check compared a
+     * negative modifier with 0.6, so every modded axe became a battleaxe.
+     */
     public static synchronized ClassificationResult classify(ItemStack stack) {
         if (stack.isEmpty()) return ClassificationResult.NONE;
         Item item = stack.getItem();
-        votes.clear();
-
-        // Tier 2: vanilla explicit
-        WeaponCategory vanillaCat = VANILLA_MAP.get(item.getClass());
-        if (vanillaCat != null) vote(vanillaCat, 0.95f);
-
-        // Tier 3: item tags don't exist in 1.12.2; subclasses of the vanilla classes are caught here
-        if (item instanceof ItemSword && vanillaCat == null) vote(WeaponCategory.SHORTSWORD, 0.90f);
-        if (item instanceof ItemAxe   && vanillaCat == null) vote(WeaponCategory.HANDAXE,    0.90f);
-        if (item instanceof ItemBow   && vanillaCat == null) vote(WeaponCategory.BOW,        0.90f);
-
-        // Tier 4: registry name keywords
         net.minecraft.util.ResourceLocation regLoc = item.getRegistryName();
-        String regPath = regLoc != null ? regLoc.getResourcePath().toLowerCase(Locale.ROOT) : "";
-        if (!regPath.isEmpty()) {
-            for (Map.Entry<Pattern, WeaponCategory> entry : NAME_PATTERNS) {
-                if (entry.getKey().matcher(regPath).find()) {
-                    vote(entry.getValue(), 0.85f);
-                    break;
-                }
-            }
-        }
-
-        // Tier 5: item class + attribute speed
-        if (item instanceof ItemSword) {
-            double speed = getAttributeValue(stack, SharedMonsterAttributes.ATTACK_SPEED);
-            // Vanilla sword speed base is 1.6. Faster → lighter sword category.
-            if (speed > 2.2) vote(WeaponCategory.SHORTSWORD, 0.75f);
-        }
-        if (item instanceof ItemAxe) {
-            double speed = getAttributeValue(stack, SharedMonsterAttributes.ATTACK_SPEED);
-            if (speed < 0.6) vote(WeaponCategory.BATTLEAXE, 0.75f);
-        }
-
-        // Tier 6: stats profile
+        String path = regLoc != null ? regLoc.getResourcePath().toLowerCase(Locale.ROOT) : "";
+        Family family = family(item);
         double damage = getAttributeValue(stack, SharedMonsterAttributes.ATTACK_DAMAGE);
-        double speed  = getAttributeValue(stack, SharedMonsterAttributes.ATTACK_SPEED);
-        if (damage > 0 || speed != 0) {
-            WeaponCategory statCat = guessFromStats(damage, speed);
-            if (statCat != null) vote(statCat, 0.70f);
-        }
+        if (!looksLikeWeapon(family, damage, path)) return ClassificationResult.NONE;
+        boolean ranged = family == Family.BOW;
 
-        // Tier 7 (reach attribute) skipped: 1.12.2 items have no reach modifier
-
-        // Tier 8: display name keywords (if name heuristics enabled)
+        // the item's name, as long as it fits the family (no "bow" melee weapons, no "sword" bows)
+        WeaponCategory named = keyword(path);
+        if (named != null && isRanged(named) == ranged) return new ClassificationResult(named, 0.85f);
         if (BromaxBattleConfig.enableNameHeuristics()) {
-            String displayName = stack.getDisplayName().toLowerCase(Locale.ROOT);
-            for (Map.Entry<Pattern, WeaponCategory> entry : NAME_PATTERNS) {
-                if (entry.getKey().matcher(displayName).find()) {
-                    vote(entry.getValue(), 0.65f);
-                    break;
-                }
-            }
+            named = keyword(stack.getDisplayName().toLowerCase(Locale.ROOT));
+            if (named != null && isRanged(named) == ranged) return new ClassificationResult(named, 0.65f);
         }
 
-        // Tier 9: damage heuristic — last resort
-        if (damage >= 5.0) vote(WeaponCategory.SHORTSWORD, 0.30f);
+        // attack speed shown in the tooltip: base 4 plus the item's modifier (vanilla sword 1.6, axe 0.8-1.0)
+        double speed = 4.0 + getAttributeValue(stack, SharedMonsterAttributes.ATTACK_SPEED);
+        switch (family) {
+            case BOW: return new ClassificationResult(WeaponCategory.BOW, 0.90f);
+            case SWORD:
+                if (speed <= 1.0) return new ClassificationResult(WeaponCategory.GREATSWORD, 0.75f);
+                if (speed <= 1.3) return new ClassificationResult(WeaponCategory.LONGSWORD, 0.75f);
+                return new ClassificationResult(WeaponCategory.SHORTSWORD, 0.90f);
+            case AXE: return new ClassificationResult(WeaponCategory.HANDAXE, 0.90f);
+            default: break;
+        }
 
-        // Attack stats alone don't make a weapon (many tools and odd items have them)
-        return looksLikeWeapon(stack, vanillaCat != null) ? pickWinner() : ClassificationResult.NONE;
+        // no family and no name: the stats profile (1.12.2 items have no reach modifier)
+        WeaponCategory statCat = guessFromStats(damage, speed - 4.0);
+        if (statCat != null) return new ClassificationResult(statCat, 0.70f);
+        if (damage >= 5.0) return new ClassificationResult(WeaponCategory.SHORTSWORD, 0.30f);
+        return ClassificationResult.NONE;
     }
 
-    /** A vanilla weapon class, or a weapon's name on something that deals damage. */
-    private static boolean looksLikeWeapon(ItemStack stack, boolean vanillaClass) {
-        Item item = stack.getItem();
-        if (vanillaClass || item instanceof ItemSword || item instanceof ItemAxe || item instanceof ItemBow) return true;
-        if (item instanceof net.minecraft.item.ItemTool
-                || getAttributeValue(stack, SharedMonsterAttributes.ATTACK_DAMAGE) <= 0) return false;
-        net.minecraft.util.ResourceLocation id = item.getRegistryName();
-        if (id == null) return false;
-        String path = id.getResourcePath().toLowerCase(Locale.ROOT);
+    private static Family family(Item item) {
+        if (item instanceof ItemBow) return Family.BOW; // no crossbows or tridents in 1.12.2
+        if (item instanceof ItemSword) return Family.SWORD;
+        if (item instanceof ItemAxe) return Family.AXE;
+        return Family.OTHER;
+    }
+
+    private static WeaponCategory keyword(String name) {
+        if (name.isEmpty()) return null;
         for (Map.Entry<Pattern, WeaponCategory> e : NAME_PATTERNS) {
-            if (e.getKey().matcher(path).find()) return true;
+            if (e.getKey().matcher(name).find()) return e.getValue();
         }
-        return false;
+        return null;
     }
 
-    private static void vote(WeaponCategory cat, float weight) {
-        votes.merge(cat, weight, Float::sum);
+    private static boolean isRanged(WeaponCategory c) {
+        return c == WeaponCategory.BOW || c == WeaponCategory.LONGBOW || c == WeaponCategory.SHORTBOW
+                || c == WeaponCategory.CROSSBOW;
     }
 
-    private static ClassificationResult pickWinner() {
-        if (votes.isEmpty()) return ClassificationResult.NONE;
-        WeaponCategory best = null;
-        float bestScore = 0;
-        int   bestCount = 0;
-        for (Map.Entry<WeaponCategory, Float> e : votes.entrySet()) {
-            if (e.getValue() > bestScore) {
-                bestScore = e.getValue();
-                best = e.getKey();
-                bestCount = 1;
-            } else if (e.getValue() == bestScore) {
-                bestCount++;
-            }
-        }
-        // Agreement boost: multiple independent signals on same cat raises confidence
-        float finalConf = Math.min(1.0f, bestScore * (bestCount > 1 ? 1.1f : 1.0f));
-        return best != null ? new ClassificationResult(best, finalConf) : ClassificationResult.NONE;
+    /**
+     * A weapon family, or something that deals damage and is named like a weapon. Tools only count
+     * by name (smith hammers, sickles, fang daggers); pickaxes never do.
+     */
+    private static boolean looksLikeWeapon(Family family, double damage, String path) {
+        if (family != Family.OTHER) return true;
+        if (damage <= 0 || path.contains("pick")) return false;
+        return keyword(path) != null;
     }
 
     private static WeaponCategory guessFromStats(double damage, double speed) {
