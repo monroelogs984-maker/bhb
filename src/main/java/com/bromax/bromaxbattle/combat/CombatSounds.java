@@ -9,7 +9,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 
-/** Swing and impact sounds, all vanilla, retuned by pitch and volume per weapon family. */
+/**
+ * Swing and impact sounds per weapon family: BHB's recorded sounds (BhbSounds, credits there), or with
+ * combat.vanillaSounds on, vanilla ones retuned by pitch and volume. Whips always use vanilla.
+ */
 public final class CombatSounds {
 
     public record Cue(SoundEvent sound, float volume, float pitch) {}
@@ -32,6 +35,16 @@ public final class CombatSounds {
 
     /** The whoosh of the swing, or null for weapons that should stay quiet. */
     public static Cue swing(WeaponCategory category, AttackDefinition attack, RandomSource random) {
+        if (!BromaxBattleConfig.vanillaSounds()) {
+            switch (family(category)) {
+                case LIGHT:  return cue(BhbSounds.SWING_LIGHT.get(), 0.50f, 1.00f, attack, random);
+                case BLADE:  return cue(BhbSounds.SWING_BLADE.get(), 0.60f, 1.00f, attack, random);
+                case HEAVY:  return cue(BhbSounds.SWING_HEAVY.get(), 0.80f, 0.95f, attack, random);
+                case BLUNT:  return cue(BhbSounds.SWING_HEAVY.get(), 0.70f, 0.80f, attack, random);
+                case THRUST: return cue(BhbSounds.SWING_LIGHT.get(), 0.55f, 1.15f, attack, random);
+                default: break;
+            }
+        }
         return switch (family(category)) {
             case LIGHT  -> cue(SoundEvents.PLAYER_ATTACK_SWEEP, 0.30f, 1.70f, attack, random);
             case BLADE  -> cue(SoundEvents.PLAYER_ATTACK_SWEEP, 0.40f, 1.25f, attack, random);
@@ -44,6 +57,16 @@ public final class CombatSounds {
     }
 
     private static Cue impact(WeaponCategory category, AttackDefinition attack, RandomSource random) {
+        if (!BromaxBattleConfig.vanillaSounds()) {
+            switch (family(category)) {
+                case LIGHT:  return cue(BhbSounds.HIT_SHARP.get(), 0.55f, 1.15f, attack, random);
+                case BLADE:  return cue(BhbSounds.HIT_SHARP.get(), 0.65f, 1.00f, attack, random);
+                case HEAVY:  return cue(BhbSounds.HIT_HEAVY.get(), 0.80f, 0.90f, attack, random);
+                case BLUNT:  return cue(BhbSounds.HIT_HEAVY.get(), 0.75f, 1.00f, attack, random);
+                case THRUST: return cue(BhbSounds.HIT_SHARP.get(), 0.60f, 1.10f, attack, random);
+                default: break;
+            }
+        }
         return switch (family(category)) {
             case LIGHT  -> cue(SoundEvents.PLAYER_ATTACK_WEAK, 0.70f, 1.30f, attack, random);
             case BLADE  -> cue(SoundEvents.PLAYER_ATTACK_STRONG, 0.70f, 1.05f, attack, random);

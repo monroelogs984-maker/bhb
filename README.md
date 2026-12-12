@@ -19,3 +19,8 @@ pattern this branch relies on.
 Note: the `1.12.2-forge` branch's original working directory also contained a top-level
 `assets/bettercombat/attack_animations/` folder of reference animation data from the
 *Better Combat* mod (not BROMAX's own work) — excluded from this repo.
+
+## Credits
+
+Swing and hit sounds: "Medieval Sound Effects - Weapon Textures" by Ben Jaszczak & Brian Nelson (CC0) and
+"37 hits/punches" by Independent.nu (CC0). Details in [CREDITS.md](CREDITS.md).

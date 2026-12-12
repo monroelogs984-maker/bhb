@@ -22,6 +22,7 @@ public class BromaxBattle {
     public BromaxBattle(IEventBus modBus, ModContainer container) {
         BromaxBattleConfig.register(container);
         com.bromax.bromaxbattle.overpower.OverpowerSetup.init(modBus, container);
+        com.bromax.bromaxbattle.combat.BhbSounds.register(modBus);
 
         modBus.addListener(this::commonSetup);
 

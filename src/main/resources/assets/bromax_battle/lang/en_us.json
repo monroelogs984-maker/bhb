@@ -169,7 +169,7 @@
   "screen.bromax_battle.settings.shake.2": "Full",
   "screen.bromax_battle.settings.shake.desc": "How strongly special attacks shake the screen.",
   "screen.bromax_battle.specials": "Special Attacks",
-  "screen.bromax_battle.specials.button": "Choose Special Attacks...",
+  "screen.bromax_battle.specials.button": "Choose Specials...",
   "screen.bromax_battle.specials.hint": "Click a weapon type to switch between its two specials.",
   "screen.bromax_battle.specials.one": "This weapon type has only one special so far.",
   "special.bromax_battle.blade_flurry": "Blade Flurry",
@@ -253,5 +253,9 @@
   "special.bromax_battle.snap_combo": "Snap Combo",
   "special.bromax_battle.vault_kick": "Vault Kick",
   "special.bromax_battle.thunder_crack": "Thunder Crack",
-  "special.bromax_battle.warding_spin": "Warding Spin"
+  "special.bromax_battle.warding_spin": "Warding Spin",
+  "subtitles.bromax_battle.combat.swing": "Weapon swings",
+  "subtitles.bromax_battle.combat.hit": "Weapon hits",
+  "screen.bromax_battle.settings.vanilla_sounds": "Vanilla Combat Sounds",
+  "screen.bromax_battle.settings.vanilla_sounds.desc": "Swings and hits use Minecraft's own sounds instead of BHB's recorded ones."
 }

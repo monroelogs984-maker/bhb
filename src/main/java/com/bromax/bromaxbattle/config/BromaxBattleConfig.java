@@ -15,6 +15,7 @@ public class BromaxBattleConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_SPEED_DAMAGE_BONUS;
     public static final ModConfigSpec.DoubleValue  COMBAT_SOUND_VOLUME;
     public static final ModConfigSpec.BooleanValue HOLD_TO_ATTACK;
+    public static final ModConfigSpec.BooleanValue VANILLA_SOUNDS;
     // features: on/off switches, also set from the in-game BHB Settings screen
     public static final ModConfigSpec.BooleanValue ATTACK_VARIANTS;
     public static final ModConfigSpec.BooleanValue SWEEP_ATTACKS;
@@ -61,6 +62,9 @@ public class BromaxBattleConfig {
         COMBAT_SOUND_VOLUME = BUILDER
             .comment("Volume of BHB's swing and impact sounds. 0 turns them off.")
             .defineInRange("combatSoundVolume", 1.0, 0.0, 2.0);
+        VANILLA_SOUNDS = BUILDER
+            .comment("Swings and hits use Minecraft's own sounds, retuned per weapon, instead of BHB's recorded ones.")
+            .define("vanillaSounds", false);
         BUILDER.pop();
 
         BUILDER.comment("Turn BHB's features on or off. The same switches are in the BHB Settings screen (pause menu).",
@@ -146,6 +150,7 @@ public class BromaxBattleConfig {
     public static float   baseReach()                { return BASE_REACH.get().floatValue(); }
     public static boolean enableSpeedDamageBonus()   { return ENABLE_SPEED_DAMAGE_BONUS.get(); }
     public static boolean holdToAttack()             { return HOLD_TO_ATTACK.get(); }
+    public static boolean vanillaSounds()            { return VANILLA_SOUNDS.get(); }
     public static float   combatSoundVolume()        { return combatSounds() ? COMBAT_SOUND_VOLUME.get().floatValue() : 0f; }
     public static boolean attackVariants()           { return ATTACK_VARIANTS.get(); }
     public static boolean sweepAttacks()             { return SWEEP_ATTACKS.get(); }

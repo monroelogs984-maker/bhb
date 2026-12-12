@@ -20,6 +20,11 @@
 - New option Any Humanoid Mob: every person-sized mob takes part, modded ones included.
 - Bow and crossbow users keep their vanilla attacks.
 
+## New combat sounds
+- Swings and hits now use real recordings instead of retuned vanilla sounds: dagger, katana and axe swings, and sharp and heavy hits, matched to each weapon family. Whips keep their old sound.
+- Prefer the old ones? Turn on Vanilla Combat Sounds in BHB Settings.
+- Sounds by Ben Jaszczak & Brian Nelson and by Independent.nu, both public domain (CC0). Full credits in CREDITS.md.
+
 ## Settings
 - New BHB Settings screen, from a button in the pause menu or the Mods list. Turn variants, sweeps, off-hand attacks, guard, Overpower, Glare, special attacks, the speed bonus, hold-to-attack and sounds on or off.
 - On a server, the server's rules apply.

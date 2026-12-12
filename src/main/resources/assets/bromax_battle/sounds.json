@@ -1,0 +1,96 @@
+{
+  "combat.swing.light": {
+    "subtitle": "subtitles.bromax_battle.combat.swing",
+    "sounds": [
+      {
+        "name": "bromax_battle:combat/swing_light_dagger02"
+      },
+      {
+        "name": "bromax_battle:combat/swing_light_dagger05"
+      },
+      {
+        "name": "bromax_battle:combat/swing_light_seax04"
+      },
+      {
+        "name": "bromax_battle:combat/swing_light_seax07"
+      }
+    ]
+  },
+  "combat.swing.blade": {
+    "subtitle": "subtitles.bromax_battle.combat.swing",
+    "sounds": [
+      {
+        "name": "bromax_battle:combat/swing_blade_katana00"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_katana04"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_katana05"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_katana06"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_katana07"
+      }
+    ]
+  },
+  "combat.swing.heavy": {
+    "subtitle": "subtitles.bromax_battle.combat.swing",
+    "sounds": [
+      {
+        "name": "bromax_battle:combat/swing_heavy_axe01"
+      },
+      {
+        "name": "bromax_battle:combat/swing_heavy_axe02"
+      },
+      {
+        "name": "bromax_battle:combat/swing_heavy_axe05"
+      },
+      {
+        "name": "bromax_battle:combat/swing_heavy_axe06"
+      }
+    ]
+  },
+  "combat.hit.sharp": {
+    "subtitle": "subtitles.bromax_battle.combat.hit",
+    "sounds": [
+      {
+        "name": "bromax_battle:combat/hit_sharp_10"
+      },
+      {
+        "name": "bromax_battle:combat/hit_sharp_14"
+      },
+      {
+        "name": "bromax_battle:combat/hit_sharp_15"
+      },
+      {
+        "name": "bromax_battle:combat/hit_sharp_17"
+      },
+      {
+        "name": "bromax_battle:combat/hit_sharp_18"
+      }
+    ]
+  },
+  "combat.hit.heavy": {
+    "subtitle": "subtitles.bromax_battle.combat.hit",
+    "sounds": [
+      {
+        "name": "bromax_battle:combat/hit_heavy_27"
+      },
+      {
+        "name": "bromax_battle:combat/hit_heavy_28"
+      },
+      {
+        "name": "bromax_battle:combat/hit_heavy_29"
+      },
+      {
+        "name": "bromax_battle:combat/hit_heavy_30"
+      },
+      {
+        "name": "bromax_battle:combat/hit_heavy_32"
+      }
+    ]
+  }
+}

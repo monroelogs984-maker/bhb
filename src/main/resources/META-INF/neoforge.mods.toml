@@ -6,6 +6,7 @@ license="Creative Commons 4.0"
     modId="bromax_battle"
     version="${file.jarVersion}"
     displayName="BROMAX's Haphazard Battle"
+    credits="Swing and hit sounds: Ben Jaszczak & Brian Nelson (Medieval Sound Effects, CC0) and Independent.nu (37 hits/punches, CC0). See credits.txt in assets/bromax_battle/sounds."
     description="Weapon-aware melee combat overhaul: per-weapon attack animations, combos, AOE arcs, dual wielding and lunges, plus Overpower: wear down an enemy's guard, break it, and counter with a Glare Strike."
 
 [[dependencies.bromax_battle]]

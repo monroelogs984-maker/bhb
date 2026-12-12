@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Combat rules come from the server's config, so they are locked while playing on someone else's server.
  */
 public class BhbSettingsScreen extends Screen {
-    private static final int W = 150, H = 20, GAP = 4;
+    private static final int W = 150, H = 20, GAP = 4, ROW = H + 2;
 
     private final Screen parent;
 
@@ -34,7 +34,7 @@ public class BhbSettingsScreen extends Screen {
     @Override
     protected void init() {
         int left = width / 2 - W - GAP / 2, right = width / 2 + GAP / 2;
-        int y = 48;
+        int y = 46;
         boolean locked = rulesLocked();
         ModConfigSpec.BooleanValue[] rules = {
             BromaxBattleConfig.ATTACK_VARIANTS, BromaxBattleConfig.SWEEP_ATTACKS,
@@ -45,35 +45,36 @@ public class BhbSettingsScreen extends Screen {
         };
         String[] ruleKeys = {"attack_variants", "sweep_attacks", "offhand_attacks", "guard", "overpower", "glare_strike", "special_attacks", "speed_bonus", "mob_attacks", "mob_attacks_any"};
         for (int i = 0; i < rules.length; i++) {
-            CycleButton<Boolean> b = toggle(rules[i], ruleKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * (H + GAP));
+            CycleButton<Boolean> b = toggle(rules[i], ruleKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * ROW);
             if (locked) {
                 b.active = false;
                 b.setTooltip(Tooltip.create(Component.translatable("screen.bromax_battle.settings.locked")));
             }
             addRenderableWidget(b);
         }
-        rulesBottom = y + ((rules.length + 1) / 2) * (H + GAP);
+        rulesBottom = y + ((rules.length + 1) / 2) * ROW;
 
-        y = rulesBottom + 20;
+        y = rulesBottom + 16;
         ModConfigSpec.BooleanValue[] mine = {
             BromaxBattleConfig.HOLD_TO_ATTACK, BromaxBattleConfig.COMBAT_SOUNDS, BromaxBattleConfig.SHOW_MENU_BUTTON,
+            BromaxBattleConfig.VANILLA_SOUNDS,
         };
-        String[] mineKeys = {"hold_to_attack", "combat_sounds", "menu_button"};
+        String[] mineKeys = {"hold_to_attack", "combat_sounds", "menu_button", "vanilla_sounds"};
         for (int i = 0; i < mine.length; i++) {
-            addRenderableWidget(toggle(mine[i], mineKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * (H + GAP)));
+            addRenderableWidget(toggle(mine[i], mineKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * ROW));
         }
         // screen shake: off / half / full
         int shake = (int) Math.round(BromaxBattleConfig.screenShake() * 2);
         addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("screen.bromax_battle.settings.shake." + v))
                 .withValues(0, 1, 2).withInitialValue(Math.max(0, Math.min(2, shake)))
                 .withTooltip(v -> Tooltip.create(Component.translatable("screen.bromax_battle.settings.shake.desc")))
-                .create(right, y + (H + GAP), W, H, Component.translatable("screen.bromax_battle.settings.shake"), (b, v) -> {
+                .create(left, y + 2 * ROW, W, H, Component.translatable("screen.bromax_battle.settings.shake"), (b, v) -> {
                     BromaxBattleConfig.SCREEN_SHAKE.set(v / 2.0);
                     BromaxBattleConfig.SPEC.save();
                 }));
         addRenderableWidget(Button.builder(Component.translatable("screen.bromax_battle.specials.button"),
                 b -> minecraft.setScreen(new com.bromax.bromaxbattle.client.special.SpecialChoiceScreen(this)))
-                .bounds(left, y + 2 * (H + GAP), W * 2 + GAP, H).build());
+                .bounds(right, y + 2 * ROW, W, H).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
                 .bounds(width / 2 - 100, height - 28, 200, 20).build());
@@ -98,7 +99,7 @@ public class BhbSettingsScreen extends Screen {
                 : "screen.bromax_battle.settings.rules").withStyle(ChatFormatting.GOLD);
         g.drawCenteredString(font, rules, width / 2, 34, 0xFFFFFF);
         g.drawCenteredString(font, Component.translatable("screen.bromax_battle.settings.yours").withStyle(ChatFormatting.GOLD),
-                width / 2, rulesBottom + 6, 0xFFFFFF);
+                width / 2, rulesBottom + 4, 0xFFFFFF);
     }
 
     @Override
