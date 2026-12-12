@@ -1,4 +1,4 @@
-# BROMAX's Haphazard Battle 1.5.0 (1.12.2)
+# 1.5.0-1.12.2: BROMAX's Haphazard Battle for Minecraft 1.12.2
 
 Requires BROMAX's Lib 3.0.0.
 
