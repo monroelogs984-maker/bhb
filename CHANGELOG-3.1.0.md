@@ -1,4 +1,4 @@
-# 3.1.0 (Minecraft 1.20.1, Forge)
+# 3.1.0-1.20.1 (Minecraft 1.20.1, Forge)
 
 **Requires playerAnimator.**
 
