@@ -3,7 +3,8 @@
   "range_bonus": -0.25,
   "attacks": [
     {
-      "animation": "bromax_battle:axe_chop_right", "impact": 0.4783,
+      "animation": "bromax_battle:axe_chop_right",
+      "impact": 0.4783,
       "hitbox": "CONE",
       "angle": 58,
       "damage_multiplier": 1.2,
@@ -11,7 +12,8 @@
       "hit_delay": 9
     },
     {
-      "animation": "bromax_battle:axe_chop_left", "impact": 0.4783,
+      "animation": "bromax_battle:axe_chop_left",
+      "impact": 0.4783,
       "hitbox": "CONE",
       "angle": 58,
       "damage_multiplier": 1.2,
@@ -19,7 +21,8 @@
       "hit_delay": 9
     },
     {
-      "animation": "bromax_battle:axe_diagonal_right", "impact": 0.4091,
+      "animation": "bromax_battle:axe_diagonal_right",
+      "impact": 0.4091,
       "hitbox": "ARC",
       "angle": 100,
       "damage_multiplier": 1.0,
@@ -27,12 +30,17 @@
       "hit_delay": 8
     },
     {
-      "animation": "bromax_battle:axe_backswing", "impact": 0.3600,
+      "animation": "bromax_battle:axe_backswing",
+      "impact": 0.36,
       "hitbox": "ARC",
       "angle": 95,
       "damage_multiplier": 1.0,
       "sound": "bromax_battle:axe_swing",
       "hit_delay": 7
     }
+  ],
+  "specials": [
+    "bromax_battle:boomerang_hatchet",
+    "bromax_battle:chop_chop"
   ]
 }

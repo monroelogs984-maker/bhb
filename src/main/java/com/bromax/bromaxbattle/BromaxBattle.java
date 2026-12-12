@@ -35,6 +35,8 @@ public class BromaxBattle {
         NeoForge.EVENT_BUS.register(handler);
         com.bromax.bromaxbattle.dev.CategoryDump.registerIfRequested();
         com.bromax.bromaxbattle.combat.DamageProbe.register();
+        com.bromax.bromaxbattle.special.Specials.register();
+        com.bromax.bromaxbattle.dev.SpecialServerTest.register();
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

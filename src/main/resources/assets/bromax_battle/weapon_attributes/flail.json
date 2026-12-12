@@ -2,25 +2,32 @@
   "category": "flail",
   "attacks": [
     {
-      "animation": "bromax_battle:flail_default", "impact": 0.5217,
+      "animation": "bromax_battle:flail_default",
+      "impact": 0.5217,
       "weight": 40,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 8
     },
     {
-      "animation": "bromax_battle:flail_heavy", "impact": 0.4444,
+      "animation": "bromax_battle:flail_heavy",
+      "impact": 0.4444,
       "weight": 30,
       "speed_multiplier": 0.5,
       "damage_multiplier": 2.0,
       "hit_delay": 30
     },
     {
-      "animation": "bromax_battle:flail_light", "impact": 0.3750,
+      "animation": "bromax_battle:flail_light",
+      "impact": 0.375,
       "weight": 30,
       "speed_multiplier": 2.0,
       "damage_multiplier": 0.5,
       "hit_delay": 3
     }
+  ],
+  "specials": [
+    "bromax_battle:chain_storm",
+    "bromax_battle:over_the_shield"
   ]
 }

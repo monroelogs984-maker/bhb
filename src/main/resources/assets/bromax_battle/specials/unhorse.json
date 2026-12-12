@@ -1,0 +1,69 @@
+{
+ "animation": "bromax_battle:special_unhorse",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 1.0,
+   "shape": "line",
+   "range": 5.0,
+   "knockback": 1.6,
+   "launch": 0.35,
+   "dismount": true
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.angry",
+   "volume": 0.6,
+   "pitch": 1.2
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:item.trident.hit",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.5,
+   "speed": 0.3
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "minecraft:poof",
+   "count": 10,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.05
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 7
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.7
+  }
+ ]
+}

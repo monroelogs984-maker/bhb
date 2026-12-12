@@ -1,0 +1,74 @@
+{
+ "animation": "bromax_battle:special_over_the_shield",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 16,
+   "share": 1.0,
+   "shape": "target",
+   "range": 4.0,
+   "unblockable": true,
+   "shieldbreak": true,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:block.chain.place",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:block.chain.hit",
+   "volume": 0.8,
+   "pitch": 0.8
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:block.chain.hit",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:item.mace.smash_air",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 6
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

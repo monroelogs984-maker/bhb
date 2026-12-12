@@ -54,14 +54,3 @@ write('longsword_light', 'Longsword lunge', 9, 15, [
     f(7, 'LINEAR',        (-90, -4, 0, -3),   (38, 0, -30),   (15, -16, 0),(34, 0, 0),  (-38, 0, 0), -90),
     f(9, 'EASEINOUTSINE', (-62, 0, 3, -1),    (14, 0, -18),   (8, -8, 0),  (18, 0, 0),  (-20, 0, 0), -65),
 ])
-# Charge: spinning backhand. Turn away with the blade drawn across to the left hip, then whirl back
-# through a rising cut from low left to high right with a long lunge (the default cuts right to left).
-write('longsword_charge', 'Longsword spinning backhand (charge attack)', 24, 30, [
-    f(0,  'EASEINOUTSINE', (-30, 5, 5, 0),      (-10, 0, -5),    (0, 0, 0),     (0, 0, 0),   (0, 0, 0),   -10),
-    f(6,  'EASEOUTSINE',   (-45, -85, -20, 1),  (-30, 30, 10),   (6, -120, 0),  (10, 0, 0),  (-6, 0, 0),  -70),
-    f(9,  'EASEINOUTSINE', (-40, -92, -22, 1),  (-28, 32, 10),   (8, -128, 0),  (12, 0, 0),  (-8, 0, 0),  -72),
-    f(13, 'EASEINCUBIC',   (-95, 0, 10, -2),    (20, 0, -35),    (14, 0, 0),    (30, 0, 0),  (-36, 0, 0), -90),
-    f(16, 'EASEOUTSINE',   (-140, 70, 25, -1),  (10, 0, -40),    (10, 38, 0),   (32, 0, 0),  (-38, 0, 0), -100),
-    f(20, 'EASEINOUTSINE', (-110, 55, 15, 0),   (0, 0, -30),     (6, 28, 0),    (20, 0, 0),  (-24, 0, 0), -80),
-    f(24, 'EASEINOUTSINE', (-45, 15, 5, 0),     (-10, 0, -10),   (2, 6, 0),     (6, 0, 0),   (-6, 0, 0),  -30),
-])

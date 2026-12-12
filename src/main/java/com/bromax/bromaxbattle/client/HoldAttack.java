@@ -41,6 +41,7 @@ public final class HoldAttack {
     public static boolean shouldSwing(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (!BromaxBattleConfig.holdToAttack() || player == null || mc.screen != null) return false;
+        if (com.bromax.bromaxbattle.client.special.SpecialClient.blocksAttacks()) return false;
         if (!mc.options.keyAttack.isDown() || player.isUsingItem() || player.isSpectator()) return false;
         // blocks keep vanilla's hold-to-mine
         if (mc.hitResult == null || mc.hitResult.getType() == HitResult.Type.BLOCK) return false;

@@ -91,18 +91,36 @@ public final class OpNetwork {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Client -> server: the next main-hand attack is a charge attack. Sent just before the attack. */
-    public record ChargeIntent() implements CustomPacketPayload {
-        public static final Type<ChargeIntent> TYPE = new Type<>(id("charge_intent"));
-        public static final StreamCodec<ByteBuf, ChargeIntent> CODEC = StreamCodec.unit(new ChargeIntent());
+    /** Client -> server: the Special Attack key went down (true) or was let go before the special was used (false). */
+    public record SpecialCharge(boolean start) implements CustomPacketPayload {
+        public static final Type<SpecialCharge> TYPE = new Type<>(id("special_charge"));
+        public static final StreamCodec<ByteBuf, SpecialCharge> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, SpecialCharge::start, SpecialCharge::new);
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server -> client: ticks until the next charge attack, out of how many. */
-    public record ChargeState(int ticksLeft, int total) implements CustomPacketPayload {
-        public static final Type<ChargeState> TYPE = new Type<>(id("charge_state"));
-        public static final StreamCodec<ByteBuf, ChargeState> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, ChargeState::ticksLeft, ByteBufCodecs.VAR_INT, ChargeState::total, ChargeState::new);
+    /** Client -> server: unleash the charged special (slot 0 = A, 1 = B) at the entity under the crosshair (-1: none). */
+    public record SpecialUnleash(int slot, int targetId) implements CustomPacketPayload {
+        public static final Type<SpecialUnleash> TYPE = new Type<>(id("special_unleash"));
+        public static final StreamCodec<ByteBuf, SpecialUnleash> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, SpecialUnleash::slot, ByteBufCodecs.VAR_INT, SpecialUnleash::targetId, SpecialUnleash::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> the user and everyone tracking them: a special starts. */
+    public record SpecialStart(int entityId, String special) implements CustomPacketPayload {
+        public static final Type<SpecialStart> TYPE = new Type<>(id("special_start"));
+        public static final StreamCodec<ByteBuf, SpecialStart> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, SpecialStart::entityId, ByteBufCodecs.STRING_UTF8, SpecialStart::special, SpecialStart::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> the user: charge refused or broken (charging false) and ticks of cooldown left out of total. */
+    public record SpecialState(boolean charging, int cooldownLeft, int cooldownTotal) implements CustomPacketPayload {
+        public static final Type<SpecialState> TYPE = new Type<>(id("special_state"));
+        public static final StreamCodec<ByteBuf, SpecialState> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, SpecialState::charging, ByteBufCodecs.VAR_INT, SpecialState::cooldownLeft,
+                ByteBufCodecs.VAR_INT, SpecialState::cooldownTotal, SpecialState::new);
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
@@ -126,9 +144,12 @@ public final class OpNetwork {
         r.playToServer(GuardToggle.TYPE, GuardToggle.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
                 com.bromax.bromaxbattle.combat.GuardHandler.toggle((ServerPlayer) ctx.player())));
         r.playToClient(GuardState.TYPE, GuardState.CODEC, (p, ctx) -> ClientHooks.guard(p));
-        r.playToServer(ChargeIntent.TYPE, ChargeIntent.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
-                com.bromax.bromaxbattle.combat.ChargeAttacks.onIntent((ServerPlayer) ctx.player())));
-        r.playToClient(ChargeState.TYPE, ChargeState.CODEC, (p, ctx) -> ClientHooks.charge(p));
+        r.playToServer(SpecialCharge.TYPE, SpecialCharge.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
+                com.bromax.bromaxbattle.special.Specials.onCharge((ServerPlayer) ctx.player(), p.start())));
+        r.playToServer(SpecialUnleash.TYPE, SpecialUnleash.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
+                com.bromax.bromaxbattle.special.Specials.onUnleash((ServerPlayer) ctx.player(), p.slot(), p.targetId())));
+        r.playToClient(SpecialStart.TYPE, SpecialStart.CODEC, (p, ctx) -> ClientHooks.specialStart(p));
+        r.playToClient(SpecialState.TYPE, SpecialState.CODEC, (p, ctx) -> ClientHooks.specialState(p));
     }
 
     /** A bar actually changed: sync and bring the HUD up. */
@@ -172,7 +193,8 @@ public final class OpNetwork {
         static void hud(Hud p) { com.bromax.bromaxbattle.overpower.client.OverpowerHud.receive(p); }
         static void glare(Glare p) { com.bromax.bromaxbattle.overpower.client.GlareAnimations.play(p.entityId(), p.poseTicks()); }
         static void offhandSwing(OffhandSwing p) { com.bromax.bromaxbattle.overpower.client.DualWieldClient.remoteSwing(p.entityId(), p.variant()); }
-        static void charge(ChargeState p) { com.bromax.bromaxbattle.client.ChargeClient.receive(p.ticksLeft(), p.total()); }
+        static void specialStart(SpecialStart p) { com.bromax.bromaxbattle.client.special.SpecialClient.start(p.entityId(), p.special()); }
+        static void specialState(SpecialState p) { com.bromax.bromaxbattle.client.special.SpecialClient.state(p.charging(), p.cooldownLeft(), p.cooldownTotal()); }
         static void guard(GuardState p) { com.bromax.bromaxbattle.client.GuardClient.receive(p.entityId(), p.up(), p.cooldownTicks()); }
     }
 }

@@ -2,25 +2,32 @@
   "category": "broadsword",
   "attacks": [
     {
-      "animation": "bromax_battle:broadsword_default", "impact": 0.4091,
+      "animation": "bromax_battle:broadsword_default",
+      "impact": 0.4091,
       "weight": 80,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 8
     },
     {
-      "animation": "bromax_battle:broadsword_heavy", "impact": 0.4062,
+      "animation": "bromax_battle:broadsword_heavy",
+      "impact": 0.4062,
       "weight": 8,
       "speed_multiplier": 0.667,
       "damage_multiplier": 1.5,
       "hit_delay": 16
     },
     {
-      "animation": "bromax_battle:broadsword_light", "impact": 0.3750,
+      "animation": "bromax_battle:broadsword_light",
+      "impact": 0.375,
       "weight": 12,
       "speed_multiplier": 1.5,
       "damage_multiplier": 0.667,
       "hit_delay": 4
     }
+  ],
+  "specials": [
+    "bromax_battle:shield_breaker",
+    "bromax_battle:pommel_and_cut"
   ]
 }

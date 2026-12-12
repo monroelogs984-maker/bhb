@@ -36,12 +36,12 @@ public class ClientSetup {
         NeoForge.EVENT_BUS.register(new ClientSetup());
         NeoForge.EVENT_BUS.register(new PauseMenuButton());
         GuardClient.register(modBus);
-        ChargeClient.register(modBus);
+        com.bromax.bromaxbattle.client.special.SpecialClient.register(modBus);
         PlayerAnim.register();
         com.bromax.bromaxbattle.client.preview.AnimationPreview.register();
         com.bromax.bromaxbattle.client.preview.Showcase.register();
         com.bromax.bromaxbattle.client.preview.SettingsShot.register();
-        com.bromax.bromaxbattle.client.preview.ChargeTest.register();
+        com.bromax.bromaxbattle.client.preview.SpecialTest.register();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {

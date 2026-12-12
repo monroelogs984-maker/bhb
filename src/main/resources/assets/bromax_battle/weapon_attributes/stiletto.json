@@ -2,25 +2,32 @@
   "category": "stiletto",
   "attacks": [
     {
-      "animation": "bromax_battle:stiletto_default", "impact": 0.3571,
+      "animation": "bromax_battle:stiletto_default",
+      "impact": 0.3571,
       "weight": 40,
       "speed_multiplier": 1,
       "damage_multiplier": 1,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:stiletto_heavy", "impact": 0.3478,
+      "animation": "bromax_battle:stiletto_heavy",
+      "impact": 0.3478,
       "weight": 30,
       "speed_multiplier": 0.833,
       "damage_multiplier": 1.2,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:stiletto_light", "impact": 0.2500,
+      "animation": "bromax_battle:stiletto_light",
+      "impact": 0.25,
       "weight": 30,
       "speed_multiplier": 1.2,
       "damage_multiplier": 0.833,
       "hit_delay": 6
     }
+  ],
+  "specials": [
+    "bromax_battle:gap_finder",
+    "bromax_battle:needle_storm"
   ]
 }

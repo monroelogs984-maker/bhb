@@ -1,0 +1,99 @@
+{
+ "animation": "bromax_battle:special_earth_cleaver",
+ "duration": 36,
+ "hits": [
+  {
+   "tick": 16,
+   "share": 0.4,
+   "shape": "front",
+   "range": 3.0
+  },
+  {
+   "tick": 22,
+   "share": 0.6,
+   "shape": "line",
+   "range": 7.0,
+   "launch": 0.6
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_netherite",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:item.mace.smash_ground_heavy",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 5
+  },
+  {
+   "tick": 16,
+   "do": "line",
+   "particle": "minecraft:cloud",
+   "from": 0.5,
+   "to": 2.0,
+   "count": 4,
+   "spread": 0.3,
+   "speed": 0.05,
+   "height": 0.2
+  },
+  {
+   "tick": 19,
+   "do": "sound",
+   "sound": "minecraft:block.stone.break",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 22,
+   "do": "upheaval",
+   "forward": 4.0,
+   "radius": 4.0,
+   "arc": 25,
+   "ticks": 45,
+   "height": 1.0
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.generic.explode",
+   "volume": 0.7,
+   "pitch": 0.8
+  },
+  {
+   "tick": 22,
+   "do": "line",
+   "particle": "minecraft:large_smoke",
+   "from": 1.0,
+   "to": 7.5,
+   "count": 2,
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.2
+  },
+  {
+   "tick": 22,
+   "do": "shake",
+   "strength": 1.0,
+   "ticks": 10
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

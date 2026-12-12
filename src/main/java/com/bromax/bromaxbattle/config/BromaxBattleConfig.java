@@ -24,9 +24,14 @@ public class BromaxBattleConfig {
     public static final ModConfigSpec.BooleanValue GLARE_STRIKE;
     public static final ModConfigSpec.BooleanValue COMBAT_SOUNDS;
     public static final ModConfigSpec.BooleanValue SHOW_MENU_BUTTON;
-    public static final ModConfigSpec.BooleanValue CHARGE_ATTACKS;
-    public static final ModConfigSpec.DoubleValue  CHARGE_DAMAGE;
-    public static final ModConfigSpec.IntValue     CHARGE_COOLDOWN_TICKS;
+    public static final ModConfigSpec.BooleanValue SPECIAL_ATTACKS;
+    public static final ModConfigSpec.IntValue     SPECIAL_CHARGE_TICKS;
+    public static final ModConfigSpec.DoubleValue  SPECIAL_DAMAGE;
+    public static final ModConfigSpec.DoubleValue  SPECIAL_SIDE_SHARE;
+    public static final ModConfigSpec.IntValue     SPECIAL_COOLDOWN_TICKS;
+    public static final ModConfigSpec.DoubleValue  SPECIAL_MARK_BONUS;
+    public static final ModConfigSpec.DoubleValue  SCREEN_SHAKE;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> SPECIAL_B;
 
     static {
         BUILDER.push("classifier");
@@ -76,9 +81,9 @@ public class BromaxBattleConfig {
         GLARE_STRIKE = BUILDER
             .comment("Counter-attack window after taking a hit under pressure.")
             .define("glareStrike", true);
-        CHARGE_ATTACKS = BUILDER
-            .comment("Charge attacks: hold the Charge Attack key (Left Alt) and attack for a big swing with a cooldown.")
-            .define("chargeAttacks", true);
+        SPECIAL_ATTACKS = BUILDER
+            .comment("Special attacks: hold the Special Attack key (Left Alt) to charge, then attack.")
+            .define("specialAttacks", true);
         COMBAT_SOUNDS = BUILDER
             .comment("BHB's swing and impact sounds (volume: combat.combatSoundVolume).")
             .define("combatSounds", true);
@@ -87,13 +92,28 @@ public class BromaxBattleConfig {
             .define("showMenuButton", true);
         BUILDER.pop();
 
-        BUILDER.push("charge");
-        CHARGE_DAMAGE = BUILDER
-            .comment("Damage multiplier of a charge attack's main hit. Its sweep or pierce hits deal 70% of that.")
-            .defineInRange("damageMultiplier", 2.0, 1.0, 10.0);
-        CHARGE_COOLDOWN_TICKS = BUILDER
-            .comment("Ticks before another charge attack (20 = 1 second). Quick weapons (daggers, katanas...) recharge in 60% of this.")
-            .defineInRange("cooldownTicks", 100, 0, 1200);
+        BUILDER.comment("Special attacks. A special deals what the weapon would have dealt over the charge and the",
+                        "special itself, times damageMultiplier, split over its hits.").push("specials");
+        SPECIAL_CHARGE_TICKS = BUILDER
+            .comment("Ticks the Special Attack key must be held before the special is ready (20 = 1 second).")
+            .defineInRange("chargeTicks", 60, 0, 400);
+        SPECIAL_DAMAGE = BUILDER
+            .defineInRange("damageMultiplier", 1.5, 0.0, 10.0);
+        SPECIAL_SIDE_SHARE = BUILDER
+            .comment("Enemies other than the main target take this share of each hit.")
+            .defineInRange("sideShare", 0.6, 0.0, 1.0);
+        SPECIAL_COOLDOWN_TICKS = BUILDER
+            .comment("Ticks after a special ends before another can be charged.")
+            .defineInRange("cooldownTicks", 400, 0, 6000);
+        SPECIAL_MARK_BONUS = BUILDER
+            .comment("Damage taken by enemies Marked by a special (Hunter's Mark) is multiplied by this.")
+            .defineInRange("markBonus", 1.2, 1.0, 5.0);
+        SCREEN_SHAKE = BUILDER
+            .comment("Client: how strongly specials shake the screen. 0 turns it off.")
+            .defineInRange("screenShake", 1.0, 0.0, 1.0);
+        SPECIAL_B = BUILDER
+            .comment("Client: weapon types that use their second special (B) instead of the default (A), e.g. [\"sickle\"].")
+            .defineListAllowEmpty("useSpecialB", java.util.List.of(), () -> "", o -> o instanceof String);
         BUILDER.pop();
 
         SPEC = BUILDER.build();
@@ -117,7 +137,23 @@ public class BromaxBattleConfig {
     public static boolean glareStrike()              { return OVERPOWER.get() && GLARE_STRIKE.get(); }
     public static boolean combatSounds()             { return COMBAT_SOUNDS.get(); }
     public static boolean showMenuButton()           { return SHOW_MENU_BUTTON.get(); }
-    public static boolean chargeAttacks()            { return CHARGE_ATTACKS.get(); }
-    public static float   chargeDamage()             { return CHARGE_DAMAGE.get().floatValue(); }
-    public static int     chargeCooldownTicks()      { return CHARGE_COOLDOWN_TICKS.get(); }
+    public static boolean specialAttacks()           { return SPECIAL_ATTACKS.get(); }
+    public static int     specialChargeTicks()       { return SPECIAL_CHARGE_TICKS.get(); }
+    public static float   specialDamage()            { return SPECIAL_DAMAGE.get().floatValue(); }
+    public static float   specialMarkBonus()         { return SPECIAL_MARK_BONUS.get().floatValue(); }
+    public static float   specialSideShare()         { return SPECIAL_SIDE_SHARE.get().floatValue(); }
+    public static int     specialCooldownTicks()     { return SPECIAL_COOLDOWN_TICKS.get(); }
+    public static float   screenShake()              { return SCREEN_SHAKE.get().floatValue(); }
+    /** 0 = A (default), 1 = B. */
+    public static int specialSlot(com.bromax.bromaxbattle.weapon.WeaponCategory cat) {
+        return SPECIAL_B.get().contains(cat.name().toLowerCase(java.util.Locale.ROOT)) ? 1 : 0;
+    }
+    public static void setSpecialSlot(com.bromax.bromaxbattle.weapon.WeaponCategory cat, int slot) {
+        String k = cat.name().toLowerCase(java.util.Locale.ROOT);
+        java.util.List<String> l = new java.util.ArrayList<>(SPECIAL_B.get().stream().map(String::valueOf).toList());
+        l.remove(k);
+        if (slot == 1) l.add(k);
+        SPECIAL_B.set(l);
+        SPEC.save();
+    }
 }

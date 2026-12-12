@@ -1,0 +1,82 @@
+{
+ "animation": "bromax_battle:special_reaping_wheel",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 12,
+   "share": 0.4,
+   "shape": "around",
+   "range": 4.0
+  },
+  {
+   "tick": 20,
+   "share": 0.6,
+   "shape": "around",
+   "range": 4.0,
+   "knockback": 0.6
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 0.9
+  },
+  {
+   "tick": 6,
+   "do": "flames",
+   "particle": "minecraft:sweep_attack",
+   "ticks": 16,
+   "height": 1.2,
+   "forward": 1.6,
+   "side": 0.0,
+   "count": 1
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 12,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.8,
+   "count": 8,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 12,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.9
+  },
+  {
+   "tick": 20,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.8,
+   "count": 8,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 5
+  }
+ ]
+}

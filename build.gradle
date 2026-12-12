@@ -2,7 +2,7 @@ plugins {
     id 'net.neoforged.gradle.userdev' version '7.1.38'
 }
 
-version = '3.0.0-Neoforge1.21.1'
+version = '3.1.0-Neoforge1.21.1'
 group = 'com.bromax.bromaxbattle'
 
 base {
@@ -52,16 +52,25 @@ runs {
         if (project.hasProperty('bhbSettingsShot')) {
             systemProperty 'bhb.settingsshot', 'true'
         }
-        // Charge attack test: -PbhbChargeTest (logs CHARGETEST results, then quits)
-        if (project.hasProperty('bhbChargeTest')) {
-            systemProperty 'bhb.chargetest', 'true'
+        // Special attack test: -PbhbSpecialTest (logs SPECIALTEST results, then quits)
+        if (project.hasProperty('bhbSpecialTest')) {
+            systemProperty 'bhb.specialtest', 'true'
         }
         // Grip comparison sheets instead of timelines: add -PbhbGrips
         if (project.hasProperty('bhbGrips')) {
             systemProperty 'bhb.preview.grips', 'true'
         }
     }
-    server {}
+    server {
+        programArgument '--nogui'
+        // Fast headless special attack test: -PbhbSpecialServerTest [-PbhbSpecialOnly=name,name] (logs SPECIALTEST, stops)
+        if (project.hasProperty('bhbSpecialServerTest')) {
+            systemProperty 'bhb.specialservertest', 'true'
+        }
+        if (project.hasProperty('bhbSpecialOnly')) {
+            systemProperty 'bhb.specialtest.only', project.property('bhbSpecialOnly')
+        }
+    }
 }
 
 repositories {

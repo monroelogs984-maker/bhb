@@ -26,9 +26,8 @@
       "hit_delay": 4
     }
   ],
-  "charge": {
-    "animation": "bromax_battle:longsword_charge",
-    "impact": 0.4333,
-    "speed_multiplier": 0.7
-  }
+  "specials": [
+    "bromax_battle:spinning_backhand",
+    "bromax_battle:rising_dragon"
+  ]
 }

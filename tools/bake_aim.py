@@ -24,8 +24,7 @@ def hand(moves, tick):
 
 aim = {}
 for f in glob.glob(ATTR + '/*.json'):
-    j = json.load(open(f))
-    for atk in j['attacks'] + ([j['charge']] if 'charge' in j else []):
+    for atk in json.load(open(f))['attacks']:
         name = atk['animation'].split(':')[1]; pa = f'{DST}/{name}.json'
         if name.rsplit('_', 1)[0] in SKIP or 'impact' not in atk or not os.path.exists(pa): continue
         e = json.load(open(pa))['emote']; hit = round(atk['impact'] * e['stopTick'])

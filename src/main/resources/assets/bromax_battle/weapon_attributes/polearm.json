@@ -3,7 +3,8 @@
   "range_bonus": 1.25,
   "attacks": [
     {
-      "animation": "bromax_battle:polearm_thrust", "impact": 0.3636,
+      "animation": "bromax_battle:polearm_thrust",
+      "impact": 0.3636,
       "hitbox": "BOX",
       "angle": 0,
       "damage_multiplier": 1.1,
@@ -11,7 +12,8 @@
       "hit_delay": 7
     },
     {
-      "animation": "bromax_battle:polearm_sweep", "impact": 0.3846,
+      "animation": "bromax_battle:polearm_sweep",
+      "impact": 0.3846,
       "hitbox": "ARC",
       "angle": 180,
       "damage_multiplier": 0.8,
@@ -19,12 +21,17 @@
       "hit_delay": 9
     },
     {
-      "animation": "bromax_battle:polearm_overhead", "impact": 0.4483,
+      "animation": "bromax_battle:polearm_overhead",
+      "impact": 0.4483,
       "hitbox": "CONE",
       "angle": 62,
       "damage_multiplier": 1.2,
       "sound": "bromax_battle:polearm_swing",
       "hit_delay": 11
     }
+  ],
+  "specials": [
+    "bromax_battle:reaping_wheel",
+    "bromax_battle:sweep_the_leg"
   ]
 }

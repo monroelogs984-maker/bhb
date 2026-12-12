@@ -1,0 +1,72 @@
+{
+ "animation": "bromax_battle:special_lash_pull",
+ "duration": 22,
+ "hits": [
+  {
+   "tick": 9,
+   "share": 1.0,
+   "shape": "target",
+   "range": 8.0,
+   "pull": 1.4,
+   "effects": [
+    {
+     "id": "minecraft:slowness",
+     "ticks": 40,
+     "amp": 1
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_leather",
+   "volume": 0.8,
+   "pitch": 0.9
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.6,
+   "pitch": 1.4
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "minecraft:entity.firework_rocket.blast",
+   "volume": 1.0,
+   "pitch": 1.6
+  },
+  {
+   "tick": 9,
+   "do": "sound",
+   "sound": "minecraft:entity.fishing_bobber.retrieve",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 12,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.3
+  },
+  {
+   "tick": 9,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 3
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.fishing_bobber.throw",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

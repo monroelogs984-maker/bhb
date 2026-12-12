@@ -2,25 +2,32 @@
   "category": "nunchaku",
   "attacks": [
     {
-      "animation": "bromax_battle:nunchaku_default", "impact": 0.4737,
+      "animation": "bromax_battle:nunchaku_default",
+      "impact": 0.4737,
       "weight": 80,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:nunchaku_heavy", "impact": 0.5000,
+      "animation": "bromax_battle:nunchaku_heavy",
+      "impact": 0.5,
       "weight": 7,
       "speed_multiplier": 0.625,
       "damage_multiplier": 1.6,
       "hit_delay": 14
     },
     {
-      "animation": "bromax_battle:nunchaku_light", "impact": 0.2857,
+      "animation": "bromax_battle:nunchaku_light",
+      "impact": 0.2857,
       "weight": 13,
       "speed_multiplier": 1.6,
       "damage_multiplier": 0.625,
       "hit_delay": 2
     }
+  ],
+  "specials": [
+    "bromax_battle:dragon_spin",
+    "bromax_battle:snap_combo"
   ]
 }

@@ -40,9 +40,9 @@ public class BhbSettingsScreen extends Screen {
             BromaxBattleConfig.ATTACK_VARIANTS, BromaxBattleConfig.SWEEP_ATTACKS,
             BromaxBattleConfig.OFFHAND_ATTACKS, BromaxBattleConfig.GUARD,
             BromaxBattleConfig.OVERPOWER, BromaxBattleConfig.GLARE_STRIKE,
-            BromaxBattleConfig.CHARGE_ATTACKS, BromaxBattleConfig.ENABLE_SPEED_DAMAGE_BONUS,
+            BromaxBattleConfig.SPECIAL_ATTACKS, BromaxBattleConfig.ENABLE_SPEED_DAMAGE_BONUS,
         };
-        String[] ruleKeys = {"attack_variants", "sweep_attacks", "offhand_attacks", "guard", "overpower", "glare_strike", "charge_attacks", "speed_bonus"};
+        String[] ruleKeys = {"attack_variants", "sweep_attacks", "offhand_attacks", "guard", "overpower", "glare_strike", "special_attacks", "speed_bonus"};
         for (int i = 0; i < rules.length; i++) {
             CycleButton<Boolean> b = toggle(rules[i], ruleKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * (H + GAP));
             if (locked) {
@@ -61,6 +61,18 @@ public class BhbSettingsScreen extends Screen {
         for (int i = 0; i < mine.length; i++) {
             addRenderableWidget(toggle(mine[i], mineKeys[i], i % 2 == 0 ? left : right, y + (i / 2) * (H + GAP)));
         }
+        // screen shake: off / half / full
+        int shake = (int) Math.round(BromaxBattleConfig.screenShake() * 2);
+        addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("screen.bromax_battle.settings.shake." + v))
+                .withValues(0, 1, 2).withInitialValue(Math.max(0, Math.min(2, shake)))
+                .withTooltip(v -> Tooltip.create(Component.translatable("screen.bromax_battle.settings.shake.desc")))
+                .create(right, y + (H + GAP), W, H, Component.translatable("screen.bromax_battle.settings.shake"), (b, v) -> {
+                    BromaxBattleConfig.SCREEN_SHAKE.set(v / 2.0);
+                    BromaxBattleConfig.SPEC.save();
+                }));
+        addRenderableWidget(Button.builder(Component.translatable("screen.bromax_battle.specials.button"),
+                b -> minecraft.setScreen(new com.bromax.bromaxbattle.client.special.SpecialChoiceScreen(this)))
+                .bounds(left, y + 2 * (H + GAP), W * 2 + GAP, H).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
                 .bounds(width / 2 - 100, height - 28, 200, 20).build());

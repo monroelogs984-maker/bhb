@@ -1,0 +1,156 @@
+{
+ "animation": "bromax_battle:special_skewer_charge",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 7,
+   "share": 0.3,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 0.2
+  },
+  {
+   "tick": 11,
+   "share": 0.3,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 0.2
+  },
+  {
+   "tick": 15,
+   "share": 0.4,
+   "shape": "line",
+   "range": 4.0,
+   "knockback": 0.6
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.horse.gallop",
+   "volume": 0.8,
+   "pitch": 1.2
+  },
+  {
+   "tick": 5,
+   "do": "move",
+   "forward": 1.0,
+   "up": 0.05
+  },
+  {
+   "tick": 5,
+   "do": "particles",
+   "particle": "minecraft:cloud",
+   "count": 6,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.1
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:item.trident.hit",
+   "volume": 0.7,
+   "pitch": 1.2
+  },
+  {
+   "tick": 7,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "front",
+   "spread": 0.5,
+   "speed": 0.3,
+   "forward": 2.5,
+   "height": 1.3
+  },
+  {
+   "tick": 7,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 9,
+   "do": "move",
+   "forward": 1.0,
+   "up": 0.05
+  },
+  {
+   "tick": 9,
+   "do": "particles",
+   "particle": "minecraft:cloud",
+   "count": 6,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.1
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:item.trident.hit",
+   "volume": 0.7,
+   "pitch": 1.2
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "front",
+   "spread": 0.5,
+   "speed": 0.3,
+   "forward": 2.5,
+   "height": 1.3
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 13,
+   "do": "move",
+   "forward": 0.9,
+   "up": 0.05
+  },
+  {
+   "tick": 13,
+   "do": "particles",
+   "particle": "minecraft:cloud",
+   "count": 6,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.1
+  },
+  {
+   "tick": 15,
+   "do": "sound",
+   "sound": "minecraft:item.trident.hit",
+   "volume": 0.7,
+   "pitch": 1.2
+  },
+  {
+   "tick": 15,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "front",
+   "spread": 0.5,
+   "speed": 0.3,
+   "forward": 2.5,
+   "height": 1.3
+  },
+  {
+   "tick": 15,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  }
+ ]
+}

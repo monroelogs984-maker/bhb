@@ -2,25 +2,32 @@
   "category": "halberd",
   "attacks": [
     {
-      "animation": "bromax_battle:halberd_default", "impact": 0.4615,
+      "animation": "bromax_battle:halberd_default",
+      "impact": 0.4615,
       "weight": 60,
       "speed_multiplier": 1.0,
       "damage_multiplier": 1.0,
       "hit_delay": 7
     },
     {
-      "animation": "bromax_battle:halberd_heavy", "impact": 0.3947,
+      "animation": "bromax_battle:halberd_heavy",
+      "impact": 0.3947,
       "weight": 25,
       "speed_multiplier": 0.714,
       "damage_multiplier": 1.4,
       "hit_delay": 12
     },
     {
-      "animation": "bromax_battle:halberd_light", "impact": 0.4737,
+      "animation": "bromax_battle:halberd_light",
+      "impact": 0.4737,
       "weight": 15,
       "speed_multiplier": 1.4,
       "damage_multiplier": 0.714,
       "hit_delay": 2
     }
+  ],
+  "specials": [
+    "bromax_battle:hook_and_haul",
+    "bromax_battle:axe_head_sweep"
   ]
 }

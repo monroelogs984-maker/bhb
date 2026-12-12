@@ -70,13 +70,11 @@ public class CombatHandler {
         final long     fireAtTick;
         final boolean  wasCrit;
         final AttackDefinition variant;
-        final boolean  charge;
 
         PendingHit(Player attacker, Entity primaryTarget,
                    float combinedMult, float flatBonus, float aoeDamage,
-                   WeaponCategory category, long fireAtTick, boolean wasCrit, AttackDefinition variant, boolean charge) {
+                   WeaponCategory category, long fireAtTick, boolean wasCrit, AttackDefinition variant) {
             this.variant        = variant;
-            this.charge         = charge;
             this.attacker       = attacker;
             this.primaryTarget  = primaryTarget;
             this.combinedMult   = combinedMult;
@@ -127,6 +125,16 @@ public class CombatHandler {
     private final Map<UUID, Integer> chosenVariant = new ConcurrentHashMap<>();
     private final java.util.Random clientRandom = new java.util.Random();
 
+    /** Game tick at which this player may attack again (0 if unlocked). */
+    public long attackReadyAt(UUID playerId) {
+        return attackReadyAtTick.getOrDefault(playerId, 0L);
+    }
+
+    /** Blocks normal attacks until {@code tick} (a special attack is running). */
+    public void lockAttacksUntil(UUID playerId, long tick) {
+        attackReadyAtTick.merge(playerId, tick, Math::max);
+    }
+
     public void setChosenVariant(UUID playerId, int idx) {
         chosenVariant.put(playerId, idx);
     }
@@ -175,9 +183,7 @@ public class CombatHandler {
 
             attackReadyAtTick.put(pid, now + calcLockTicks(player, 1f));
 
-            // a charge attack is always the main hand's, and doesn't take the off hand's turn
-            boolean charge = ChargeAttacks.consume(player);
-            if (!charge && isDualWielding(player)) {
+            if (isDualWielding(player)) {
                 boolean wasOffhand = serverOffhandTurn.getOrDefault(pid, false);
                 serverOffhandTurn.put(pid, !wasOffhand);
 
@@ -228,14 +234,13 @@ public class CombatHandler {
             if (attrs != null && !attrs.attacks.isEmpty()) {
                 idx = chosen != null && chosen >= 0 && chosen < attrs.attacks.size()
                         ? chosen : ComboTracker.INSTANCE.pickAttack(pid, attrs, player.tickCount);
-                variant = charge ? ChargeAttacks.chargeFor(attrs) : attrs.attacks.get(idx);
-                variantDamageMult = charge ? com.bromax.bromaxbattle.config.BromaxBattleConfig.chargeDamage() : variant.damageMultiplier;
+                variant = attrs.attacks.get(idx);
+                variantDamageMult = variant.damageMultiplier;
                 // The swing is stretched over one cooldown, so damage lands at the same share of it
                 hitDelay          = variant.impact > 0f
                         ? Math.max(1, Math.round(variant.impact * player.getCurrentItemAttackStrengthDelay()
                                 / Math.max(0.1f, variant.speedMultiplier)))
                         : variant.hitDelay;
-                if (charge) hitDelay = Math.max(1, hitDelay); // the effect lands with the pending hit
             }
 
             // The swing's own speed sets the wait: a heavy locks you longer, a light frees you sooner
@@ -246,8 +251,7 @@ public class CombatHandler {
                                        : 1.0f;
             float variantSituationMult = variantDamageMult * situationMult;
             // 15% flat crit chance — baked into combinedMult so direct damage uses it
-            boolean wasCrit    = attrs != null && (player.getRandom().nextFloat() < 0.15f
-                    || charge && ChargeAttacks.style(attrs.category) == ChargeAttacks.Style.QUICK);
+            boolean wasCrit    = attrs != null && player.getRandom().nextFloat() < 0.15f;
             float combinedMult = wasCrit ? variantSituationMult * 1.5f : variantSituationMult;
 
             // Speed damage bonus — flat add from base weapon damage, deliberately
@@ -272,7 +276,7 @@ public class CombatHandler {
                         player, event.getTarget(),
                         combinedMult, speedBonus, aoeDamage,
                         attrs != null ? attrs.category : null,
-                        now + hitDelay, wasCrit, variant, charge));
+                        now + hitDelay, wasCrit, variant));
             } else {
                 NeoForge.EVENT_BUS.post(new com.bromax.bromaxbattle.api.BhbHitEvent(
                         player, event.getTarget(), variant, attrs != null ? attrs.category : null, wasCrit));
@@ -371,13 +375,6 @@ public class CombatHandler {
                     hit.attacker, hit.primaryTarget, hit.variant, hit.category, hit.wasCrit));
             // cancelling the vanilla attack also drops its sounds, so give the landing one back
             CombatSounds.playImpact(hit.primaryTarget, hit.category, hit.variant);
-            if (hit.charge && hit.category != null) {
-                try {
-                    ChargeAttacks.applyEffect(sl, hit.attacker, hit.primaryTarget, hit.category, totalDmg);
-                } catch (Exception e) {
-                    BromaxBattle.LOGGER.warn("[BHB] Charge effect failed: {}", e.getMessage());
-                }
-            }
         }
 
         // Item on-hit behaviour + durability, as vanilla's Player.attack does it: hurtEnemy runs
@@ -501,7 +498,7 @@ public class CombatHandler {
         pendingFlatBonus.remove(id);
         lastCombatHitTick.remove(id);
         SpeedTracker.clear(id);
-        ChargeAttacks.forget(id);
+        com.bromax.bromaxbattle.special.Specials.forget(id);
         pendingHits.remove(id);
         pendingOffhandHits.remove(id);
         clientOffhandTurn.remove(id);
@@ -519,31 +516,24 @@ public class CombatHandler {
             net.neoforged.neoforge.network.PacketDistributor.sendToServer(
                     new com.bromax.bromaxbattle.overpower.network.OpNetwork.GuardToggle());
         }
-        if (com.bromax.bromaxbattle.client.ChargeClient.tryBegin(player)) triggerAnimation(player, false, true);
-        else triggerAnimation(player, false, false);
+        triggerAnimation(player, false);
     }
 
     // -------------------------------------------------------------------------
 
     public void clientAttack(Player player) {
         UUID pid = player.getUUID();
-        // a charge attack is the main hand's and keeps the off hand's turn; the server learns of it
-        // from the intent sent here, just ahead of the attack
-        if (com.bromax.bromaxbattle.client.ChargeClient.tryBegin(player)) {
-            triggerAnimation(player, false, true);
-            return;
-        }
         if (isDualWielding(player)) {
             clientOffhandTurn.put(pid, !clientOffhandTurn.getOrDefault(pid, false));
         }
-        int idx = triggerAnimation(player, true, false);
+        int idx = triggerAnimation(player, true);
         // The server applies this variant's damage, so the hit always matches the swing shown
         if (idx >= 0) net.neoforged.neoforge.network.PacketDistributor.sendToServer(
                 new com.bromax.bromaxbattle.overpower.network.OpNetwork.AttackVariant(idx));
     }
 
-    /** Picks this swing's variant (or the charge swing) and plays it; returns the variant index, or -1 for no BHB weapon. */
-    private int triggerAnimation(Player player, boolean dualWieldTurn, boolean charge) {
+    /** Picks this swing's variant and plays it; returns the variant index, or -1 for no BHB weapon. */
+    private int triggerAnimation(Player player, boolean dualWieldTurn) {
         int idx = -1;
         try {
             UUID pid = player.getUUID();
@@ -551,12 +541,12 @@ public class CombatHandler {
             WeaponAttributes attrs = WeaponRegistry.INSTANCE.getAttributes(held);
             if (attrs == null || attrs.attacks.isEmpty()) return -1;
 
-            idx = charge ? -2 : ComboTracker.INSTANCE.pickAttackRandom(attrs, clientRandom);
-            AttackDefinition attack = charge ? ChargeAttacks.chargeFor(attrs) : attrs.attacks.get(idx);
+            idx = ComboTracker.INSTANCE.pickAttackRandom(attrs, clientRandom);
+            AttackDefinition attack = attrs.attacks.get(idx);
             if (attack == null || attack.animation == null) return idx;
 
             // Tell the cooldown-bar indicator what variant just fired
-            if (!charge) com.bromax.bromaxbattle.client.VariantIndicator.update(attack);
+            com.bromax.bromaxbattle.client.VariantIndicator.update(attack);
 
             AnimationDefinition anim = AnimationRegistry.INSTANCE.get(attack.animation);
             if (anim == null) {

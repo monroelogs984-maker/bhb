@@ -1,0 +1,60 @@
+{
+ "animation": "bromax_battle:special_spinning_edge",
+ "duration": 22,
+ "hits": [
+  {
+   "tick": 10,
+   "share": 1.0,
+   "shape": "around",
+   "range": 3.5,
+   "knockback": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_leather",
+   "volume": 0.8,
+   "pitch": 1.2
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 1.1
+  },
+  {
+   "tick": 10,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.2,
+   "count": 8,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 10,
+   "do": "ring",
+   "particle": "minecraft:crit",
+   "radius": 2.4,
+   "count": 24,
+   "speed": 0.1,
+   "height": 1.1
+  },
+  {
+   "tick": 10,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 1.1
+  }
+ ]
+}

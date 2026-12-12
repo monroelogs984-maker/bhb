@@ -55,6 +55,13 @@ public final class OpRegistries {
     public static final DeferredHolder<MobEffect, MobEffect> STAGGERED = EFFECTS.register("staggered", () ->
             new OpEffect(MobEffectCategory.HARMFUL, 0xD0B060)
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, id("staggered_slow"), -0.95, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Hunter's Mark and similar specials: takes extra damage (see Specials). */
+    public static final DeferredHolder<MobEffect, MobEffect> MARKED = EFFECTS.register("marked", () ->
+            new OpEffect(MobEffectCategory.HARMFUL, 0xC8402A));
+    /** Armour Crack and similar specials: less armour. */
+    public static final DeferredHolder<MobEffect, MobEffect> CRACKED = EFFECTS.register("cracked", () ->
+            new OpEffect(MobEffectCategory.HARMFUL, 0x8A8A8A)
+                    .addAttributeModifier(Attributes.ARMOR, id("cracked_armor"), -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     /** The Glare Strike pose: takes reduced damage. */
     public static final DeferredHolder<MobEffect, MobEffect> GLARING = EFFECTS.register("glaring", () ->
             new OpEffect(MobEffectCategory.BENEFICIAL, 0xFFC040));
