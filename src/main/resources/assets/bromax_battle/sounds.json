@@ -3,16 +3,16 @@
     "subtitle": "subtitles.bromax_battle.combat.swing",
     "sounds": [
       {
-        "name": "bromax_battle:combat/swing_light_dagger02"
+        "name": "bromax_battle:combat/swing_light_1"
       },
       {
-        "name": "bromax_battle:combat/swing_light_dagger05"
+        "name": "bromax_battle:combat/swing_light_2"
       },
       {
-        "name": "bromax_battle:combat/swing_light_seax04"
+        "name": "bromax_battle:combat/swing_light_3"
       },
       {
-        "name": "bromax_battle:combat/swing_light_seax07"
+        "name": "bromax_battle:combat/swing_light_4"
       }
     ]
   },
@@ -20,19 +20,25 @@
     "subtitle": "subtitles.bromax_battle.combat.swing",
     "sounds": [
       {
-        "name": "bromax_battle:combat/swing_blade_katana00"
+        "name": "bromax_battle:combat/swing_blade_1"
       },
       {
-        "name": "bromax_battle:combat/swing_blade_katana04"
+        "name": "bromax_battle:combat/swing_blade_2"
       },
       {
-        "name": "bromax_battle:combat/swing_blade_katana05"
+        "name": "bromax_battle:combat/swing_blade_3"
       },
       {
-        "name": "bromax_battle:combat/swing_blade_katana06"
+        "name": "bromax_battle:combat/swing_blade_4"
       },
       {
-        "name": "bromax_battle:combat/swing_blade_katana07"
+        "name": "bromax_battle:combat/swing_blade_5"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_6"
+      },
+      {
+        "name": "bromax_battle:combat/swing_blade_7"
       }
     ]
   },
@@ -40,16 +46,19 @@
     "subtitle": "subtitles.bromax_battle.combat.swing",
     "sounds": [
       {
-        "name": "bromax_battle:combat/swing_heavy_axe01"
+        "name": "bromax_battle:combat/swing_heavy_1"
       },
       {
-        "name": "bromax_battle:combat/swing_heavy_axe02"
+        "name": "bromax_battle:combat/swing_heavy_2"
       },
       {
-        "name": "bromax_battle:combat/swing_heavy_axe05"
+        "name": "bromax_battle:combat/swing_heavy_3"
       },
       {
-        "name": "bromax_battle:combat/swing_heavy_axe06"
+        "name": "bromax_battle:combat/swing_heavy_4"
+      },
+      {
+        "name": "bromax_battle:combat/swing_heavy_5"
       }
     ]
   },
@@ -57,19 +66,16 @@
     "subtitle": "subtitles.bromax_battle.combat.hit",
     "sounds": [
       {
-        "name": "bromax_battle:combat/hit_sharp_10"
+        "name": "bromax_battle:combat/hit_sharp_1"
       },
       {
-        "name": "bromax_battle:combat/hit_sharp_14"
+        "name": "bromax_battle:combat/hit_sharp_2"
       },
       {
-        "name": "bromax_battle:combat/hit_sharp_15"
+        "name": "bromax_battle:combat/hit_sharp_3"
       },
       {
-        "name": "bromax_battle:combat/hit_sharp_17"
-      },
-      {
-        "name": "bromax_battle:combat/hit_sharp_18"
+        "name": "bromax_battle:combat/hit_sharp_4"
       }
     ]
   },
@@ -77,19 +83,19 @@
     "subtitle": "subtitles.bromax_battle.combat.hit",
     "sounds": [
       {
-        "name": "bromax_battle:combat/hit_heavy_27"
+        "name": "bromax_battle:combat/hit_heavy_1"
       },
       {
-        "name": "bromax_battle:combat/hit_heavy_28"
+        "name": "bromax_battle:combat/hit_heavy_2"
       },
       {
-        "name": "bromax_battle:combat/hit_heavy_29"
+        "name": "bromax_battle:combat/hit_heavy_3"
       },
       {
-        "name": "bromax_battle:combat/hit_heavy_30"
+        "name": "bromax_battle:combat/hit_heavy_4"
       },
       {
-        "name": "bromax_battle:combat/hit_heavy_32"
+        "name": "bromax_battle:combat/hit_heavy_5"
       }
     ]
   }

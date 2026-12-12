@@ -37,11 +37,11 @@ public final class CombatSounds {
     public static Cue swing(WeaponCategory category, AttackDefinition attack, RandomSource random) {
         if (!BromaxBattleConfig.vanillaSounds()) {
             switch (family(category)) {
-                case LIGHT:  return cue(BhbSounds.SWING_LIGHT.get(), 0.50f, 1.00f, attack, random);
+                case LIGHT:  return cue(BhbSounds.SWING_LIGHT.get(), 0.50f, 1.05f, attack, random);
                 case BLADE:  return cue(BhbSounds.SWING_BLADE.get(), 0.60f, 1.00f, attack, random);
-                case HEAVY:  return cue(BhbSounds.SWING_HEAVY.get(), 0.80f, 0.95f, attack, random);
-                case BLUNT:  return cue(BhbSounds.SWING_HEAVY.get(), 0.70f, 0.80f, attack, random);
-                case THRUST: return cue(BhbSounds.SWING_LIGHT.get(), 0.55f, 1.15f, attack, random);
+                case HEAVY:  return cue(BhbSounds.SWING_HEAVY.get(), 0.80f, 1.00f, attack, random);
+                case BLUNT:  return cue(BhbSounds.SWING_HEAVY.get(), 0.75f, 0.92f, attack, random);
+                case THRUST: return cue(BhbSounds.SWING_LIGHT.get(), 0.55f, 1.12f, attack, random);
                 default: break;
             }
         }
@@ -59,11 +59,11 @@ public final class CombatSounds {
     private static Cue impact(WeaponCategory category, AttackDefinition attack, RandomSource random) {
         if (!BromaxBattleConfig.vanillaSounds()) {
             switch (family(category)) {
-                case LIGHT:  return cue(BhbSounds.HIT_SHARP.get(), 0.55f, 1.15f, attack, random);
-                case BLADE:  return cue(BhbSounds.HIT_SHARP.get(), 0.65f, 1.00f, attack, random);
-                case HEAVY:  return cue(BhbSounds.HIT_HEAVY.get(), 0.80f, 0.90f, attack, random);
-                case BLUNT:  return cue(BhbSounds.HIT_HEAVY.get(), 0.75f, 1.00f, attack, random);
-                case THRUST: return cue(BhbSounds.HIT_SHARP.get(), 0.60f, 1.10f, attack, random);
+                case LIGHT:  return cue(BhbSounds.HIT_SHARP.get(), 0.60f, 1.10f, attack, random);
+                case BLADE:  return cue(BhbSounds.HIT_SHARP.get(), 0.70f, 1.00f, attack, random);
+                case HEAVY:  return cue(BhbSounds.HIT_HEAVY.get(), 0.85f, 0.95f, attack, random);
+                case BLUNT:  return cue(BhbSounds.HIT_HEAVY.get(), 0.85f, 1.00f, attack, random);
+                case THRUST: return cue(BhbSounds.HIT_SHARP.get(), 0.65f, 1.05f, attack, random);
                 default: break;
             }
         }

@@ -22,5 +22,6 @@ Note: the `1.12.2-forge` branch's original working directory also contained a to
 
 ## Credits
 
-Swing and hit sounds: "Medieval Sound Effects - Weapon Textures" by Ben Jaszczak & Brian Nelson (CC0) and
-"37 hits/punches" by Independent.nu (CC0). Details in [CREDITS.md](CREDITS.md).
+Swing and hit sounds are CC0 (public domain) recordings from Freesound by Nomagician, Nightflame, BenParamoreAudio,
+qubodup, mrickey13, Jofae, Sadiquecat, SypherZent, khenshom, insanity54, jawbutch and one since-deleted user.
+Every sound, with its link, is listed in [CREDITS.md](CREDITS.md).
