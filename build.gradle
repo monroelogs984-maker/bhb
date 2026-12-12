@@ -52,6 +52,10 @@ runs {
         if (project.hasProperty('bhbSettingsShot')) {
             systemProperty 'bhb.settingsshot', 'true'
         }
+        // Mob weapon moves screenshots: -PbhbMobShot (screenshots/bhb_mob_*.png, then quits)
+        if (project.hasProperty('bhbMobShot')) {
+            systemProperty 'bhb.mobshot', 'true'
+        }
         // Special attack test: -PbhbSpecialTest (logs SPECIALTEST results, then quits)
         if (project.hasProperty('bhbSpecialTest')) {
             systemProperty 'bhb.specialtest', 'true'
@@ -64,6 +68,10 @@ runs {
     server {
         programArgument '--nogui'
         // Fast headless special attack test: -PbhbSpecialServerTest [-PbhbSpecialOnly=name,name] (logs SPECIALTEST, stops)
+        // Fast headless mob weapon moves test: -PbhbMobServerTest (logs MOBTEST, stops)
+        if (project.hasProperty('bhbMobServerTest')) {
+            systemProperty 'bhb.mobservertest', 'true'
+        }
         if (project.hasProperty('bhbSpecialServerTest')) {
             systemProperty 'bhb.specialservertest', 'true'
         }

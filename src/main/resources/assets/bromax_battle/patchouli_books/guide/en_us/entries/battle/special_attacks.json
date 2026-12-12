@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Every melee weapon type has a $(l)special attack$(). With a full attack bar, hold $(k:key.bromax_battle.special) to charge it: a ring fills under the crosshair over 3 seconds and you move slower. Let go early and nothing is spent.$(br2)When the ring is full you hear a chime. Attack, and the special plays out with its name on screen."
+      "text": "Every melee weapon type has a $(l)special attack$(). They are off until you turn on $(l)Special Attacks$() in $(l)BHB Settings$() (pause menu).$(br2)With a full attack bar, hold $(k:key.bromax_battle.special) to charge it: a ring fills under the crosshair over 3 seconds and you move slower. Let go early and nothing is spent. When the ring is full you hear a chime. Attack, and the special plays out with its name on screen."
     },
     {
       "type": "patchouli:text",

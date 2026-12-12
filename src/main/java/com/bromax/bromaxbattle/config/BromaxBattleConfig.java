@@ -25,6 +25,9 @@ public class BromaxBattleConfig {
     public static final ModConfigSpec.BooleanValue COMBAT_SOUNDS;
     public static final ModConfigSpec.BooleanValue SHOW_MENU_BUTTON;
     public static final ModConfigSpec.BooleanValue SPECIAL_ATTACKS;
+    public static final ModConfigSpec.BooleanValue MOB_ATTACKS;
+    public static final ModConfigSpec.BooleanValue MOB_ATTACKS_ANY_HUMANOID;
+    public static final ModConfigSpec.IntValue     MOB_MIN_WINDUP;
     public static final ModConfigSpec.IntValue     SPECIAL_CHARGE_TICKS;
     public static final ModConfigSpec.DoubleValue  SPECIAL_DAMAGE;
     public static final ModConfigSpec.DoubleValue  SPECIAL_SIDE_SHARE;
@@ -82,14 +85,29 @@ public class BromaxBattleConfig {
             .comment("Counter-attack window after taking a hit under pressure.")
             .define("glareStrike", true);
         SPECIAL_ATTACKS = BUILDER
-            .comment("Special attacks: hold the Special Attack key (Left Alt) to charge, then attack.")
-            .define("specialAttacks", true);
+            .comment("Special attacks: hold the Special Attack key (Left Alt) to charge, then attack. Off by default.")
+            .define("specialAttacks", false);
+        MOB_ATTACKS = BUILDER
+            .comment("Mobs holding a BHB weapon swing it with BHB's moves (zombies, skeletons, piglins, vindicators...).",
+                     "The hit lands at the strike of the swing instead of on contact, so you can back off or guard. Off by default.")
+            .define("mobAttacks", false);
+        MOB_ATTACKS_ANY_HUMANOID = BUILDER
+            .comment("With mobAttacks on: also any other humanoid mob, modded ones included, judged by its size.",
+                     "Off: only the mobs in the entity type tag bromax_battle:weapon_moves (vanilla humanoids).",
+                     "Mobs in bromax_battle:no_weapon_moves never take part.")
+            .define("anyHumanoidMobs", false);
         COMBAT_SOUNDS = BUILDER
             .comment("BHB's swing and impact sounds (volume: combat.combatSoundVolume).")
             .define("combatSounds", true);
         SHOW_MENU_BUTTON = BUILDER
             .comment("Show the BHB Settings button on the pause menu. The screen is still reachable from the Mods list.")
             .define("showMenuButton", true);
+        BUILDER.pop();
+
+        BUILDER.comment("Mob weapon moves (features.mobAttacks).").push("mobs");
+        MOB_MIN_WINDUP = BUILDER
+            .comment("Fewest ticks between a mob starting its swing and the hit, so fast weapons are still readable (20 = 1 second).")
+            .defineInRange("minWindupTicks", 8, 0, 40);
         BUILDER.pop();
 
         BUILDER.comment("Special attacks. A special deals what the weapon would have dealt over the charge and the",
@@ -138,6 +156,9 @@ public class BromaxBattleConfig {
     public static boolean combatSounds()             { return COMBAT_SOUNDS.get(); }
     public static boolean showMenuButton()           { return SHOW_MENU_BUTTON.get(); }
     public static boolean specialAttacks()           { return SPECIAL_ATTACKS.get(); }
+    public static boolean mobAttacks()               { return MOB_ATTACKS.get(); }
+    public static boolean mobAttacksAnyHumanoid()    { return MOB_ATTACKS_ANY_HUMANOID.get(); }
+    public static int     mobMinWindup()             { return MOB_MIN_WINDUP.get(); }
     public static int     specialChargeTicks()       { return SPECIAL_CHARGE_TICKS.get(); }
     public static float   specialDamage()            { return SPECIAL_DAMAGE.get().floatValue(); }
     public static float   specialMarkBonus()         { return SPECIAL_MARK_BONUS.get().floatValue(); }

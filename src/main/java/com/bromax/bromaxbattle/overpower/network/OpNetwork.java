@@ -107,6 +107,15 @@ public final class OpNetwork {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Server -> everyone tracking a mob: it starts a BHB swing (variant index, length, strike tick). */
+    public record MobSwing(int entityId, int variant, int ticks, int hit) implements CustomPacketPayload {
+        public static final Type<MobSwing> TYPE = new Type<>(id("mob_swing"));
+        public static final StreamCodec<ByteBuf, MobSwing> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, MobSwing::entityId, ByteBufCodecs.VAR_INT, MobSwing::variant,
+                ByteBufCodecs.VAR_INT, MobSwing::ticks, ByteBufCodecs.VAR_INT, MobSwing::hit, MobSwing::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Server -> the user and everyone tracking them: a special starts. */
     public record SpecialStart(int entityId, String special) implements CustomPacketPayload {
         public static final Type<SpecialStart> TYPE = new Type<>(id("special_start"));
@@ -133,7 +142,7 @@ public final class OpNetwork {
     }
 
     private static void onRegister(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("3");
+        PayloadRegistrar r = event.registrar("4");
         r.playToClient(Hud.TYPE, Hud.CODEC, (p, ctx) -> ClientHooks.hud(p));
         r.playToClient(Glare.TYPE, Glare.CODEC, (p, ctx) -> ClientHooks.glare(p));
         r.playToClient(OffhandSwing.TYPE, OffhandSwing.CODEC, (p, ctx) -> ClientHooks.offhandSwing(p));
@@ -149,6 +158,7 @@ public final class OpNetwork {
         r.playToServer(SpecialUnleash.TYPE, SpecialUnleash.CODEC, (p, ctx) -> ctx.enqueueWork(() ->
                 com.bromax.bromaxbattle.special.Specials.onUnleash((ServerPlayer) ctx.player(), p.slot(), p.targetId())));
         r.playToClient(SpecialStart.TYPE, SpecialStart.CODEC, (p, ctx) -> ClientHooks.specialStart(p));
+        r.playToClient(MobSwing.TYPE, MobSwing.CODEC, (p, ctx) -> ClientHooks.mobSwing(p));
         r.playToClient(SpecialState.TYPE, SpecialState.CODEC, (p, ctx) -> ClientHooks.specialState(p));
     }
 
@@ -195,6 +205,7 @@ public final class OpNetwork {
         static void offhandSwing(OffhandSwing p) { com.bromax.bromaxbattle.overpower.client.DualWieldClient.remoteSwing(p.entityId(), p.variant()); }
         static void specialStart(SpecialStart p) { com.bromax.bromaxbattle.client.special.SpecialClient.start(p.entityId(), p.special()); }
         static void specialState(SpecialState p) { com.bromax.bromaxbattle.client.special.SpecialClient.state(p.charging(), p.cooldownLeft(), p.cooldownTotal()); }
+        static void mobSwing(MobSwing p) { com.bromax.bromaxbattle.client.MobAnim.receive(p); }
         static void guard(GuardState p) { com.bromax.bromaxbattle.client.GuardClient.receive(p.entityId(), p.up(), p.cooldownTicks()); }
     }
 }

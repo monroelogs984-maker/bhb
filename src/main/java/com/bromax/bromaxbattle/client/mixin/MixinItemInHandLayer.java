@@ -44,6 +44,14 @@ public class MixinItemInHandLayer {
         bhb_modelPose.set(poseStack.last().pose());
     }
 
+    /** Mobs mid BHB swing: the file's weapon angle, at the hand, before vanilla's item rotations. */
+    @Inject(method = "renderArmWithItem",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionf;)V", ordinal = 0))
+    private void bhb_mobSwingItem(LivingEntity entity, ItemStack stack, ItemDisplayContext context,
+            HumanoidArm arm, PoseStack poseStack, MultiBufferSource buffer, int light, CallbackInfo ci) {
+        com.bromax.bromaxbattle.client.MobAnim.item(entity, arm, poseStack);
+    }
+
     @Inject(method = "renderArmWithItem",
             at = @At(value = "INVOKE",
                      target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))

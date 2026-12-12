@@ -111,6 +111,7 @@ public final class SpecialServerTest {
         server.setDifficulty(Difficulty.NORMAL, true);
         level.setDayTime(6000);
         BromaxBattleConfig.SPECIAL_COOLDOWN_TICKS.set(0);
+        BromaxBattleConfig.SPECIAL_ATTACKS.set(true); // off by default
         y = 100;
         for (int cx = -2; cx <= 2; cx++) for (int cz = -2; cz <= 2; cz++) level.setChunkForced(cx, cz, true);
         for (int x = -20; x <= 20; x++) for (int z = -20; z <= 20; z++) {

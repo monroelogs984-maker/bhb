@@ -10,8 +10,11 @@
     "MixinItemInHandLayer",
     "MixinItemInHandRenderer",
     "MixinLocalPlayer",
-    "MixinMultiPlayerGameMode"
+    "MixinMultiPlayerGameMode",
+    "MixinLivingEntityRenderer"
   ],
-  "mixins": [],
+  "mixins": [
+    "MixinMob"
+  ],
   "minVersion": "0.8"
 }

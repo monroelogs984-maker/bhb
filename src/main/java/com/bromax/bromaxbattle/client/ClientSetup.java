@@ -42,6 +42,7 @@ public class ClientSetup {
         com.bromax.bromaxbattle.client.preview.Showcase.register();
         com.bromax.bromaxbattle.client.preview.SettingsShot.register();
         com.bromax.bromaxbattle.client.preview.SpecialTest.register();
+        com.bromax.bromaxbattle.client.preview.MobAnimShot.register();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
