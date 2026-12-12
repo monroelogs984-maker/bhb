@@ -3,7 +3,8 @@
   "range_bonus": 0.0,
   "attacks": [
     {
-      "animation": "bromax_battle:sword_upswing_right", "impact": 0.4118,
+      "animation": "bromax_battle:sword_upswing_right",
+      "impact": 0.4118,
       "hitbox": "ARC",
       "angle": 95,
       "damage_multiplier": 1.0,
@@ -11,7 +12,8 @@
       "hit_delay": 4
     },
     {
-      "animation": "bromax_battle:sword_upswing_left", "impact": 0.4118,
+      "animation": "bromax_battle:sword_upswing_left",
+      "impact": 0.4118,
       "hitbox": "ARC",
       "angle": 95,
       "damage_multiplier": 1.0,
@@ -19,7 +21,8 @@
       "hit_delay": 4
     },
     {
-      "animation": "bromax_battle:sword_descend_right", "impact": 0.4211,
+      "animation": "bromax_battle:sword_descend_right",
+      "impact": 0.4211,
       "hitbox": "ARC",
       "angle": 120,
       "damage_multiplier": 1.0,
@@ -27,7 +30,8 @@
       "hit_delay": 5
     },
     {
-      "animation": "bromax_battle:sword_descend_left", "impact": 0.4211,
+      "animation": "bromax_battle:sword_descend_left",
+      "impact": 0.4211,
       "hitbox": "ARC",
       "angle": 120,
       "damage_multiplier": 1.0,
@@ -35,7 +39,8 @@
       "hit_delay": 5
     },
     {
-      "animation": "bromax_battle:sword_overhead_right", "impact": 0.4500,
+      "animation": "bromax_battle:sword_overhead_right",
+      "impact": 0.45,
       "hitbox": "CONE",
       "angle": 60,
       "damage_multiplier": 1.2,
@@ -43,7 +48,8 @@
       "hit_delay": 10
     },
     {
-      "animation": "bromax_battle:sword_overhead_left", "impact": 0.4500,
+      "animation": "bromax_battle:sword_overhead_left",
+      "impact": 0.45,
       "hitbox": "CONE",
       "angle": 60,
       "damage_multiplier": 1.2,
@@ -51,7 +57,8 @@
       "hit_delay": 10
     },
     {
-      "animation": "bromax_battle:sword_slash_right", "impact": 0.4118,
+      "animation": "bromax_battle:sword_slash_right",
+      "impact": 0.4118,
       "hitbox": "ARC",
       "angle": 100,
       "damage_multiplier": 1.0,
@@ -59,7 +66,8 @@
       "hit_delay": 5
     },
     {
-      "animation": "bromax_battle:sword_slash_left", "impact": 0.4118,
+      "animation": "bromax_battle:sword_slash_left",
+      "impact": 0.4118,
       "hitbox": "ARC",
       "angle": 100,
       "damage_multiplier": 1.0,
@@ -67,12 +75,17 @@
       "hit_delay": 5
     },
     {
-      "animation": "bromax_battle:sword_stab", "impact": 0.4118,
+      "animation": "bromax_battle:sword_stab",
+      "impact": 0.4118,
       "hitbox": "BOX",
       "angle": 60,
       "damage_multiplier": 1.1,
       "sound": "bromax_battle:sword_swing",
       "hit_delay": 7
     }
+  ],
+  "specials": [
+    "bromax_battle:riposte_rush",
+    "bromax_battle:spinning_edge"
   ]
 }

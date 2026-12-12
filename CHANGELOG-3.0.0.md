@@ -1,4 +1,4 @@
-# 3.0.0-Neoforge1.21.1
+# 3.0.0 (Minecraft 1.20.1, Forge)
 
 ## Minecraft 1.20.1 (Forge)
 This build is the full 3.0.0, ported from the 1.21.1 version. It replaces 1.4.0.

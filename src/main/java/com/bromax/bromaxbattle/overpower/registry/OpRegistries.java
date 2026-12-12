@@ -58,6 +58,13 @@ public final class OpRegistries {
     public static final RegistryObject<MobEffect> STAGGERED = EFFECTS.register("staggered", () ->
             new OpEffect(MobEffectCategory.HARMFUL, 0xD0B060)
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, uuid("staggered_slow"), -0.95, AttributeModifier.Operation.MULTIPLY_TOTAL));
+    /** Hunter's Mark and similar specials: takes extra damage (see Specials). */
+    public static final RegistryObject<MobEffect> MARKED = EFFECTS.register("marked", () ->
+            new OpEffect(MobEffectCategory.HARMFUL, 0xC8402A));
+    /** Armour Crack and similar specials: less armour. */
+    public static final RegistryObject<MobEffect> CRACKED = EFFECTS.register("cracked", () ->
+            new OpEffect(MobEffectCategory.HARMFUL, 0x8A8A8A)
+                    .addAttributeModifier(Attributes.ARMOR, uuid("cracked_armor"), -0.3, AttributeModifier.Operation.MULTIPLY_TOTAL));
     /** The Glare Strike pose: takes reduced damage. */
     public static final RegistryObject<MobEffect> GLARING = EFFECTS.register("glaring", () ->
             new OpEffect(MobEffectCategory.BENEFICIAL, 0xFFC040));

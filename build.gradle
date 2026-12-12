@@ -3,7 +3,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = '3.0.0-1.20.1'
+version = '3.1.0-1.20.1'
 group = 'com.bromax.bromaxbattle'
 archivesBaseName = 'bromax_battle'
 
@@ -20,6 +20,10 @@ minecraft {
             // Unattended animation preview: ./gradlew runClient -PbhbPreview=all (or a name filter); add -PbhbGrips for grip sheets
             if (project.hasProperty('bhbPreview')) property 'bhb.preview', project.property('bhbPreview')
             if (project.hasProperty('bhbGrips')) property 'bhb.preview.grips', 'true'
+            // Screenshot tests (quit when done): -PbhbSettingsShot, -PbhbMobShot, -PbhbSpecialTest
+            if (project.hasProperty('bhbSettingsShot')) property 'bhb.settingsshot', 'true'
+            if (project.hasProperty('bhbMobShot')) property 'bhb.mobshot', 'true'
+            if (project.hasProperty('bhbSpecialTest')) property 'bhb.specialtest', 'true'
             // Dev damage harness: -PbhbDmgTest="60 minecraft:iron_sword"
             if (project.hasProperty('bhbDmgTest')) {
                 property 'bhb.debug', 'true'
@@ -32,6 +36,12 @@ minecraft {
         server {
             args '--nogui'
             if (project.hasProperty('opTest')) property 'bhb.optest', 'true'
+            // Fast headless tests: -PbhbSpecialServerTest [-PbhbSpecialOnly=name,name] (SPECIALTEST), -PbhbMobServerTest (MOBTEST)
+            if (project.hasProperty('bhbSpecialServerTest')) property 'bhb.specialservertest', 'true'
+            if (project.hasProperty('bhbSpecialOnly')) property 'bhb.specialtest.only', project.property('bhbSpecialOnly')
+            if (project.hasProperty('bhbMobServerTest')) property 'bhb.mobservertest', 'true'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
             mods {
@@ -43,12 +53,17 @@ minecraft {
 
 repositories {
     maven { url = 'https://maven.kosmx.dev/' }
+    // Dev only: BMM's 1.20.1 build next door (see dependencies)
+    flatDir { dir '../bmm-forge1201/build/libs' }
 }
 
 dependencies {
     implementation fg.deobf("dev.kosmx.player-anim:player-animation-lib-forge:1.0.2-rc1+1.20")
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Dev only: BMM's weapons for the headless special/mob tests, when its 1.20.1 build is next door
+    if (file('../bmm-forge1201/build/libs/bromax_melees-2.0.0-1.20.1.jar').exists())
+        runtimeOnly fg.deobf("local:bromax_melees:2.0.0-1.20.1")
 }
 
 mixin {

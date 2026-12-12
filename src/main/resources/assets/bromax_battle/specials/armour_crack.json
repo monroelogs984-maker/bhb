@@ -1,0 +1,74 @@
+{
+ "animation": "bromax_battle:special_armour_crack",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 16,
+   "share": 1.0,
+   "shape": "target",
+   "range": 3.8,
+   "knockback": 0.5,
+   "effects": [
+    {
+     "id": "bromax_battle:cracked",
+     "ticks": 160,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_netherite",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:item.shield.break",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:block.anvil.destroy",
+   "volume": 0.6,
+   "pitch": 1.0
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 25,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "minecraft:electric_spark",
+   "count": 20,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.2
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 7
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

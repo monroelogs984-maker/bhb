@@ -23,17 +23,24 @@ public class BromaxBattle {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BromaxBattleConfig.register();
         com.bromax.bromaxbattle.overpower.OverpowerSetup.init(modBus);
+        com.bromax.bromaxbattle.combat.BhbSounds.register(modBus);
 
         modBus.addListener(this::commonSetup);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientSetup.register(modBus);
+            ClientSetup.registerConfigScreen();
         }
 
         CombatHandler handler = new CombatHandler();
         CombatHandler.INSTANCE = handler;
         MinecraftForge.EVENT_BUS.register(handler);
+        com.bromax.bromaxbattle.dev.CategoryDump.registerIfRequested();
         com.bromax.bromaxbattle.combat.DamageProbe.register();
+        com.bromax.bromaxbattle.special.Specials.register();
+        com.bromax.bromaxbattle.mobs.MobAttacks.register();
+        com.bromax.bromaxbattle.dev.SpecialServerTest.register();
+        com.bromax.bromaxbattle.dev.MobAttackServerTest.register();
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -1,0 +1,145 @@
+{
+ "animation": "bromax_battle:special_berserker_whirl",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 8,
+   "share": 0.3,
+   "shape": "around",
+   "range": 3.5
+  },
+  {
+   "tick": 14,
+   "share": 0.3,
+   "shape": "around",
+   "range": 3.5
+  },
+  {
+   "tick": 20,
+   "share": 0.4,
+   "shape": "around",
+   "range": 3.5,
+   "knockback": 0.6
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:entity.ravager.roar",
+   "volume": 0.4,
+   "pitch": 1.6
+  },
+  {
+   "tick": 4,
+   "do": "move",
+   "forward": 0.5,
+   "up": 0.0
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 8,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.2,
+   "count": 6,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "player",
+   "spread": 1.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 8,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 10,
+   "do": "move",
+   "forward": 0.5,
+   "up": 0.0
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.7999999999999999
+  },
+  {
+   "tick": 14,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.2,
+   "count": 6,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "player",
+   "spread": 1.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 14,
+   "do": "shake",
+   "strength": 0.44999999999999996,
+   "ticks": 3
+  },
+  {
+   "tick": 16,
+   "do": "move",
+   "forward": 0.5,
+   "up": 0.0
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 1.0,
+   "pitch": 0.8999999999999999
+  },
+  {
+   "tick": 20,
+   "do": "ring",
+   "particle": "minecraft:sweep_attack",
+   "radius": 2.2,
+   "count": 6,
+   "speed": 0,
+   "height": 1.0
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 10,
+   "at": "player",
+   "spread": 1.2,
+   "speed": 0.2
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 3
+  }
+ ]
+}

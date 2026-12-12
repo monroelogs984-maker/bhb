@@ -159,6 +159,21 @@ public final class PlayerAnim {
         BromaxBattle.LOGGER.info("[BHB] playerAnimator {} over {} ticks, active={}", id, cooldown, layer.isActive());
     }
 
+    /** Plays {@code id} stretched to exactly {@code ticks} game ticks (special attacks: same length for every weapon). */
+    public static boolean playFixed(AbstractClientPlayer player, ResourceLocation id, int ticks) {
+        KeyframeAnimation data = PlayerAnimationRegistry.getAnimation(id);
+        if (data == null) return false;
+        ModifierLayer<IAnimation> layer = layer(player);
+        if (layer == null) return false;
+        var anim = new KeyframeAnimationPlayer(data)
+                .setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL)
+                .setFirstPersonConfiguration(FIRST_PERSON);
+        layer.setAnimation(timed(anim, data.stopTick / (float) Math.max(1, ticks)));
+        com.bromax.bromaxbattle.animation.AnimationController.INSTANCE
+                .markExternal(player.getUUID(), data.endTick, data.stopTick);
+        return true;
+    }
+
     /** Freezes a dummy player at {@code tick} for the preview tool. False if there is no such animation. */
     public static boolean pose(AbstractClientPlayer dummy, ResourceLocation id, int tick) {
         ModifierLayer<IAnimation> layer = layer(dummy);

@@ -1,0 +1,124 @@
+{
+ "animation": "bromax_battle:special_timber",
+ "duration": 34,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 0.4,
+   "shape": "front",
+   "range": 3.5
+  },
+  {
+   "tick": 27,
+   "share": 0.6,
+   "shape": "front",
+   "range": 4.5,
+   "knockback": 0.2,
+   "effects": [
+    {
+     "id": "bromax_battle:staggered",
+     "ticks": 20,
+     "amp": 0
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.axe.strip",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:item.axe.strip",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:block.wood.break",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 11,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 12,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 4
+  },
+  {
+   "tick": 13,
+   "do": "ghost",
+   "mode": "fall",
+   "block": "minecraft:oak_log",
+   "ticks": 14,
+   "distance": 3.0,
+   "height": 5.0
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:block.wood.hit",
+   "volume": 1.0,
+   "pitch": 0.5
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:block.wood.break",
+   "volume": 1.0,
+   "pitch": 0.5
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:entity.generic.explode",
+   "volume": 0.5,
+   "pitch": 1.2
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:block.wood.fall",
+   "volume": 1.0,
+   "pitch": 0.5
+  },
+  {
+   "tick": 27,
+   "do": "particles",
+   "particle": "minecraft:poof",
+   "count": 15,
+   "at": "front",
+   "spread": 1.0,
+   "speed": 0.05,
+   "forward": 3.0
+  },
+  {
+   "tick": 27,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 27,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  }
+ ]
+}

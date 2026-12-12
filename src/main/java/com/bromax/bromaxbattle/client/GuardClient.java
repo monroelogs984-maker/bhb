@@ -61,7 +61,7 @@ public final class GuardClient {
             return;
         }
         while (KEY.consumeClick()) {
-            if (mc.screen == null) com.bromax.bromaxbattle.overpower.network.OpNetwork.sendToServer(new OpNetwork.GuardToggle());
+            if (mc.screen == null && com.bromax.bromaxbattle.config.BromaxBattleConfig.guard()) com.bromax.bromaxbattle.overpower.network.OpNetwork.sendToServer(new OpNetwork.GuardToggle());
         }
     }
 

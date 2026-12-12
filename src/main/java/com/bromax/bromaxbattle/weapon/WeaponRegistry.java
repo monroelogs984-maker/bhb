@@ -58,15 +58,27 @@ public class WeaponRegistry {
         }
     }
 
+    public WeaponAttributes getCategoryDefaults(WeaponCategory cat) {
+        return categoryDefaults.get(cat);
+    }
+
     public Set<ResourceLocation> getAllAnimationIds() {
         Set<ResourceLocation> ids = new LinkedHashSet<>();
         for (WeaponAttributes attrs : categoryDefaults.values()) {
             for (AttackDefinition a : attrs.attacks) { if (a.animation != null) ids.add(a.animation); }
             if (attrs.idleAnimation != null) ids.add(attrs.idleAnimation);
+            for (ResourceLocation sp : attrs.specials) {
+                var def = sp == null ? null : com.bromax.bromaxbattle.special.SpecialAttack.get(sp);
+                if (def != null) ids.add(def.animation);
+            }
         }
         for (WeaponAttributes attrs : itemOverrides.values()) {
             for (AttackDefinition a : attrs.attacks) { if (a.animation != null) ids.add(a.animation); }
             if (attrs.idleAnimation != null) ids.add(attrs.idleAnimation);
+            for (ResourceLocation sp : attrs.specials) {
+                var def = sp == null ? null : com.bromax.bromaxbattle.special.SpecialAttack.get(sp);
+                if (def != null) ids.add(def.animation);
+            }
         }
         return Collections.unmodifiableSet(ids);
     }
@@ -137,6 +149,13 @@ public class WeaponRegistry {
             }
         }
 
-        return new WeaponAttributes(cat, attacks, idleAnimation);
+        WeaponAttributes attrs = new WeaponAttributes(cat, attacks, idleAnimation);
+        if (json.has("specials")) {
+            var arr = json.getAsJsonArray("specials");
+            for (int i = 0; i < Math.min(2, arr.size()); i++) {
+                if (!arr.get(i).isJsonNull()) attrs.specials[i] = new ResourceLocation(arr.get(i).getAsString());
+            }
+        }
+        return attrs;
     }
 }

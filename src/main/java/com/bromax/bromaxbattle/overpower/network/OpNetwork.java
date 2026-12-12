@@ -24,7 +24,7 @@ import java.util.function.Supplier;
 public final class OpNetwork {
     private OpNetwork() {}
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BromaxBattle.MOD_ID, "overpower"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -47,6 +47,16 @@ public final class OpNetwork {
     public record GuardToggle() {}
     /** Server -> the player and everyone tracking them: guard raised/lowered, and any cooldown before it can rise again. */
     public record GuardState(int entityId, boolean up, int cooldownTicks) {}
+    /** Client -> server: the Special Attack key went down (true) or was let go before the special was used (false). */
+    public record SpecialCharge(boolean start) {}
+    /** Client -> server: unleash the charged special (slot 0 = A, 1 = B) at the entity under the crosshair (-1: none). */
+    public record SpecialUnleash(int slot, int targetId) {}
+    /** Server -> the user and everyone tracking them: a special starts. */
+    public record SpecialStart(int entityId, String special) {}
+    /** Server -> the user: charge refused or broken (charging false) and ticks of cooldown left out of total. */
+    public record SpecialState(boolean charging, int cooldownLeft, int cooldownTotal) {}
+    /** Server -> everyone tracking a mob: it starts a BHB swing (variant index, length, strike tick). */
+    public record MobSwing(int entityId, int variant, int ticks, int hit) {}
 
     public static void register() {
         client(0, Hud.class, (h, b) -> {
@@ -66,6 +76,17 @@ public final class OpNetwork {
                 (p, sp) -> com.bromax.bromaxbattle.combat.CombatHandler.INSTANCE.setChosenVariant(sp.getUUID(), p.variant()));
         server(6, GuardToggle.class, (g, b) -> {}, b -> new GuardToggle(),
                 (p, sp) -> com.bromax.bromaxbattle.combat.GuardHandler.toggle(sp));
+        server(7, SpecialCharge.class, (g, b) -> b.writeBoolean(g.start()), b -> new SpecialCharge(b.readBoolean()),
+                (p, sp) -> com.bromax.bromaxbattle.special.Specials.onCharge(sp, p.start()));
+        server(8, SpecialUnleash.class, (g, b) -> { b.writeVarInt(g.slot()); b.writeVarInt(g.targetId()); },
+                b -> new SpecialUnleash(b.readVarInt(), b.readVarInt()),
+                (p, sp) -> com.bromax.bromaxbattle.special.Specials.onUnleash(sp, p.slot(), p.targetId()));
+        client(9, SpecialStart.class, (g, b) -> { b.writeVarInt(g.entityId()); b.writeUtf(g.special()); },
+                b -> new SpecialStart(b.readVarInt(), b.readUtf()), p -> ClientHooks.specialStart(p));
+        client(10, SpecialState.class, (g, b) -> { b.writeBoolean(g.charging()); b.writeVarInt(g.cooldownLeft()); b.writeVarInt(g.cooldownTotal()); },
+                b -> new SpecialState(b.readBoolean(), b.readVarInt(), b.readVarInt()), p -> ClientHooks.specialState(p));
+        client(11, MobSwing.class, (g, b) -> { b.writeVarInt(g.entityId()); b.writeVarInt(g.variant()); b.writeVarInt(g.ticks()); b.writeVarInt(g.hit()); },
+                b -> new MobSwing(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()), p -> ClientHooks.mobSwing(p));
     }
 
     private static <T> void client(int id, Class<T> type, BiConsumer<T, FriendlyByteBuf> enc, Function<FriendlyByteBuf, T> dec,
@@ -87,6 +108,16 @@ public final class OpNetwork {
 
     public static void sendToServer(Object message) {
         CHANNEL.sendToServer(message);
+    }
+
+    /** To everyone tracking the entity (not the entity itself). */
+    public static void sendToTracking(Entity entity, Object message) {
+        send(PacketDistributor.TRACKING_ENTITY.with(() -> entity), message);
+    }
+
+    /** To everyone tracking the entity, and the entity itself if it is a player. */
+    public static void sendToTrackingAndSelf(Entity entity, Object message) {
+        send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), message);
     }
 
     public static void sendToPlayer(ServerPlayer player, Object message) {
@@ -138,6 +169,9 @@ public final class OpNetwork {
         static void hud(Hud p) { com.bromax.bromaxbattle.overpower.client.OverpowerHud.receive(p); }
         static void glare(Glare p) { com.bromax.bromaxbattle.overpower.client.GlareAnimations.play(p.entityId(), p.poseTicks()); }
         static void offhandSwing(OffhandSwing p) { com.bromax.bromaxbattle.overpower.client.DualWieldClient.remoteSwing(p.entityId(), p.variant()); }
+        static void specialStart(SpecialStart p) { com.bromax.bromaxbattle.client.special.SpecialClient.start(p.entityId(), p.special()); }
+        static void specialState(SpecialState p) { com.bromax.bromaxbattle.client.special.SpecialClient.state(p.charging(), p.cooldownLeft(), p.cooldownTotal()); }
+        static void mobSwing(MobSwing p) { com.bromax.bromaxbattle.client.MobAnim.receive(p); }
         static void guard(GuardState p) { com.bromax.bromaxbattle.client.GuardClient.receive(p.entityId(), p.up(), p.cooldownTicks()); }
     }
 }

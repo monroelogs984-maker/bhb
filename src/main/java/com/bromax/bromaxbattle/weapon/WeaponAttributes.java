@@ -10,6 +10,8 @@ public class WeaponAttributes {
     public final List<AttackDefinition> attacks;
     public final ResourceLocation       idleAnimation;
     public final int                    totalWeight;
+    /** Special attack ids: [0] = A (default), [1] = B; either may be null. */
+    public final net.minecraft.resources.ResourceLocation[] specials = new net.minecraft.resources.ResourceLocation[2];
 
     public WeaponAttributes(WeaponCategory category, List<AttackDefinition> attacks,
                             ResourceLocation idleAnimation) {

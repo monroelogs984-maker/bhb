@@ -1,0 +1,62 @@
+{
+ "animation": "bromax_battle:special_gap_finder",
+ "duration": 22,
+ "hits": [
+  {
+   "tick": 12,
+   "share": 1.0,
+   "shape": "target",
+   "range": 3.8,
+   "pierce": true
+  }
+ ],
+ "steps": [
+  {
+   "tick": 4,
+   "do": "sound",
+   "sound": "minecraft:block.note_block.hat",
+   "volume": 0.6,
+   "pitch": 1.8
+  },
+  {
+   "tick": 8,
+   "do": "particles",
+   "particle": "minecraft:end_rod",
+   "count": 2,
+   "at": "weapon",
+   "spread": 0.05,
+   "speed": 0.0,
+   "height": 1.4,
+   "forward": 1.2
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:item.trident.hit",
+   "volume": 0.8,
+   "pitch": 1.9
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.crit",
+   "volume": 1.0,
+   "pitch": 1.4
+  },
+  {
+   "tick": 12,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 18,
+   "at": "target",
+   "spread": 0.15,
+   "speed": 0.4
+  },
+  {
+   "tick": 12,
+   "do": "shake",
+   "strength": 0.4,
+   "ticks": 3
+  }
+ ]
+}

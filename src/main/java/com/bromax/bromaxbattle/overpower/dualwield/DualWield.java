@@ -46,6 +46,7 @@ public final class DualWield {
      * its empty-off-hand damage bonus.
      */
     public static boolean canDualWield(Player player) {
+        if (!com.bromax.bromaxbattle.config.BromaxBattleConfig.offhandAttacks()) return false;
         ItemStack off = player.getOffhandItem();
         if (off.isEmpty() || off.getItem() instanceof ShieldItem) return false;
         return WeaponRegistry.INSTANCE.getAttributes(off) != null;

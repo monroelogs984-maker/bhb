@@ -25,12 +25,25 @@ import java.util.UUID;
 @OnlyIn(Dist.CLIENT)
 public class ClientSetup {
 
+    /** The Mods list's Config button opens BHB Settings. */
+    /** The Mods list's Config button opens BHB Settings. */
+    public static void registerConfigScreen() {
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(
+                net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> new BhbSettingsScreen(parent)));
+    }
+
     public static void register(IEventBus modBus) {
         modBus.addListener(ClientSetup::onClientSetup);
         MinecraftForge.EVENT_BUS.register(new ClientSetup());
+        MinecraftForge.EVENT_BUS.register(new PauseMenuButton());
         GuardClient.register(modBus);
+        com.bromax.bromaxbattle.client.special.SpecialClient.register(modBus);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(PlayerAnim::register));
         com.bromax.bromaxbattle.client.preview.AnimationPreview.register();
+        com.bromax.bromaxbattle.client.preview.SettingsShot.register();
+        com.bromax.bromaxbattle.client.preview.SpecialTest.register();
+        com.bromax.bromaxbattle.client.preview.MobAnimShot.register();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {

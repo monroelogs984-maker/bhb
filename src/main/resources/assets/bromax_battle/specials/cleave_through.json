@@ -1,0 +1,66 @@
+{
+ "animation": "bromax_battle:special_cleave_through",
+ "duration": 26,
+ "hits": [
+  {
+   "tick": 11,
+   "share": 1.0,
+   "shape": "line",
+   "range": 5.5,
+   "knockback": 0.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "tick": 9,
+   "do": "move",
+   "forward": 0.6,
+   "up": 0.05
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.zombie.attack_wooden_door",
+   "volume": 0.6,
+   "pitch": 1.0
+  },
+  {
+   "tick": 11,
+   "do": "line",
+   "particle": "minecraft:crit",
+   "from": 1.0,
+   "to": 5.0,
+   "count": 3,
+   "spread": 0.3,
+   "speed": 0.2,
+   "height": 1.2
+  },
+  {
+   "tick": 11,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 6
+  },
+  {
+   "tick": 11,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "animation": "bromax_battle:special_hooked_cleave",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 6,
+   "share": 0.3,
+   "shape": "target",
+   "range": 4.5,
+   "pull": 0.9
+  },
+  {
+   "tick": 16,
+   "share": 0.7,
+   "shape": "target",
+   "range": 3.5,
+   "knockback": 0.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 6,
+   "do": "sound",
+   "sound": "minecraft:entity.fishing_bobber.retrieve",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 6,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 8,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 6,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.zombie.attack_wooden_door",
+   "volume": 0.5,
+   "pitch": 1.1
+  },
+  {
+   "tick": 16,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 16,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 6
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  }
+ ]
+}

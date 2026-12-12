@@ -2,25 +2,32 @@
   "category": "greataxe",
   "attacks": [
     {
-      "animation": "bromax_battle:greataxe_default", "impact": 0.4333,
+      "animation": "bromax_battle:greataxe_default",
+      "impact": 0.4333,
       "weight": 60,
       "speed_multiplier": 1,
       "damage_multiplier": 1,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:greataxe_heavy", "impact": 0.5111,
+      "animation": "bromax_battle:greataxe_heavy",
+      "impact": 0.5111,
       "weight": 20,
       "speed_multiplier": 0.556,
       "damage_multiplier": 1.8,
       "hit_delay": 6
     },
     {
-      "animation": "bromax_battle:greataxe_light", "impact": 0.4545,
+      "animation": "bromax_battle:greataxe_light",
+      "impact": 0.4545,
       "weight": 20,
       "speed_multiplier": 1.8,
       "damage_multiplier": 0.556,
       "hit_delay": 6
     }
+  ],
+  "specials": [
+    "bromax_battle:reaving_spin",
+    "bromax_battle:earth_cleaver"
   ]
 }

@@ -1,0 +1,81 @@
+{
+ "animation": "bromax_battle:special_vault_kick",
+ "duration": 28,
+ "hits": [
+  {
+   "tick": 14,
+   "share": 1.0,
+   "shape": "target",
+   "range": 3.8,
+   "knockback": 1.6,
+   "launch": 0.2
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_leather",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 7,
+   "do": "move",
+   "forward": 0.7,
+   "up": 0.45
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:block.wood.hit",
+   "volume": 0.8,
+   "pitch": 1.2
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.knockback",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.big_fall",
+   "volume": 1.0,
+   "pitch": 1.2
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "minecraft:poof",
+   "count": 12,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.08
+  },
+  {
+   "tick": 14,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 15,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 14,
+   "do": "shake",
+   "strength": 0.7,
+   "ticks": 6
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.9
+  }
+ ]
+}

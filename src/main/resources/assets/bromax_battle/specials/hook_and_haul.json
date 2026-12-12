@@ -1,0 +1,80 @@
+{
+ "animation": "bromax_battle:special_hook_and_haul",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 7,
+   "share": 0.3,
+   "shape": "target",
+   "range": 5.0,
+   "pull": 0.9
+  },
+  {
+   "tick": 18,
+   "share": 0.7,
+   "shape": "front",
+   "range": 3.5,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 0.8,
+   "pitch": 0.9
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:block.chain.place",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 7,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 8,
+   "at": "target",
+   "spread": 0.3,
+   "speed": 0.2
+  },
+  {
+   "tick": 7,
+   "do": "shake",
+   "strength": 0.3,
+   "ticks": 3
+  },
+  {
+   "tick": 8,
+   "do": "sound",
+   "sound": "minecraft:entity.fishing_bobber.retrieve",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 18,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 18,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "count": 20,
+   "at": "target",
+   "spread": 0.4,
+   "speed": 0.3
+  },
+  {
+   "tick": 18,
+   "do": "shake",
+   "strength": 0.6,
+   "ticks": 6
+  }
+ ]
+}

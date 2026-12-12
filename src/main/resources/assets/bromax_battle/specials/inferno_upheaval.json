@@ -1,0 +1,133 @@
+{
+ "animation": "bromax_battle:special_inferno_upheaval",
+ "duration": 44,
+ "hits": [
+  {
+   "tick": 26,
+   "share": 1.0,
+   "shape": "front",
+   "range": 4.5,
+   "launch": 0.45,
+   "knockback": 0.5,
+   "fire": 60
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_iron",
+   "volume": 1.0,
+   "pitch": 0.7
+  },
+  {
+   "tick": 10,
+   "do": "sound",
+   "sound": "minecraft:item.firecharge.use",
+   "volume": 0.9,
+   "pitch": 0.8
+  },
+  {
+   "tick": 12,
+   "do": "flames",
+   "ticks": 14,
+   "height": 3.3,
+   "forward": 0.25,
+   "side": 0.15,
+   "count": 4
+  },
+  {
+   "tick": 12,
+   "do": "sound",
+   "sound": "minecraft:block.fire.ambient",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 16,
+   "do": "sound",
+   "sound": "minecraft:entity.blaze.shoot",
+   "volume": 0.5,
+   "pitch": 0.6
+  },
+  {
+   "tick": 26,
+   "do": "upheaval",
+   "forward": 2.0,
+   "radius": 4.5,
+   "arc": 150,
+   "ticks": 50,
+   "height": 0.9
+  },
+  {
+   "tick": 26,
+   "do": "shake",
+   "strength": 1.0,
+   "ticks": 10
+  },
+  {
+   "tick": 26,
+   "do": "sound",
+   "sound": "minecraft:entity.generic.explode",
+   "volume": 0.6,
+   "pitch": 0.9
+  },
+  {
+   "tick": 26,
+   "do": "sound",
+   "sound": "minecraft:item.firecharge.use",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 26,
+   "do": "particles",
+   "particle": "minecraft:explosion",
+   "count": 1,
+   "at": "front",
+   "spread": 0,
+   "speed": 0,
+   "forward": 2.0
+  },
+  {
+   "tick": 26,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "count": 50,
+   "at": "front",
+   "spread": 1.4,
+   "speed": 0.06,
+   "forward": 2.2
+  },
+  {
+   "tick": 26,
+   "do": "particles",
+   "particle": "minecraft:lava",
+   "count": 10,
+   "at": "front",
+   "spread": 1.2,
+   "speed": 0,
+   "forward": 2.2
+  },
+  {
+   "tick": 26,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "count": 15,
+   "at": "front",
+   "spread": 1.4,
+   "speed": 0.02,
+   "forward": 2.2
+  },
+  {
+   "tick": 30,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "count": 20,
+   "at": "front",
+   "spread": 1.6,
+   "speed": 0.03,
+   "forward": 2.5
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "animation": "bromax_battle:special_iaido_dash",
+ "duration": 32,
+ "hits": [
+  {
+   "tick": 22,
+   "share": 1.0,
+   "shape": "line",
+   "range": 7.0,
+   "knockback": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_chain",
+   "volume": 0.6,
+   "pitch": 1.6
+  },
+  {
+   "tick": 7,
+   "do": "move",
+   "forward": 2.2,
+   "up": 0.05
+  },
+  {
+   "tick": 7,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.sweep",
+   "volume": 0.8,
+   "pitch": 2.0
+  },
+  {
+   "tick": 7,
+   "do": "particles",
+   "particle": "minecraft:cloud",
+   "count": 8,
+   "at": "player",
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 0.2
+  },
+  {
+   "tick": 8,
+   "do": "line",
+   "particle": "minecraft:cherry_leaves",
+   "from": -5.0,
+   "to": 0.0,
+   "count": 3,
+   "spread": 0.3,
+   "speed": 0.02,
+   "height": 1.2
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_chain",
+   "volume": 0.8,
+   "pitch": 1.8
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:block.amethyst_block.break",
+   "volume": 1.0,
+   "pitch": 1.2
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.crit",
+   "volume": 1.0,
+   "pitch": 1.0
+  },
+  {
+   "tick": 22,
+   "do": "line",
+   "particle": "minecraft:sweep_attack",
+   "from": -5.0,
+   "to": 0.0,
+   "count": 1,
+   "spread": 0.2,
+   "speed": 0,
+   "height": 1.2
+  },
+  {
+   "tick": 22,
+   "do": "line",
+   "particle": "minecraft:crit",
+   "from": -5.0,
+   "to": 0.0,
+   "count": 3,
+   "spread": 0.3,
+   "speed": 0.2,
+   "height": 1.2
+  },
+  {
+   "tick": 22,
+   "do": "shake",
+   "strength": 0.5,
+   "ticks": 5
+  },
+  {
+   "tick": 22,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 1.0
+  }
+ ]
+}

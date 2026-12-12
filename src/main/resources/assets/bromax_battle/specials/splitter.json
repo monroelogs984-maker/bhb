@@ -1,0 +1,69 @@
+{
+ "animation": "bromax_battle:special_splitter",
+ "duration": 30,
+ "hits": [
+  {
+   "tick": 15,
+   "share": 1.0,
+   "shape": "line",
+   "range": 6.0,
+   "launch": 0.4
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.axe.strip",
+   "volume": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "tick": 15,
+   "do": "sound",
+   "sound": "minecraft:block.wood.break",
+   "volume": 1.0,
+   "pitch": 0.5
+  },
+  {
+   "tick": 15,
+   "do": "sound",
+   "sound": "minecraft:entity.iron_golem.attack",
+   "volume": 1.0,
+   "pitch": 0.9
+  },
+  {
+   "tick": 15,
+   "do": "upheaval",
+   "forward": 3.5,
+   "radius": 3.5,
+   "arc": 18,
+   "ticks": 35,
+   "height": 0.7
+  },
+  {
+   "tick": 15,
+   "do": "line",
+   "particle": "minecraft:cloud",
+   "from": 1.0,
+   "to": 6.5,
+   "count": 3,
+   "spread": 0.2,
+   "speed": 0.03,
+   "height": 0.2
+  },
+  {
+   "tick": 15,
+   "do": "shake",
+   "strength": 0.8,
+   "ticks": 8
+  },
+  {
+   "tick": 15,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.7
+  }
+ ]
+}

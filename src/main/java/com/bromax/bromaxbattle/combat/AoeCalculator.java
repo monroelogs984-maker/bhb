@@ -111,7 +111,7 @@ public class AoeCalculator {
     }
 
     public static boolean hasAoe(WeaponCategory cat) {
-        return PROFILES.containsKey(cat);
+        return com.bromax.bromaxbattle.config.BromaxBattleConfig.sweepAttacks() && PROFILES.containsKey(cat);
     }
 
     public static float getDamageMult(WeaponCategory cat) {

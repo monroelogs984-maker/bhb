@@ -1,0 +1,86 @@
+{
+ "animation": "bromax_battle:special_tectonic_slam",
+ "duration": 36,
+ "hits": [
+  {
+   "tick": 20,
+   "share": 1.0,
+   "shape": "front",
+   "range": 6.0,
+   "launch": 0.55,
+   "knockback": 0.5
+  }
+ ],
+ "steps": [
+  {
+   "tick": 0,
+   "do": "sound",
+   "sound": "minecraft:item.armor.equip_netherite",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 14,
+   "do": "sound",
+   "sound": "minecraft:entity.ravager.roar",
+   "volume": 0.4,
+   "pitch": 1.0
+  },
+  {
+   "tick": 20,
+   "do": "upheaval",
+   "forward": 3.0,
+   "radius": 4.0,
+   "arc": 70,
+   "ticks": 45,
+   "height": 1.1
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.big_fall",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.generic.explode",
+   "volume": 0.8,
+   "pitch": 0.7
+  },
+  {
+   "tick": 20,
+   "do": "particles",
+   "particle": "minecraft:explosion",
+   "count": 2,
+   "at": "front",
+   "spread": 0.8,
+   "speed": 0,
+   "forward": 3.0
+  },
+  {
+   "tick": 20,
+   "do": "shake",
+   "strength": 1.0,
+   "ticks": 12
+  },
+  {
+   "tick": 20,
+   "do": "sound",
+   "sound": "minecraft:entity.player.attack.strong",
+   "volume": 1.0,
+   "pitch": 0.6
+  },
+  {
+   "tick": 21,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "count": 20,
+   "at": "front",
+   "spread": 1.6,
+   "speed": 0.02,
+   "forward": 3.5
+  }
+ ]
+}

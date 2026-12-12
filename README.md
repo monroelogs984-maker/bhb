@@ -19,3 +19,9 @@ pattern this branch relies on.
 Note: the `1.12.2-forge` branch's original working directory also contained a top-level
 `assets/bettercombat/attack_animations/` folder of reference animation data from the
 *Better Combat* mod (not BROMAX's own work) — excluded from this repo.
+
+## Credits
+
+Swing and hit sounds are CC0 (public domain) recordings from Freesound by Nomagician, Nightflame, BenParamoreAudio,
+qubodup, mrickey13, Jofae, Sadiquecat, SypherZent, khenshom, insanity54, jawbutch and one since-deleted user.
+Every sound, with its link, is listed in [CREDITS.md](CREDITS.md).
